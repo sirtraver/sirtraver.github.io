@@ -21,9 +21,15 @@ export const SITE_VERIFICATION = {
   bing: '1A002FAE7CDBA5C294D5741CA26ADD83',
 };
 
-export const SHARE_IMAGE = { path: '/assets/share-sirtraver.png', width: 1200, height: 630 };
+// Default preview for search results and shares: the profile photo, so Google shows the face next to sirtraver.com.
+export const SHARE_IMAGE = { path: '/assets/javier-traver-sirtraver-1200x630.jpg', width: 1200, height: 630 };
 // Profile photo: the large file is the one search engines and social previews get; the page shows the small one on narrow screens.
 export const PORTRAIT = { path: '/assets/javier-traver-sirtraver.jpg', width: 1200, height: 1200, small: '/assets/javier-traver-sirtraver-600.jpg', smallWidth: 600 };
+// The same photo cropped to 4:3 and 1.91:1: Google asks for several aspect ratios of a page's main image.
+export const PORTRAIT_CROPS = [
+  { path: '/assets/javier-traver-sirtraver-1200x900.jpg', width: 1200, height: 900 },
+  { path: '/assets/javier-traver-sirtraver-1200x630.jpg', width: 1200, height: 630 },
+];
 
 // Hosts allowed for remote images (Gumroad product thumbnails).
 export const GUMROAD_IMAGE_HOSTS = ['public-files.gumroad.com', 'gumroad-public-storage.s3.amazonaws.com'];

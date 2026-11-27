@@ -3,7 +3,7 @@ import { CONTENT, PAGES, ROLE } from '../content.js';
 import { assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { layout } from './layout.js';
-import { breadcrumbs, graph, person, webPage, website } from './schema.js';
+import { breadcrumbs, graph, person, portraitImage, webPage, website } from './schema.js';
 import { socialIcons } from './social.js';
 
 const PORTRAIT_ID = `${ORIGIN}${PAGES.about.en}#portrait`;
@@ -23,21 +23,7 @@ function schema(lang) {
       mainEntity: { '@id': PERSON_ID },
     }),
     breadcrumbs(lang, [[t.breadcrumb, PAGES.about[lang]]]),
-    {
-      '@type': 'ImageObject',
-      '@id': PORTRAIT_ID,
-      contentUrl: ORIGIN + PORTRAIT.path,
-      url: ORIGIN + PORTRAIT.path,
-      name: 'Javier Traver (sirtraver)',
-      caption: t.portraitAlt,
-      width: PORTRAIT.width,
-      height: PORTRAIT.height,
-      representativeOfPage: true,
-      about: { '@id': PERSON_ID },
-      creator: { '@id': PERSON_ID },
-      creditText: 'Javier Traver',
-      copyrightNotice: '© Javier Traver',
-    },
+    portraitImage(lang, PORTRAIT_ID),
   );
 }
 

@@ -25,10 +25,16 @@ function facts(project, lang, t) {
   return html`<dl class="project-facts">${rows.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
 }
 
+// Long description for Google Images: project, the short visible caption and the author.
+export const galleryAlt = (image, index, total, name, lang, imageAlt) => {
+  const caption = image.caption[lang]?.replace(/\.$/, '');
+  return caption ? `${name} · ${caption} — Javier Traver` : imageAlt(name, index + 1, total);
+};
+
 function figure(image, index, total, name, lang, t, inRow = false) {
   const caption = image.caption[lang];
   return html`<figure${inRow ? html` style="--r:${(image.width / image.height).toFixed(3)}"` : ''}><div class="project-image">${picture(image, {
-    alt: caption || t.imageAlt(name, index + 1, total),
+    alt: galleryAlt(image, index, total, name, lang, t.imageAlt),
     sizes: PROJECT_IMAGE_SIZES,
   })}</div>${caption ? html`<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
@@ -119,7 +125,8 @@ function schema(project, lang, path, name, description) {
     contentUrl: absoluteUrl(largestUrl(image)),
     url: absoluteUrl(largestUrl(image)),
     ...largestSize(image),
-    caption: image.caption[lang] || t.project.imageAlt(name, index + 1, forLang(project.images, lang).length),
+    name: galleryAlt(image, index, forLang(project.images, lang).length, name, lang, t.project.imageAlt),
+    caption: galleryAlt(image, index, forLang(project.images, lang).length, name, lang, t.project.imageAlt),
     ...rights,
   }));
   const videoNodes = project.videos.map((video, index) => ({

@@ -445,6 +445,8 @@ main {
 }
 
 .work-count { color: #626262; font-size: var(--fs-xs); letter-spacing: 0; }
+/* The number lives in CSS so search snippets do not read «Selected projects08». */
+.work-count::before { content: attr(data-count); }
 .work-heading > span { color: #626262; font-size: var(--fs-xs); }
 
 /* ---------- Cards (portfolio and resources) ---------- */

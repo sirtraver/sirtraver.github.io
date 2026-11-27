@@ -1,19 +1,19 @@
 {
-  "version": "v92 — Behance icon in the About social row",
+  "version": "v93 — SEO: profile photo as search thumbnail, long gallery alts, project count via CSS",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "48a294cc0c070da22dc11a57fbd12db77d10fff13699601697826b81999b8698",
-    "/es/": "3734f5e1fc03a3d9a1c58531207840a09b6a8ddf18fac70d4602fb419938d3cf",
+    "/": "a30c273503257666fe07fe286575edf5f23efbfbc5d77468c7de61540a214d9f",
+    "/es/": "862f9d158eb7fe9c9c8c5a312f6452457dd77cd5a458c5ca5b7d7ca9a8d14c50",
     "/about/": "eb0999e5bcf1d5fad836293b8027d66aaced4300e3fa4414851cd4ae867b0a86",
     "/es/about/": "e8bdf46c5a7405389fd03fe85fc201fbe97877bdf0950c35af929638fc1e09b4",
     "/resources/": "a9a6e0c3e711202f4578c7bbc5c6533c3137d6f5d44b519520507ae757e9cee0",
     "/es/resources/": "b16bcb204c720cd7b9b8ab98d3915d637d6abf4b103fa1d24f7d2985d1fcb81f"
   },
-  "cssPrefixBytes": 100152,
-  "cssPrefixHash": "a1429cee0a014e3790df782329abe858b1211f1bbe00ec6ebb7be32999e47c5a",
+  "cssPrefixBytes": 100289,
+  "cssPrefixHash": "6d66594d46a06167adffafce91a81a8e7a6019c3853667211bca7b22e3e93d5a",
   "homeShellHashes": {
-    "/": "86423b958a3654f6cefaea16273c029bbaffc7997c552ae0b3b93c039af372a2",
-    "/es/": "7952e643dd015d19b9960c961d66334fc67a56b8d38c5e64ab79212565b3eb10"
+    "/": "20bb8ee33c18f9a7850f5d843b53fd35234543ea1ec2e0472a32a7dbc24e410e",
+    "/es/": "da8fce2b373b9eb05472a9a5486f4d57fc6c8ad5e6035b9bfc75fece3abea4f9"
   },
   "resourcesShellHashes": {
     "/resources/": "bf304c6e6146c0d52e1ef4da3c3c46d6e279f0f4ea43bb09005250e74f76d7d1",

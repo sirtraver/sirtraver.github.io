@@ -121,7 +121,7 @@ export function resourcesPage(lang, catalog, subscription = null) {
     schema: schema(lang, catalog),
     scripts: isLaunch || withNewsletter ? [{ src: '/assets/forms.js' }] : [],
     body: html`${sectionIntro(lang, t.heading, t.lead)}
-<div class="work-heading"><h2>${t.libraryTitle}${catalog.status === 'ok' && catalog.products.length ? html`<span class="work-count">${String(catalog.products.length).padStart(2, '0')}</span>` : ''}</h2><span>${t.libraryTypes}</span></div>
+<div class="work-heading"><h2>${t.libraryTitle}${catalog.status === 'ok' && catalog.products.length ? html`<span class="work-count" data-count="${String(catalog.products.length).padStart(2, '0')}" aria-hidden="true"></span>` : ''}</h2><span>${t.libraryTypes}</span></div>
 <section id="gumroad-products" class="${isLaunch || catalog.status !== 'ok' ? 'project-grid' : 'project-grid project-grid--editorial'}" aria-label="${t.gridLabel}"${isLaunch || catalog.status !== 'ok' ? '' : html` data-cursor-label="${t.viewProduct}"`}>${content}</section>${withNewsletter ? newsletterBlock(lang, subscription) : ''}`,
   });
 }

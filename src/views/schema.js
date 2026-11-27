@@ -1,8 +1,7 @@
 // schema.org JSON-LD builders shared by every page.
-import { ORIGIN, PERSON_ID, PORTRAIT, SOCIAL, WEBSITE_ID } from '../config.js';
+import { ORIGIN, PERSON_ID, PORTRAIT, PORTRAIT_CROPS, SOCIAL, WEBSITE_ID } from '../config.js';
 import { CONTENT, PAGES, ROLE } from '../content.js';
 
-const portraitUrl = ORIGIN + PORTRAIT.path;
 
 export const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
 
@@ -12,14 +11,14 @@ export const person = (lang) => ({
   name: 'Javier Traver',
   alternateName: ['SIRTRAVER', 'sirtraver'],
   url: `${ORIGIN}/`,
-  image: {
+  image: [PORTRAIT, ...PORTRAIT_CROPS].map(({ path, width, height }) => ({
     '@type': 'ImageObject',
-    contentUrl: portraitUrl,
-    url: portraitUrl,
-    width: PORTRAIT.width,
-    height: PORTRAIT.height,
+    contentUrl: ORIGIN + path,
+    url: ORIGIN + path,
+    width,
+    height,
     caption: CONTENT[lang].personCaption,
-  },
+  })),
   jobTitle: ROLE,
   description: `${ROLE} · Madrid, Spain. Visual identity, marketing, advertising and practical AI for creative work.`,
   homeLocation: { '@type': 'Place', name: 'Madrid, Spain' },
@@ -64,4 +63,21 @@ export const itemList = (name, items) => ({
   '@type': 'ItemList',
   name,
   itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, item })),
+});
+
+/** The profile photo as the page's main image (search result thumbnail). */
+export const portraitImage = (lang, id) => ({
+  '@type': 'ImageObject',
+  '@id': id,
+  contentUrl: ORIGIN + PORTRAIT.path,
+  url: ORIGIN + PORTRAIT.path,
+  name: 'Javier Traver (sirtraver)',
+  caption: CONTENT[lang].about.portraitAlt,
+  width: PORTRAIT.width,
+  height: PORTRAIT.height,
+  representativeOfPage: true,
+  about: { '@id': PERSON_ID },
+  creator: { '@id': PERSON_ID },
+  creditText: 'Javier Traver',
+  copyrightNotice: '© Javier Traver',
 });

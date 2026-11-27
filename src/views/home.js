@@ -1,10 +1,10 @@
-import { PERSON_ID } from '../config.js';
+import { ORIGIN, PERSON_ID } from '../config.js';
 import { ARCHIVE_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
 import { absoluteUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { largestUrl, picture } from '../lib/picture.js';
 import { layout } from './layout.js';
-import { breadcrumbs, graph, itemList, person, webPage, website } from './schema.js';
+import { breadcrumbs, graph, itemList, person, portraitImage, webPage, website } from './schema.js';
 import { sectionIntro } from './section-intro.js';
 
 const imageId = (project) => `${absoluteUrl('/')}#project-image-${project.slug}`;
@@ -51,8 +51,11 @@ function schema(lang, projects) {
       lang,
       name: t.title,
       description: t.description,
-      ...(projects[0] ? { primaryImageOfPage: { '@id': imageId(projects[0]) } } : {}),
+      // The face, not a project cover: searches for «sirtraver» or «Javier Traver» show it as the thumbnail.
+      primaryImageOfPage: { '@id': `${ORIGIN}/#portrait` },
+      image: { '@id': `${ORIGIN}/#portrait` },
     }),
+    portraitImage(lang, `${ORIGIN}/#portrait`),
     breadcrumbs(lang),
     itemList(
       t.listName,
@@ -97,7 +100,7 @@ export function homePage(lang, { projects, archived = 0 }) {
     schema: schema(lang, projects),
     // Cards are plain links to the case studies; the transition between them is a View Transition (site.css).
     body: html`${sectionIntro(lang, t.heading, t.lead)}
-<div class="work-heading"><h2>${t.workTitle}<span class="work-count">${String(projects.length).padStart(2, '0')}</span></h2><span>${t.workOrder}</span></div>
+<div class="work-heading"><h2>${t.workTitle}<span class="work-count" data-count="${String(projects.length).padStart(2, '0')}" aria-hidden="true"></span></h2><span>${t.workOrder}</span></div>
 <section class="project-grid project-grid--editorial" aria-label="${t.gridLabel}" data-cursor-label="${t.viewProject}">${projects.map((p, i) => projectCard(p, lang, { priority: i === 0 }))}</section>
 ${archived ? html`<p class="archive-link"><a class="more-button" href="${ARCHIVE_PAGE[lang]}">${t.archive} <span aria-hidden="true">→</span></a></p>` : ''}
 `,

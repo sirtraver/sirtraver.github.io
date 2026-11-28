@@ -1,5 +1,21 @@
 [
  {
+  "file": "imagenes/remilgo-sobras-latas-nevera.webp",
+  "caption": {
+   "es": "El problema: sobras.",
+   "en": "The problem: leftovers."
+  },
+  "row": "problema"
+ },
+ {
+  "file": "imagenes/remilgo-lineal-comida-gato-tienda.webp",
+  "caption": {
+   "es": "Un lineal a ciegas.",
+   "en": "A blind shelf."
+  },
+  "row": "problema"
+ },
+ {
   "file": "imagenes/remilgo-identidad-logotipo-plato-tres-estados.webp",
   "caption": {
    "es": "La «o» es un plato.",
@@ -16,17 +32,74 @@
   "row": "identidad"
  },
  {
-  "file": "imagenes/remilgo-gama-seis-recetas-tarrinas-comida-gato.webp",
+  "file": "imagenes/remilgo-ni-lo-olio-gato-negro-cuenco.webp",
   "caption": {
-   "es": "Seis recetas.",
-   "en": "Six recipes."
-  }
+   "es": "Ni lo olió.",
+   "en": "Didn't even sniff it."
+  },
+  "row": "veredictos"
+ },
+ {
+  "file": "imagenes/remilgo-lo-probo-gato-naranja-relamiendose.webp",
+  "caption": {
+   "es": "Lo probó.",
+   "en": "Tasted it."
+  },
+  "row": "veredictos"
+ },
+ {
+  "file": "imagenes/remilgo-plato-limpio-cuenco-vacio-sol.webp",
+  "caption": {
+   "es": "Plato limpio.",
+   "en": "Clean plate."
+  },
+  "row": "veredictos"
+ },
+ {
+  "file": "imagenes/remilgo-mano-pelando-tapa-tarrina.webp",
+  "caption": {
+   "es": "Pela y sirve.",
+   "en": "Peel and serve."
+  },
+  "row": "uso"
+ },
+ {
+  "file": "imagenes/remilgo-sirviendo-atun-cuenco-gato.webp",
+  "caption": {
+   "es": "Una toma.",
+   "en": "One meal."
+  },
+  "row": "uso"
+ },
+ {
+  "file": "imagenes/remilgo-bigotes-gato-oliendo-cuenco.webp",
+  "caption": {
+   "es": "Lo huele.",
+   "en": "He sniffs."
+  },
+  "row": "detalle"
+ },
+ {
+  "file": "imagenes/remilgo-bodegon-tres-veredictos-cuencos.webp",
+  "caption": {
+   "es": "Tres platos.",
+   "en": "Three plates."
+  },
+  "row": "detalle"
+ },
+ {
+  "file": "imagenes/remilgo-patas-gato-tarrina-salmon.webp",
+  "caption": {
+   "es": "50 g.",
+   "en": "50 g."
+  },
+  "row": "detalle"
  },
  {
   "file": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro.webp",
   "caption": {
-   "es": "Ni lo olió.",
-   "en": "Didn't even sniff it."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles",
   "lang": "es"
@@ -34,8 +107,8 @@
  {
   "file": "imagenes/remilgo-cartel-lo-probo-gato-naranja.webp",
   "caption": {
-   "es": "Lo probó.",
-   "en": "Tasted it."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles",
   "lang": "es"
@@ -43,8 +116,8 @@
  {
   "file": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio.webp",
   "caption": {
-   "es": "Plato limpio.",
-   "en": "Clean plate."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles",
   "lang": "es"
@@ -52,8 +125,8 @@
  {
   "file": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro-en.webp",
   "caption": {
-   "es": "Ni lo olió.",
-   "en": "Didn't even sniff it."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles-en",
   "lang": "en"
@@ -61,8 +134,8 @@
  {
   "file": "imagenes/remilgo-cartel-lo-probo-gato-naranja-en.webp",
   "caption": {
-   "es": "Lo probó.",
-   "en": "Tasted it."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles-en",
   "lang": "en"
@@ -70,8 +143,8 @@
  {
   "file": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio-en.webp",
   "caption": {
-   "es": "Plato limpio.",
-   "en": "Clean plate."
+   "es": "Cartel.",
+   "en": "Poster."
   },
   "row": "carteles-en",
   "lang": "en"
@@ -81,16 +154,15 @@
   "caption": {
    "es": "En la calle.",
    "en": "On the street."
-  },
-  "row": "calle"
+  }
  },
  {
-  "file": "imagenes/remilgo-metro-madrid-triptico-veredictos.webp",
+  "file": "imagenes/remilgo-caja-de-cata-entrega-puerta.webp",
   "caption": {
-   "es": "En el metro.",
-   "en": "In the metro."
+   "es": "La entrega.",
+   "en": "Delivery."
   },
-  "row": "calle"
+  "row": "caja"
  },
  {
   "file": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
@@ -98,15 +170,47 @@
    "es": "La caja de cata.",
    "en": "The tasting box."
   },
+  "row": "caja"
+ },
+ {
+  "file": "imagenes/remilgo-gato-dentro-caja-de-cata.webp",
+  "caption": {
+   "es": "La caja también.",
+   "en": "The box, too."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-el-mes-de-mishi-calendario.webp",
+  "caption": {
+   "es": "El mes de Mishi.",
+   "en": "Mishi's month."
+  },
   "row": "casa"
  },
  {
   "file": "imagenes/remilgo-app-veredicto-movil-gato.webp",
   "caption": {
-   "es": "Marcar el veredicto.",
-   "en": "Tapping the verdict."
+   "es": "La app.",
+   "en": "The app."
   },
   "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-mancha-sol-sombra-gato.webp",
+  "caption": {
+   "es": "Mundo de marca.",
+   "en": "Brand world."
+  },
+  "row": "marca"
+ },
+ {
+  "file": "imagenes/remilgo-story-gato-juez.webp",
+  "caption": {
+   "es": "El juez.",
+   "en": "The judge."
+  },
+  "row": "marca"
  },
  {
   "file": "imagenes/remilgo-post-tu-gato-no-es-dificil.webp",
@@ -114,7 +218,7 @@
    "es": "Redes.",
    "en": "Social."
   },
-  "row": "redes",
+  "row": "marca",
   "lang": "es"
  },
  {
@@ -123,7 +227,7 @@
    "es": "Cómo funciona.",
    "en": "How it works."
   },
-  "row": "redes",
+  "row": "marca",
   "lang": "es"
  },
  {
@@ -132,7 +236,7 @@
    "es": "Redes.",
    "en": "Social."
   },
-  "row": "redes-en",
+  "row": "marca",
   "lang": "en"
  },
  {
@@ -141,7 +245,7 @@
    "es": "Cómo funciona.",
    "en": "How it works."
   },
-  "row": "redes-en",
+  "row": "marca",
   "lang": "en"
  },
  {

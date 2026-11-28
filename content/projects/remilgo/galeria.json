@@ -1,0 +1,154 @@
+[
+ {
+  "file": "imagenes/remilgo-identidad-logotipo-plato-tres-estados.webp",
+  "caption": {
+   "es": "La «o» es un plato.",
+   "en": "The «o» is a plate."
+  },
+  "row": "identidad"
+ },
+ {
+  "file": "imagenes/remilgo-veredicto-plato-limpio-lo-probo-ni-lo-olio.webp",
+  "caption": {
+   "es": "El veredicto.",
+   "en": "The verdict."
+  },
+  "row": "identidad"
+ },
+ {
+  "file": "imagenes/remilgo-gama-seis-recetas-tarrinas-comida-gato.webp",
+  "caption": {
+   "es": "Seis recetas.",
+   "en": "Six recipes."
+  }
+ },
+ {
+  "file": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro.webp",
+  "caption": {
+   "es": "Ni lo olió.",
+   "en": "Didn't even sniff it."
+  },
+  "row": "carteles",
+  "lang": "es"
+ },
+ {
+  "file": "imagenes/remilgo-cartel-lo-probo-gato-naranja.webp",
+  "caption": {
+   "es": "Lo probó.",
+   "en": "Tasted it."
+  },
+  "row": "carteles",
+  "lang": "es"
+ },
+ {
+  "file": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio.webp",
+  "caption": {
+   "es": "Plato limpio.",
+   "en": "Clean plate."
+  },
+  "row": "carteles",
+  "lang": "es"
+ },
+ {
+  "file": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro-en.webp",
+  "caption": {
+   "es": "Ni lo olió.",
+   "en": "Didn't even sniff it."
+  },
+  "row": "carteles-en",
+  "lang": "en"
+ },
+ {
+  "file": "imagenes/remilgo-cartel-lo-probo-gato-naranja-en.webp",
+  "caption": {
+   "es": "Lo probó.",
+   "en": "Tasted it."
+  },
+  "row": "carteles-en",
+  "lang": "en"
+ },
+ {
+  "file": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio-en.webp",
+  "caption": {
+   "es": "Plato limpio.",
+   "en": "Clean plate."
+  },
+  "row": "carteles-en",
+  "lang": "en"
+ },
+ {
+  "file": "imagenes/remilgo-mupi-calle-madrid-ni-lo-olio.webp",
+  "caption": {
+   "es": "En la calle.",
+   "en": "On the street."
+  },
+  "row": "calle"
+ },
+ {
+  "file": "imagenes/remilgo-metro-madrid-triptico-veredictos.webp",
+  "caption": {
+   "es": "En el metro.",
+   "en": "In the metro."
+  },
+  "row": "calle"
+ },
+ {
+  "file": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
+  "caption": {
+   "es": "La caja de cata.",
+   "en": "The tasting box."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-app-veredicto-movil-gato.webp",
+  "caption": {
+   "es": "Marcar el veredicto.",
+   "en": "Tapping the verdict."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-post-tu-gato-no-es-dificil.webp",
+  "caption": {
+   "es": "Redes.",
+   "en": "Social."
+  },
+  "row": "redes",
+  "lang": "es"
+ },
+ {
+  "file": "imagenes/remilgo-post-como-funciona.webp",
+  "caption": {
+   "es": "Cómo funciona.",
+   "en": "How it works."
+  },
+  "row": "redes",
+  "lang": "es"
+ },
+ {
+  "file": "imagenes/remilgo-post-tu-gato-no-es-dificil-en.webp",
+  "caption": {
+   "es": "Redes.",
+   "en": "Social."
+  },
+  "row": "redes-en",
+  "lang": "en"
+ },
+ {
+  "file": "imagenes/remilgo-post-como-funciona-en.webp",
+  "caption": {
+   "es": "Cómo funciona.",
+   "en": "How it works."
+  },
+  "row": "redes-en",
+  "lang": "en"
+ },
+ {
+  "file": "imagenes/remilgo-web-pagina-producto-caja-de-cata.webp",
+  "caption": {
+   "es": "Página de producto.",
+   "en": "Product page."
+  }
+ }
+]

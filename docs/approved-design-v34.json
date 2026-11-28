@@ -1,9 +1,9 @@
 {
-  "version": "v93 — SEO: profile photo as search thumbnail, long gallery alts, project count via CSS",
+  "version": "v-remilgo — REMILGO case added (home grid and archive gain one card)",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "a30c273503257666fe07fe286575edf5f23efbfbc5d77468c7de61540a214d9f",
-    "/es/": "862f9d158eb7fe9c9c8c5a312f6452457dd77cd5a458c5ca5b7d7ca9a8d14c50",
+    "/": "9559beffe05c56f066c8c1b32de5e953e2137666607fa04c312b65ae32d4462b",
+    "/es/": "301adcc465fc1df4ae4642b0298ec1664a39747c05c494db0a71bbf266af7d7a",
     "/about/": "eb0999e5bcf1d5fad836293b8027d66aaced4300e3fa4414851cd4ae867b0a86",
     "/es/about/": "e8bdf46c5a7405389fd03fe85fc201fbe97877bdf0950c35af929638fc1e09b4",
     "/resources/": "a9a6e0c3e711202f4578c7bbc5c6533c3137d6f5d44b519520507ae757e9cee0",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 100289,
   "cssPrefixHash": "6d66594d46a06167adffafce91a81a8e7a6019c3853667211bca7b22e3e93d5a",
   "homeShellHashes": {
-    "/": "20bb8ee33c18f9a7850f5d843b53fd35234543ea1ec2e0472a32a7dbc24e410e",
-    "/es/": "da8fce2b373b9eb05472a9a5486f4d57fc6c8ad5e6035b9bfc75fece3abea4f9"
+    "/": "29c6457b677b7cfe9a098359d415f6e9e6a4b6e392af47055c6ebb19771bc298",
+    "/es/": "0ef71ac2c96ea1a11b97b440b7e4c3b4259d45e2bea7290ba568ae48288a7b9f"
   },
   "resourcesShellHashes": {
     "/resources/": "bf304c6e6146c0d52e1ef4da3c3c46d6e279f0f4ea43bb09005250e74f76d7d1",

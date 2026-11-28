@@ -1,0 +1,119 @@
+{
+  "name": "REMILGO",
+  "date": "2026-11-28",
+  "order": 0,
+  "category": "Visual identity",
+  "conceptual": true,
+  "draft": false,
+  "intro": {
+    "es": "Spec work. Comida húmeda para gatos por suscripción que aprende de lo que tu gato se come.",
+    "en": "Spec work. A wet cat food subscription that learns from what your cat actually eats."
+  },
+  "client": "",
+  "role": {
+    "es": "Investigación, estrategia, naming, identidad, packaging, campaña y dirección de arte",
+    "en": "Research, strategy, naming, identity, packaging, campaign and art direction"
+  },
+  "deliverables": {
+    "es": [
+      "Naming e identidad",
+      "Tarrina, etiqueta y caja",
+      "Producto en 3D",
+      "Campaña y redes",
+      "App, web y email"
+    ],
+    "en": [
+      "Naming and identity",
+      "Pot, label and box",
+      "3D product",
+      "Campaign and social",
+      "App, web and email"
+    ]
+  },
+  "tools": [
+    "Blender",
+    "Gemini",
+    "Claude"
+  ],
+  "behance": "",
+  "featured": false,
+  "archived": false,
+  "portfolioOrder": 1,
+  "hover": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
+  "coverPosition": "60% 70%",
+  "caseStudy": [
+    {
+      "title": {
+        "es": "El reto",
+        "en": "The challenge"
+      },
+      "text": {
+        "es": "El dueño compra latas a ciegas, el gato las huele, se da la vuelta y la comida acaba en la basura.",
+        "en": "Owners buy cans blind; the cat sniffs, turns away, and the food ends up in the bin."
+      }
+    },
+    {
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "«El gato decide.» Raciones de una toma y un veredicto en tres platos (limpio, a medias o intacto) que ajusta cada caja.",
+        "en": "“The cat decides.” Single-serve pots and a three-plate verdict (clean, half or untouched) that adjusts every box."
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Investigación, naming, identidad, seis tapas, etiqueta con troquel real, caja de cata, producto en 3D, carteles, app, web y email.",
+        "en": "Research, naming, identity, six lids, a label on a real dieline, tasting box, 3D product, posters, app, web and email."
+      }
+    }
+  ],
+  "designDetails": [],
+  "palette": [
+    {
+      "name": {
+        "es": "Mandarina",
+        "en": "Mandarin"
+      },
+      "hex": "#FF6B35",
+      "share": 25
+    },
+    {
+      "name": {
+        "es": "Tinta",
+        "en": "Ink"
+      },
+      "hex": "#23201C",
+      "share": 20
+    },
+    {
+      "name": {
+        "es": "Crema",
+        "en": "Cream"
+      },
+      "hex": "#FFF4E6",
+      "share": 45
+    },
+    {
+      "name": {
+        "es": "Yema",
+        "en": "Yolk"
+      },
+      "hex": "#FFC94A",
+      "share": 10
+    }
+  ],
+  "paletteNote": {
+    "es": "",
+    "en": ""
+  },
+  "result": {
+    "es": "Proyecto conceptual: REMILGO es una marca inventada. El caso completo, con el manual de marca, está disponible bajo petición.",
+    "en": "Concept project: REMILGO is an invented brand. The full case, including the brand manual, is available on request."
+  }
+}

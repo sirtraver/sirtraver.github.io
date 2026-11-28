@@ -1,9 +1,9 @@
 {
-  "version": "v-remilgo-2 — REMILGO gallery: every generated scene, no render or metro mockup",
+  "version": "v-remilgo-3 — REMILGO: street-panel cover, product first, kerning fixes",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "8ec6d719da780a79cf1c71b2e88a9c5f63bec7b2d2c02a3892aa08709a105291",
-    "/es/": "2c995455fe1b0e17ca90618c9d0e09480fbd07612c01ad106be26ddcd37f5803",
+    "/": "94d79be6c3044770e5c686620dd55c846dd38ba53a6039de1e662944f05f4124",
+    "/es/": "e8e109838264f057146b9489d1b450247520220a6583706ca9344ee63ef15ba4",
     "/about/": "eb0999e5bcf1d5fad836293b8027d66aaced4300e3fa4414851cd4ae867b0a86",
     "/es/about/": "e8bdf46c5a7405389fd03fe85fc201fbe97877bdf0950c35af929638fc1e09b4",
     "/resources/": "a9a6e0c3e711202f4578c7bbc5c6533c3137d6f5d44b519520507ae757e9cee0",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 100289,
   "cssPrefixHash": "6d66594d46a06167adffafce91a81a8e7a6019c3853667211bca7b22e3e93d5a",
   "homeShellHashes": {
-    "/": "0f6c2506795b52c5a8814f5c700fd1a415e29cb2dc1d0db2730fa18697f4ec33",
-    "/es/": "29842e8aec3280ca9165909f645230d5fc0abab131ca63378d9e5c4ae1eabbfa"
+    "/": "4e471c178616648a6824c33365f6add82e5b4d7313308e19b68e8a4b1f7631c2",
+    "/es/": "7faf04006a059f16115dbb39b6e35c0d064a5c7aa756d76c5befe300404380d5"
   },
   "resourcesShellHashes": {
     "/resources/": "bf304c6e6146c0d52e1ef4da3c3c46d6e279f0f4ea43bb09005250e74f76d7d1",

@@ -1,21 +1,5 @@
 [
  {
-  "file": "imagenes/remilgo-sobras-latas-nevera.webp",
-  "caption": {
-   "es": "El problema: sobras.",
-   "en": "The problem: leftovers."
-  },
-  "row": "problema"
- },
- {
-  "file": "imagenes/remilgo-lineal-comida-gato-tienda.webp",
-  "caption": {
-   "es": "Un lineal a ciegas.",
-   "en": "A blind shelf."
-  },
-  "row": "problema"
- },
- {
   "file": "imagenes/remilgo-identidad-logotipo-plato-tres-estados.webp",
   "caption": {
    "es": "La «o» es un plato.",
@@ -56,6 +40,13 @@
   "row": "veredictos"
  },
  {
+  "file": "imagenes/remilgo-bodegon-tres-veredictos-cuencos.webp",
+  "caption": {
+   "es": "Tres platos.",
+   "en": "Three plates."
+  }
+ },
+ {
   "file": "imagenes/remilgo-mano-pelando-tapa-tarrina.webp",
   "caption": {
    "es": "Pela y sirve.",
@@ -72,18 +63,18 @@
   "row": "uso"
  },
  {
+  "file": "imagenes/remilgo-come-con-ganas-gato-atigrado.webp",
+  "caption": {
+   "es": "Come con ganas.",
+   "en": "Eating happily."
+  },
+  "row": "uso"
+ },
+ {
   "file": "imagenes/remilgo-bigotes-gato-oliendo-cuenco.webp",
   "caption": {
    "es": "Lo huele.",
    "en": "He sniffs."
-  },
-  "row": "detalle"
- },
- {
-  "file": "imagenes/remilgo-bodegon-tres-veredictos-cuencos.webp",
-  "caption": {
-   "es": "Tres platos.",
-   "en": "Three plates."
   },
   "row": "detalle"
  },
@@ -94,6 +85,62 @@
    "en": "50 g."
   },
   "row": "detalle"
+ },
+ {
+  "file": "imagenes/remilgo-caja-de-cata-entrega-puerta.webp",
+  "caption": {
+   "es": "La entrega.",
+   "en": "Delivery."
+  },
+  "row": "caja"
+ },
+ {
+  "file": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
+  "caption": {
+   "es": "La caja de cata.",
+   "en": "The tasting box."
+  },
+  "row": "caja"
+ },
+ {
+  "file": "imagenes/remilgo-gato-dentro-caja-de-cata.webp",
+  "caption": {
+   "es": "La caja también.",
+   "en": "The box, too."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-el-mes-de-mishi-calendario.webp",
+  "caption": {
+   "es": "El mes de Mishi.",
+   "en": "Mishi's month."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-app-veredicto-movil-gato.webp",
+  "caption": {
+   "es": "La app.",
+   "en": "The app."
+  },
+  "row": "casa"
+ },
+ {
+  "file": "imagenes/remilgo-sobras-latas-nevera.webp",
+  "caption": {
+   "es": "El problema: sobras.",
+   "en": "The problem: leftovers."
+  },
+  "row": "problema"
+ },
+ {
+  "file": "imagenes/remilgo-lineal-comida-gato-tienda.webp",
+  "caption": {
+   "es": "Un lineal a ciegas.",
+   "en": "A blind shelf."
+  },
+  "row": "problema"
  },
  {
   "file": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro.webp",
@@ -148,53 +195,6 @@
   },
   "row": "carteles-en",
   "lang": "en"
- },
- {
-  "file": "imagenes/remilgo-mupi-calle-madrid-ni-lo-olio.webp",
-  "caption": {
-   "es": "En la calle.",
-   "en": "On the street."
-  }
- },
- {
-  "file": "imagenes/remilgo-caja-de-cata-entrega-puerta.webp",
-  "caption": {
-   "es": "La entrega.",
-   "en": "Delivery."
-  },
-  "row": "caja"
- },
- {
-  "file": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
-  "caption": {
-   "es": "La caja de cata.",
-   "en": "The tasting box."
-  },
-  "row": "caja"
- },
- {
-  "file": "imagenes/remilgo-gato-dentro-caja-de-cata.webp",
-  "caption": {
-   "es": "La caja también.",
-   "en": "The box, too."
-  },
-  "row": "casa"
- },
- {
-  "file": "imagenes/remilgo-el-mes-de-mishi-calendario.webp",
-  "caption": {
-   "es": "El mes de Mishi.",
-   "en": "Mishi's month."
-  },
-  "row": "casa"
- },
- {
-  "file": "imagenes/remilgo-app-veredicto-movil-gato.webp",
-  "caption": {
-   "es": "La app.",
-   "en": "The app."
-  },
-  "row": "casa"
  },
  {
   "file": "imagenes/remilgo-mancha-sol-sombra-gato.webp",

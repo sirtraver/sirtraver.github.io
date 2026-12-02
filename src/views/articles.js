@@ -16,7 +16,7 @@ const readyImage = (article, key) => {
   return image && assets[image.src] ? image : null;
 };
 
-const figure = (image, lang, priority = false) => html`<figure class="article-figure"><img src="${assetUrl(image.src)}" alt="${image.alt[lang]}" width="${image.width}" height="${image.height}" ${priority ? html`fetchpriority="high"` : html`loading="lazy"`} decoding="async"></figure>`;
+const figure = (image, lang, priority = false) => html`<figure class="article-figure"><img src="${assetUrl(image.src)}" alt="${image.alt[lang]}" width="${image.width}" height="${image.height}" style="background-color:${image.color ?? "#ecebe7"}" ${priority ? html`fetchpriority="high"` : html`loading="lazy"`} decoding="async"></figure>`;
 
 const readingMinutes = (a) => {
   const words = [a.lead, ...a.sections.flatMap(([, paragraphs]) => paragraphs)].join(' ').split(/\s+/).length;

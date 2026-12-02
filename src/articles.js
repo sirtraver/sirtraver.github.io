@@ -38,20 +38,20 @@ export const ARTICLES = [
     tag: { es: 'Notas · Internet y diseño', en: 'Notes · Internet and design' },
     images: {
       cover: {
-        src: `${NOTES_DIR}/diseno-que-no-se-ve-portada.jpg`, width: 1600, height: 1067,
-        alt: { es: 'Mesa de estudio de diseño con una pieza gráfica rodeada de la información que la acompaña: contacto del cliente, fecha de entrega y archivos.', en: 'Design studio desk with a graphic piece surrounded by the information behind it: client contact, delivery date and files.' },
+        src: `${NOTES_DIR}/diseno-que-no-se-ve-portada.jpg`, width: 1536, height: 1024, color: '#c8b8a8',
+        alt: { es: 'Cartel terminado de formas rojas sobre una mesa de estudio, rodeado del trabajo que no se ve: pruebas corregidas, libreta, memoria USB y tableta con miniaturas.', en: 'Finished poster with red shapes on a studio desk, surrounded by the work you don’t see: corrected proofs, notebook, USB stick and a tablet with thumbnails.' },
       },
       contacts: {
-        src: `${NOTES_DIR}/gestion-contactos-crm-diseno.jpg`, width: 1600, height: 1067,
-        alt: { es: 'Ficha de cliente en un CRM con notas del proyecto, desde el primer contacto hasta la entrega.', en: 'Client record in a CRM with project notes, from first contact to delivery.' },
+        src: `${NOTES_DIR}/gestion-contactos-crm-diseno.jpg`, width: 1536, height: 1024, color: '#a89898',
+        alt: { es: 'Ficha de cliente en un portátil con las fases del proyecto marcadas, junto a pruebas tipográficas descartadas y un móvil.', en: 'Client record on a laptop with the project stages marked, next to rejected type proofs and a phone.' },
       },
       calendar: {
-        src: `${NOTES_DIR}/calendario-proyecto-diseno.jpg`, width: 1600, height: 1067,
-        alt: { es: 'Calendario de un proyecto de identidad visual con briefing, rondas de revisión y entrega final.', en: 'Calendar of a visual identity project with briefing, review rounds and final delivery.' },
+        src: `${NOTES_DIR}/calendario-proyecto-diseno.jpg`, width: 1536, height: 1024, color: '#d8c8b8',
+        alt: { es: 'Calendario en papel con los hitos del proyecto marcados con pegatinas amarillas y unidos a lápiz, junto a la agenda en la tableta y el móvil.', en: 'Paper planner with the project milestones marked with yellow stickers joined in pencil, next to the calendar on a tablet and phone.' },
       },
       media: {
-        src: `${NOTES_DIR}/formatos-imagen-metadatos-iptc.jpg`, width: 1600, height: 1067,
-        alt: { es: 'Archivos de imagen en JPEG, PNG, WebP y AVIF junto a sus metadatos IPTC de autoría.', en: 'Image files in JPEG, PNG, WebP and AVIF next to their IPTC authorship metadata.' },
+        src: `${NOTES_DIR}/formatos-imagen-metadatos-iptc.jpg`, width: 1536, height: 1024, color: '#b8b8b8',
+        alt: { es: 'Cuatro versiones de una misma fotografía comparadas en el monitor, con el panel de metadatos abierto, y sus copias impresas bajo una lupa.', en: 'Four versions of the same photograph compared on a monitor with the metadata panel open, and their prints under a loupe.' },
       },
     },
     es: {

@@ -7,7 +7,6 @@
 //            'cover' goes under the title; a section shows the image named in its 3rd item.
 //            An image is only rendered once its file exists in public/ (see views/articles.js).
 //   sources  [{ text, url }]   numbered source list at the end
-//   note     {es, en}          small print at the end
 //   cta      false             hides the contact block (posts that are not about the service)
 
 export const ARTICLES_PAGE = { en: '/blog/', es: '/es/blog/' };
@@ -70,7 +69,6 @@ export const ARTICLES = [
           'Contactos, calendarios y multimedia parecen herramientas de oficina, pero en un estudio creativo son la estructura que sostiene el trabajo visual. Mi conclusión es sencilla: diseñar bien también es ordenar bien. Un cliente bien documentado, unas fechas claras y unos archivos bien nombrados y firmados hacen que el diseño llegue a tiempo, se vea como debe y, además, se pueda encontrar en Internet.',
         ]],
       ],
-      note: 'Entrada elaborada para la asignatura Marketing Digital (Grado Superior de Marketing y Publicidad, UFV). Imágenes: Javier Traver Villanueva; los clientes y proyectos que aparecen en ellas son ficticios.',
     },
     en: {
       title: 'The design you don’t see: contacts, calendars and files',
@@ -92,7 +90,6 @@ export const ARTICLES = [
           'Contacts, calendars and media look like office tools, but in a creative studio they are the structure that holds the visual work up. My conclusion is simple: designing well is also organising well. A well-documented client, clear dates and well-named, signed files make the design arrive on time, look the way it should and, on top of that, be findable on the Internet.',
         ]],
       ],
-      note: 'Post written for the Digital Marketing module (Higher Vocational Diploma in Marketing and Advertising, UFV). Images: Javier Traver Villanueva; the clients and projects shown in them are fictional.',
     },
     sources: [
       { text: 'Rodríguez, J. (2026). Marketing Digital. Tema 2: El uso de Internet, correo y transferencia de archivos, apartado 4 «Otros servicios». Apuntes de clase, FP Superior UFV.' },

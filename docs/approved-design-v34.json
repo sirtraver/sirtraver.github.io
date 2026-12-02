@@ -1,23 +1,23 @@
 {
-  "version": "v-remilgo-3 — REMILGO: street-panel cover, product first, kerning fixes",
+  "version": "v95 — Blog: section in the main nav, portfolio card grid with hover zoom, first post with images",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "94d79be6c3044770e5c686620dd55c846dd38ba53a6039de1e662944f05f4124",
-    "/es/": "e8e109838264f057146b9489d1b450247520220a6583706ca9344ee63ef15ba4",
-    "/about/": "eb0999e5bcf1d5fad836293b8027d66aaced4300e3fa4414851cd4ae867b0a86",
-    "/es/about/": "e8bdf46c5a7405389fd03fe85fc201fbe97877bdf0950c35af929638fc1e09b4",
-    "/resources/": "a9a6e0c3e711202f4578c7bbc5c6533c3137d6f5d44b519520507ae757e9cee0",
-    "/es/resources/": "b16bcb204c720cd7b9b8ab98d3915d637d6abf4b103fa1d24f7d2985d1fcb81f"
+    "/": "4d16cc1d9015e28cde0f2be4ee25c26326cd400de3c6d832c7a5a75b7990d8a7",
+    "/es/": "c31d03fec4786a05b7b89058a500fae1c868863569413fb6a1dd4920c318112a",
+    "/about/": "a45af2c5ca946db40c1ce091a13d2aeca6e3eecbb90f2df33e41921129d9e544",
+    "/es/about/": "98214f85223694dd12c823a13ecd8051a21e605b3da79ddcc47df2905fc58677",
+    "/resources/": "79d8db344401fa11c3a60e64cad0d01466183c757ebd317dea09a8052e83971e",
+    "/es/resources/": "ffdcfc9d76113624696596d674d0dfc8159d2d800d624dd68c5595301ce656ba"
   },
-  "cssPrefixBytes": 100289,
-  "cssPrefixHash": "6d66594d46a06167adffafce91a81a8e7a6019c3853667211bca7b22e3e93d5a",
+  "cssPrefixBytes": 102923,
+  "cssPrefixHash": "db8ee1a947ef0cf33a1fb329502edb270972b102a26de7bedf264c975b31ba75",
   "homeShellHashes": {
-    "/": "4e471c178616648a6824c33365f6add82e5b4d7313308e19b68e8a4b1f7631c2",
-    "/es/": "7faf04006a059f16115dbb39b6e35c0d064a5c7aa756d76c5befe300404380d5"
+    "/": "e5aa256309f041881c5b996159607ca84db56d00301f4f290ac9251451d55763",
+    "/es/": "b0d25ba104f15664368f4b81574661e40f8242ce340eb0ffa6f56ec1e3bb908e"
   },
   "resourcesShellHashes": {
-    "/resources/": "bf304c6e6146c0d52e1ef4da3c3c46d6e279f0f4ea43bb09005250e74f76d7d1",
-    "/es/resources/": "8c03f43588790488d3565b9d5bd37c6504e1809f7349515c23f861327a3b4c2c"
+    "/resources/": "3f55b540920b0a8868ed2b040bf6fb303dd905433807e76983c7992c98051fba",
+    "/es/resources/": "55738863fe116a372ad87afb127ab90e4324d88f45ea4d61b1a341a2c3e2cf69"
   },
   "resourcesFormHashes": {
     "/resources/": "e19767a861744e4080de6efe0aba4f82e1013f3b6ac605bc793ffa9b02a6c273",

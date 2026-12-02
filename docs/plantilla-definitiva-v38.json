@@ -1,8 +1,8 @@
 {
-  "version": "v-remilgo-3 — REMILGO: street-panel cover, product first, kerning fixes",
+  "version": "v95 — Blog: section in the main nav, portfolio card grid with hover zoom, first post with images",
   "commit": "see git log",
   "visualFiles": {
-    "public/assets/site.css": "6d66594d46a06167adffafce91a81a8e7a6019c3853667211bca7b22e3e93d5a",
+    "public/assets/site.css": "db8ee1a947ef0cf33a1fb329502edb270972b102a26de7bedf264c975b31ba75",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
     "public/assets/navigation.js": "aa7dd27eed7b009a4295a1b2c1b05a0e7502f080247cfa9370216f8e50f9ecea",

@@ -165,11 +165,11 @@ test('the launch page lists the upcoming resource types', async () => {
 });
 
 
-test('header keeps the three pages and languages with no Social button', async () => {
+test('header keeps the four pages (with Blog) and languages with no Social button', async () => {
   const html = await (await get('/es/')).text();
   const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
   const nav = header.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<a /g) || []).length, 3);
+  assert.equal((nav.match(/<a /g) || []).length, 4);
   assert.ok(!header.includes('header-actions'));
   assert.ok(!header.includes('social-menu'));
   assert.ok(header.includes('language-links'));

@@ -17,8 +17,8 @@ function header(lang, page, alternates) {
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open="${menuLabel[lang].open}" data-close="${menuLabel[lang].close}">${menuLabel[lang].open}</button>
   <div class="site-menu" id="site-menu">
   <nav aria-label="${t.mainNavLabel}">
-    ${['home', 'resources', 'about'].map(
-      (key) => html`<a href="${PAGES[key][lang]}"${key === page ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`,
+    ${[['home', PAGES.home], ['resources', PAGES.resources], ['articles', ARTICLES_PAGE], ['about', PAGES.about]].map(
+      ([key, paths]) => html`<a href="${paths[lang]}"${key === page || (key === 'articles' && page === 'article') ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`,
     )}
   </nav>
   <div class="language-links" role="group" aria-label="${t.languageLabel}">
@@ -33,7 +33,7 @@ function footer(lang, page) {
   const t = CONTENT[lang];
   return html`<footer class="site-footer">
   <div class="footer-legal">
-    <span>© ${new Date().getUTCFullYear()} sirtraver</span><a href="${PAGES.services[lang]}"${page === 'services' ? html` aria-current="page"` : ''}>${t.nav.services}</a><a href="${ARTICLES_PAGE[lang]}"${page === 'articles' ? html` aria-current="page"` : ''}>${t.nav.articles}</a><a href="${PAGES.resources[lang]}"${page === 'resources' ? html` aria-current="page"` : ''}>${t.nav.resources}</a><a href="${LEGAL_PAGES.legal[lang]}">${LEGAL_CONTENT[lang].footer.legal}</a><a href="${LEGAL_PAGES.privacy[lang]}">${LEGAL_CONTENT[lang].footer.privacy}</a>
+    <span>© ${new Date().getUTCFullYear()} sirtraver</span><a href="${PAGES.services[lang]}"${page === 'services' ? html` aria-current="page"` : ''}>${t.nav.services}</a><a href="${PAGES.resources[lang]}"${page === 'resources' ? html` aria-current="page"` : ''}>${t.nav.resources}</a><a href="${LEGAL_PAGES.legal[lang]}">${LEGAL_CONTENT[lang].footer.legal}</a><a href="${LEGAL_PAGES.privacy[lang]}">${LEGAL_CONTENT[lang].footer.privacy}</a>
   </div>
   <span>${t.footerRole}</span>
 </footer>`;

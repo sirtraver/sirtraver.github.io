@@ -2736,3 +2736,29 @@ html:has(dialog[open]) .site-cursor { display: none; }
 @media (max-width: 480px) {
   .about-resume .method-steps li, .about-resume .method-steps li:nth-child(even) { padding: 16px 0; border-left: 0; }
 }
+
+/* Blog: tag, byline, figures, sources */
+.article-list .article-meta { color: var(--muted); font-size: var(--fs-xs); }
+.article-tag { margin: 0; color: var(--muted); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; }
+.article-page .article-meta { margin: 0 0 28px; color: var(--muted); font-size: var(--fs-s); }
+.article-page h1 { line-height: 1.12; }
+.article-figure { margin: 8px 0 28px; }
+.article-figure img { display: block; width: 100%; height: auto; border-radius: var(--r-m); background: #eee; }
+.article-page section .article-figure { margin: 4px 0 20px; }
+.article-sources ol { margin: 0; padding-left: 20px; font-size: var(--fs-s); line-height: 1.6; }
+.article-sources li { margin-bottom: 8px; }
+.article-sources a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.article-note { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid #e6e6e6; color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; }
+
+/* Four pills (with Blog) still fit next to the language switch on phones */
+@media (max-width: 420px) {
+  .site-header, .js .site-header { gap: 4px; padding: 8px 8px; }
+  .site-header nav a, .js .site-menu nav a, .js .site-menu nav.nav-ready a { padding: 0 4px; }
+  .site-header .language-links a, .js .site-menu .language-links a { min-width: 25px; }
+}
+@media (max-width: 360px) {
+  .site-header, .js .site-header { gap: 3px; padding: 8px 6px; }
+  .site-header .wordmark { font-size: 14px; }
+  .site-header nav a, .js .site-menu nav a, .js .site-menu nav.nav-ready a { padding: 0 2px; font-size: 11px; }
+  .site-header .language-links a, .js .site-menu .language-links a { min-width: 21px; }
+}

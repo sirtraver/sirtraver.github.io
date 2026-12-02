@@ -1,4 +1,5 @@
 // All visible copy and metadata, by language. Page templates contain no hard-coded text.
+import { ARTICLES_LEGACY } from './articles.js';
 
 export const LANGUAGES = ['en', 'es'];
 
@@ -19,6 +20,7 @@ export const LEGACY_REDIRECTS = {
   '/recursos/': '/resources/',
   '/recursos/brief-claro/': '/resources/',
   '/sobre-mi/': '/about/',
+  ...ARTICLES_LEGACY,
 };
 
 export const resourcePath = (slug, lang) => `${lang === 'es' ? '/es' : ''}/resources/${slug}/`;
@@ -36,7 +38,7 @@ export const CONTENT = {
     brandLabel: 'sirtraver — Home',
     mainNavLabel: 'Main navigation',
     languageLabel: 'Language',
-    nav: { home: 'Portfolio', services: 'Services', articles: 'Articles', resources: 'Resources', about: 'About' },
+    nav: { home: 'Portfolio', services: 'Services', articles: 'Blog', resources: 'Resources', about: 'About' },
     socialLabel: 'Social profiles',
     emailLabel: 'Email sirtraver',
     footerRole: `Javier Traver · ${ROLE}`,
@@ -262,7 +264,7 @@ export const CONTENT = {
     brandLabel: 'sirtraver — Inicio',
     mainNavLabel: 'Navegación principal',
     languageLabel: 'Idioma',
-    nav: { home: 'Proyectos', services: 'Servicios', articles: 'Artículos', resources: 'Recursos', about: 'Sobre mí' },
+    nav: { home: 'Proyectos', services: 'Servicios', articles: 'Blog', resources: 'Recursos', about: 'Sobre mí' },
     socialLabel: 'Perfiles sociales',
     emailLabel: 'Enviar un email a sirtraver',
     footerRole: `Javier Traver · ${ROLE}`,

@@ -2,11 +2,25 @@
 import { PERSON_ID } from '../config.js';
 import { ARTICLES, ARTICLES_COPY, ARTICLES_PAGE, articlePath, articlePaths } from '../articles.js';
 import { CONTACT_PAGE, PAGES, projectName, projectPath } from '../content.js';
-import { absoluteUrl } from '../lib/assets.js';
+import { absoluteUrl, assetUrl } from '../lib/assets.js';
+import { assets } from '../generated/assets.js';
 import { html } from '../lib/html.js';
 import { layout } from './layout.js';
 import { sectionIntro } from './section-intro.js';
 import { breadcrumbs, graph, itemList, person, webPage, website } from './schema.js';
+
+// An image is shown only once its file is in public/ (posts can be published before their images).
+const readyImage = (article, key) => {
+  const image = article.images?.[key];
+  return image && assets[image.src] ? image : null;
+};
+
+const figure = (image, lang, priority = false) => html`<figure class="article-figure"><img src="${assetUrl(image.src)}" alt="${image.alt[lang]}" width="${image.width}" height="${image.height}" ${priority ? html`fetchpriority="high"` : html`loading="lazy"`} decoding="async"></figure>`;
+
+const readingMinutes = (a) => {
+  const words = [a.lead, ...a.sections.flatMap(([, paragraphs]) => paragraphs)].join(' ').split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+};
 
 export function articlesIndex(lang) {
   const t = ARTICLES_COPY[lang];
@@ -26,7 +40,7 @@ export function articlesIndex(lang) {
     body: html`${sectionIntro(lang, t.heading, t.lead)}
 <ol class="article-list">${ARTICLES.map((a) => html`<li>
   <a href="${articlePath(a, lang)}">
-    <time datetime="${a.date}">${t.date(a.date)}</time>
+    <span class="article-meta"><time datetime="${a.date}">${t.date(a.date)}</time>${a.tag ? html` · ${a.tag[lang]}` : ''}</span>
     <h2>${a[lang].title}</h2>
     <p>${a[lang].description}</p>
     <span class="article-read">${t.read} <span aria-hidden="true">→</span></span>
@@ -40,11 +54,13 @@ export function articlePage(article, lang, projects) {
   const t = ARTICLES_COPY[lang];
   const a = article[lang];
   const path = articlePath(article, lang);
+  const cover = readyImage(article, 'cover');
   const related = article.projects.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
   return layout({
     lang,
     page: 'article',
     alternates: articlePaths(article),
+    ...(cover ? { shareImage: { url: absoluteUrl(cover.src), width: cover.width, height: cover.height, alt: cover.alt[lang] } } : {}),
     title: `${a.title} | sirtraver`,
     description: a.description,
     schema: graph(
@@ -57,6 +73,7 @@ export function articlePage(article, lang, projects) {
         headline: a.title,
         description: a.description,
         inLanguage: lang,
+        ...(cover ? { image: absoluteUrl(cover.src) } : {}),
         datePublished: article.date,
         dateModified: article.date,
         author: { '@id': PERSON_ID },
@@ -68,16 +85,23 @@ export function articlePage(article, lang, projects) {
     body: html`<article class="article-page">
   <p class="article-back"><a href="${ARTICLES_PAGE[lang]}">${t.back}</a></p>
   <header>
-    <time datetime="${article.date}">${t.date(article.date)}</time>
+    ${article.tag ? html`<p class="article-tag">${article.tag[lang]}</p>` : ''}
     <h1>${a.title}</h1>
-    <p class="article-lead">${a.lead}</p>
+    <p class="article-meta">${t.author} · <time datetime="${article.date}">${t.date(article.date)}</time> · ${t.minutes(readingMinutes(a))}</p>
   </header>
-  ${a.sections.map(([heading, paragraphs]) => html`<section><h2>${heading}</h2>${paragraphs.map((text) => html`<p>${text}</p>`)}</section>`)}
+  ${cover ? figure(cover, lang, true) : ''}
+  <p class="article-lead">${a.lead}</p>
+  ${a.sections.map(([heading, paragraphs, imageKey]) => {
+    const image = imageKey ? readyImage(article, imageKey) : null;
+    return html`<section><h2>${heading}</h2>${image ? figure(image, lang) : ''}${paragraphs.map((text) => html`<p>${text}</p>`)}</section>`;
+  })}
+  ${article.sources?.length ? html`<section class="article-sources"><h2>${t.sources}</h2><ol>${article.sources.map((source) => html`<li>${source.text}${source.url ? html` <a href="${source.url}" target="_blank" rel="noopener">${new URL(source.url).hostname.replace(/^www\./, '')}</a>` : ''}</li>`)}</ol></section>` : ''}
+  ${a.note ? html`<p class="article-note">${a.note}</p>` : ''}
   ${related.length ? html`<aside class="article-related"><h2>${t.related}</h2><ul>${related.map((p) => html`<li><a href="${projectPath(p, lang)}">${projectName(p, lang)}</a></li>`)}</ul></aside>` : ''}
-  <aside class="article-cta">
+  ${article.cta === false ? '' : html`<aside class="article-cta">
     <h2>${t.ctaTitle}</h2>
     <p><a class="more-button" href="${CONTACT_PAGE[lang]}">${t.contact} <span aria-hidden="true">→</span></a> <a class="method-link" href="${PAGES.services[lang]}">${t.services}</a></p>
-  </aside>
+  </aside>`}
 </article>`,
   });
 }

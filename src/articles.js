@@ -1,9 +1,109 @@
-// Long-form articles about the method. Each one has the same structure in both languages.
+// Blog posts. Each one has the same structure in both languages.
 // Facts about projects must match their case studies in content/projects/.
+//
+// Optional fields per post:
+//   tag      {es, en}  small label above the title
+//   images   { key: { src, width, height, alt: {es, en} } }  files in public/blog/<slug>/;
+//            'cover' goes under the title; a section shows the image named in its 3rd item.
+//            An image is only rendered once its file exists in public/ (see views/articles.js).
+//   sources  [{ text, url }]   numbered source list at the end
+//   note     {es, en}          small print at the end
+//   cta      false             hides the contact block (posts that are not about the service)
 
-export const ARTICLES_PAGE = { en: '/articles/', es: '/es/articulos/' };
+export const ARTICLES_PAGE = { en: '/blog/', es: '/es/blog/' };
+
+// Old URLs of the section when it was called «Artículos»: export writes redirect stubs.
+export const ARTICLES_LEGACY = {
+  '/articles/': '/blog/',
+  '/es/articulos/': '/es/blog/',
+  '/articles/consistent-product-campaign/': '/blog/consistent-product-campaign/',
+  '/es/articulos/campana-de-producto-consistente/': '/es/blog/campana-de-producto-consistente/',
+  '/articles/from-identity-to-campaign/': '/blog/from-identity-to-campaign/',
+  '/es/articulos/de-identidad-a-campana/': '/es/blog/de-identidad-a-campana/',
+};
+
+const NOTES_DIR = '/blog/el-diseno-que-no-se-ve';
 
 export const ARTICLES = [
+  {
+    key: 'design-you-dont-see',
+    slug: { en: 'the-design-you-dont-see', es: 'el-diseno-que-no-se-ve' },
+    date: '2026-12-02',
+    projects: [],
+    cta: false,
+    tag: { es: 'Notas · Internet y diseño', en: 'Notes · Internet and design' },
+    images: {
+      cover: {
+        src: `${NOTES_DIR}/diseno-que-no-se-ve-portada.jpg`, width: 1600, height: 1067,
+        alt: { es: 'Mesa de estudio de diseño con una pieza gráfica rodeada de la información que la acompaña: contacto del cliente, fecha de entrega y archivos.', en: 'Design studio desk with a graphic piece surrounded by the information behind it: client contact, delivery date and files.' },
+      },
+      contacts: {
+        src: `${NOTES_DIR}/gestion-contactos-crm-diseno.jpg`, width: 1600, height: 1067,
+        alt: { es: 'Ficha de cliente en un CRM con notas del proyecto, desde el primer contacto hasta la entrega.', en: 'Client record in a CRM with project notes, from first contact to delivery.' },
+      },
+      calendar: {
+        src: `${NOTES_DIR}/calendario-proyecto-diseno.jpg`, width: 1600, height: 1067,
+        alt: { es: 'Calendario de un proyecto de identidad visual con briefing, rondas de revisión y entrega final.', en: 'Calendar of a visual identity project with briefing, review rounds and final delivery.' },
+      },
+      media: {
+        src: `${NOTES_DIR}/formatos-imagen-metadatos-iptc.jpg`, width: 1600, height: 1067,
+        alt: { es: 'Archivos de imagen en JPEG, PNG, WebP y AVIF junto a sus metadatos IPTC de autoría.', en: 'Image files in JPEG, PNG, WebP and AVIF next to their IPTC authorship metadata.' },
+      },
+    },
+    es: {
+      title: 'El diseño que no se ve: contactos, calendarios y archivos',
+      description: 'Gestión de contactos, calendarios y contenidos multimedia aplicada al trabajo de un diseñador gráfico.',
+      lead: 'Cuando alguien ve un logotipo o un cartel terminado, ve solo la última capa. Debajo hay llamadas, fechas de entrega y decenas de archivos que van y vienen. En el Tema 2 de Marketing Digital estudiamos un apartado llamado «Otros servicios de Internet»: la gestión de contactos, de calendarios y de contenidos multimedia. Lo elegí porque, como diseñador gráfico, es justo la parte de mi trabajo que nadie ve y la que más influye en que un proyecto salga bien.',
+      sections: [
+        ['Contactos: del móvil al CRM', [
+          'Una agenda electrónica permite añadir, editar y agrupar contactos, guardar notas privadas y hacer copias de seguridad. Los datos pueden estar en el dispositivo, solo en la nube o sincronizados entre ambos, que es la opción más práctica. Cuando la lista crece aparece el CRM, una herramienta para gestionar la relación con los clientes que hoy está al alcance de cualquier pequeña empresa: HubSpot, por ejemplo, tiene un plan gratuito sin fecha de caducidad.',
+          'En diseño, la ficha de un cliente es mucho más que un teléfono. Puedo anotar en qué fase está el proyecto, qué tipografías ha descartado o quién da la aprobación final. Esa nota me ahorra una reunión.',
+        ], 'contacts'],
+        ['Calendarios: un proyecto es una sucesión de fechas', [
+          'Un calendario organiza citas, tareas y reuniones, con recordatorios, eventos repetidos, videoconferencias e invitaciones que llegan solas a la agenda de cada asistente. En un encargo de identidad visual, el briefing es una reunión, cada ronda de revisión es una cita y la entrega final es una tarea con fecha. Google Calendar permite incluso crear una página de reservas para que el cliente elija hora sin cruzar cinco correos.',
+        ], 'calendar'],
+        ['Multimedia: el archivo también comunica', [
+          'Imágenes, vídeo y audio ocupan la mayor parte del tráfico de Internet: según Sandvine, solo el vídeo supuso el 65 % en 2022. Para verse bien necesitan códecs y el formato adecuado: JPEG para fotografía, PNG cuando hay transparencia o hace falta precisión, y formatos más recientes como WebP o AVIF, que comprimen mejor.',
+          'Lo más interesante para un diseñador son los metadatos. Un archivo puede llevar dentro su autor, la fecha o el copyright, y Google Imágenes es capaz de mostrar quién creó una imagen leyendo esos campos del estándar IPTC. Las imágenes de este post los llevan incrustados.',
+        ], 'media'],
+        ['Conclusión', [
+          'Contactos, calendarios y multimedia parecen herramientas de oficina, pero en un estudio creativo son la estructura que sostiene el trabajo visual. Mi conclusión es sencilla: diseñar bien también es ordenar bien. Un cliente bien documentado, unas fechas claras y unos archivos bien nombrados y firmados hacen que el diseño llegue a tiempo, se vea como debe y, además, se pueda encontrar en Internet.',
+        ]],
+      ],
+      note: 'Entrada elaborada para la asignatura Marketing Digital (Grado Superior de Marketing y Publicidad, UFV). Imágenes: Javier Traver Villanueva; los clientes y proyectos que aparecen en ellas son ficticios.',
+    },
+    en: {
+      title: 'The design you don’t see: contacts, calendars and files',
+      description: 'Contact, calendar and media management applied to the work of a graphic designer.',
+      lead: 'When someone sees a finished logo or poster, they only see the top layer. Underneath there are calls, delivery dates and dozens of files going back and forth. In Unit 2 of Digital Marketing we studied a section called “Other Internet services”: managing contacts, calendars and media. I chose it because, as a graphic designer, it is exactly the part of my work nobody sees and the one that most decides whether a project goes well.',
+      sections: [
+        ['Contacts: from the phone to the CRM', [
+          'An electronic address book lets you add, edit and group contacts, keep private notes and make backups. The data can live on the device, only in the cloud, or be synced between both, which is the most practical option. When the list grows, the CRM comes in: a tool to manage customer relationships that is now within reach of any small business. HubSpot, for example, has a free plan with no expiry date.',
+          'In design, a client record is much more than a phone number. I can note which stage the project is at, which typefaces the client has ruled out, or who gives the final approval. That note saves me a meeting.',
+        ], 'contacts'],
+        ['Calendars: a project is a series of dates', [
+          'A calendar organises appointments, tasks and meetings, with reminders, recurring events, video calls and invitations that land in every attendee’s calendar on their own. In a visual identity job, the briefing is a meeting, each review round is an appointment and the final delivery is a task with a date. Google Calendar even lets you create a booking page so the client picks a time without five emails back and forth.',
+        ], 'calendar'],
+        ['Media: the file communicates too', [
+          'Images, video and audio make up most Internet traffic: according to Sandvine, video alone accounted for 65 % in 2022. To look right they need codecs and the right format: JPEG for photography, PNG when there is transparency or precision matters, and newer formats such as WebP or AVIF, which compress better.',
+          'The most interesting part for a designer is metadata. A file can carry its author, date or copyright inside it, and Google Images can show who created an image by reading those IPTC fields. The images in this post have them embedded.',
+        ], 'media'],
+        ['Conclusion', [
+          'Contacts, calendars and media look like office tools, but in a creative studio they are the structure that holds the visual work up. My conclusion is simple: designing well is also organising well. A well-documented client, clear dates and well-named, signed files make the design arrive on time, look the way it should and, on top of that, be findable on the Internet.',
+        ]],
+      ],
+      note: 'Post written for the Digital Marketing module (Higher Vocational Diploma in Marketing and Advertising, UFV). Images: Javier Traver Villanueva; the clients and projects shown in them are fictional.',
+    },
+    sources: [
+      { text: 'Rodríguez, J. (2026). Marketing Digital. Tema 2: El uso de Internet, correo y transferencia de archivos, apartado 4 «Otros servicios». Apuntes de clase, FP Superior UFV.' },
+      { text: 'HubSpot. Free CRM Software for Startups & Small Businesses.', url: 'https://www.hubspot.com/products/crm' },
+      { text: 'Google. Crear una agenda de citas en Google Calendar. Ayuda de Google Calendar.', url: 'https://support.google.com/calendar/answer/10729749?hl=es' },
+      { text: 'Tubefilter (2023). In 2022, 65% of all internet traffic came from video sites (datos del Global Internet Phenomena Report de Sandvine).', url: 'https://www.tubefilter.com/2023/01/20/sandvine-video-data-bandwidth-internet-traffic-report-streaming-video-youtube-netflix/' },
+      { text: 'MDN Web Docs. Image file type and format guide.', url: 'https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types' },
+      { text: 'Google Search Central. Metadatos de imágenes en Google Imágenes.', url: 'https://developers.google.com/search/docs/appearance/image-rights-metadata?hl=es' },
+      { text: 'IPTC. Quick guide to IPTC Photo Metadata on Google Images.', url: 'https://iptc.org/standards/photo-metadata/quick-guide-to-iptc-photo-metadata-and-google-images/' },
+    ],
+  },
   {
     key: 'consistent-campaign',
     slug: { en: 'consistent-product-campaign', es: 'campana-de-producto-consistente' },
@@ -145,12 +245,15 @@ export const articlePaths = (article) => ({ en: articlePath(article, 'en'), es: 
 
 export const ARTICLES_COPY = {
   es: {
-    title: 'Artículos sobre identidad, packaging y campañas | sirtraver',
-    description: 'Artículos de Javier Traver sobre cómo llevar una marca de la identidad a la campaña sin perder consistencia.',
-    heading: 'Artículos',
-    lead: 'Cómo trabajo, contado paso a paso con los proyectos del portfolio.',
-    read: 'Leer artículo',
-    back: '← Todos los artículos',
+    title: 'Blog sobre diseño, identidad y campañas | sirtraver',
+    description: 'Blog de Javier Traver sobre identidad, campañas de producto y el trabajo que hay detrás del diseño.',
+    heading: 'Blog',
+    lead: 'Cómo trabajo y lo que voy aprendiendo, contado con los proyectos del portfolio.',
+    read: 'Leer entrada',
+    back: '← Todas las entradas',
+    author: 'Javier Traver Villanueva',
+    minutes: (n) => `Lectura de ${n} min`,
+    sources: 'Fuentes',
     related: 'Proyectos que aparecen en este artículo',
     ctaTitle: '¿Tienes una marca en alguna de estas fases?',
     services: 'Ver servicios',
@@ -158,12 +261,15 @@ export const ARTICLES_COPY = {
     date: (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   },
   en: {
-    title: 'Articles on identity, packaging and campaigns | sirtraver',
-    description: 'Articles by Javier Traver on taking a brand from identity to campaign without losing consistency.',
-    heading: 'Articles',
-    lead: 'How I work, step by step, with the projects in the portfolio.',
-    read: 'Read article',
-    back: '← All articles',
+    title: 'Blog on design, identity and campaigns | sirtraver',
+    description: 'Blog by Javier Traver on identity, product campaigns and the work behind design.',
+    heading: 'Blog',
+    lead: 'How I work and what I keep learning, told through the projects in the portfolio.',
+    read: 'Read post',
+    back: '← All posts',
+    author: 'Javier Traver Villanueva',
+    minutes: (n) => `${n} min read`,
+    sources: 'Sources',
     related: 'Projects in this article',
     ctaTitle: 'Is your brand at one of these stages?',
     services: 'See services',

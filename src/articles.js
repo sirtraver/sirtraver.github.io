@@ -15,10 +15,15 @@ export const ARTICLES_PAGE = { en: '/blog/', es: '/es/blog/' };
 export const ARTICLES_LEGACY = {
   '/articles/': '/blog/',
   '/es/articulos/': '/es/blog/',
-  '/articles/consistent-product-campaign/': '/blog/consistent-product-campaign/',
-  '/es/articulos/campana-de-producto-consistente/': '/es/blog/campana-de-producto-consistente/',
-  '/articles/from-identity-to-campaign/': '/blog/from-identity-to-campaign/',
-  '/es/articulos/de-identidad-a-campana/': '/es/blog/de-identidad-a-campana/',
+  // The two first posts are retired drafts (src/articles-drafts.js): their URLs lead to the blog.
+  '/articles/consistent-product-campaign/': '/blog/',
+  '/es/articulos/campana-de-producto-consistente/': '/es/blog/',
+  '/articles/from-identity-to-campaign/': '/blog/',
+  '/es/articulos/de-identidad-a-campana/': '/es/blog/',
+  '/blog/consistent-product-campaign/': '/blog/',
+  '/es/blog/campana-de-producto-consistente/': '/es/blog/',
+  '/blog/from-identity-to-campaign/': '/blog/',
+  '/es/blog/de-identidad-a-campana/': '/es/blog/',
 };
 
 const NOTES_DIR = '/blog/el-diseno-que-no-se-ve';
@@ -51,203 +56,76 @@ export const ARTICLES = [
     },
     es: {
       title: 'El diseño que no se ve: contactos, calendarios y archivos',
-      description: 'Gestión de contactos, calendarios y contenidos multimedia aplicada al trabajo de un diseñador gráfico.',
-      lead: 'Cuando alguien ve un logotipo o un cartel terminado, ve solo la última capa. Debajo hay llamadas, fechas de entrega y decenas de archivos que van y vienen. En el Tema 2 de Marketing Digital estudiamos un apartado llamado «Otros servicios de Internet»: la gestión de contactos, de calendarios y de contenidos multimedia. Lo elegí porque, como diseñador gráfico, es justo la parte de mi trabajo que nadie ve y la que más influye en que un proyecto salga bien.',
+      description: 'Cómo han cambiado en 2026 la gestión de contactos, los calendarios y los archivos multimedia, y qué tiene que hacer hoy un estudio de diseño o marketing con cada uno.',
+      lead: 'Cuando alguien ve un logotipo o un cartel terminado, ve solo la última capa. Debajo hay llamadas, fechas de entrega y decenas de archivos que van y vienen. El temario de Marketing Digital agrupa estas herramientas como «otros servicios de Internet»: la gestión de contactos, de calendarios y de contenidos multimedia. En 2026 las tres han cambiado más de lo que parece: la IA ya escribe en el CRM, propone horas de reunión y genera imágenes que hay que declarar. Repaso qué ha cambiado y qué conviene hacer hoy.',
       sections: [
-        ['Contactos: del móvil al CRM', [
+        ['Contactos: del móvil al CRM con IA', [
           'Una agenda electrónica permite añadir, editar y agrupar contactos, guardar notas privadas y hacer copias de seguridad. Los datos pueden estar en el dispositivo, solo en la nube o sincronizados entre ambos, que es la opción más práctica. Cuando la lista crece aparece el CRM, una herramienta para gestionar la relación con los clientes que hoy está al alcance de cualquier pequeña empresa: HubSpot, por ejemplo, tiene un plan gratuito sin fecha de caducidad.',
-          'En diseño, la ficha de un cliente es mucho más que un teléfono. Puedo anotar en qué fase está el proyecto, qué tipografías ha descartado o quién da la aprobación final. Esa nota me ahorra una reunión.',
+          'La novedad es que los CRM incorporan asistentes de IA que resumen conversaciones, redactan correos o proponen el siguiente paso. Funcionan con lo que hay en la ficha: si está incompleta o desordenada, la IA se equivoca con total seguridad. En diseño, una ficha útil anota la fase del proyecto, las tipografías que el cliente ha descartado y quién da la aprobación final. Esa nota ahorra una reunión, a ti y a la IA.',
+          'Y un recordatorio que preocupa con razón: los datos de un contacto son datos personales. Antes de pegar una lista de clientes en una herramienta de IA genérica, comprueba dónde se guardan y si tienes base legal para hacerlo según el RGPD.',
         ], 'contacts'],
         ['Calendarios: un proyecto es una sucesión de fechas', [
-          'Un calendario organiza citas, tareas y reuniones, con recordatorios, eventos repetidos, videoconferencias e invitaciones que llegan solas a la agenda de cada asistente. En un encargo de identidad visual, el briefing es una reunión, cada ronda de revisión es una cita y la entrega final es una tarea con fecha. Google Calendar permite incluso crear una página de reservas para que el cliente elija hora sin cruzar cinco correos.',
+          'Un calendario organiza citas, tareas y reuniones, con recordatorios, eventos repetidos, videoconferencias e invitaciones que llegan solas a la agenda de cada asistente. En un encargo de identidad visual, el briefing es una reunión, cada ronda de revisión es una cita y la entrega final es una tarea con fecha.',
+          'Dos funciones cambian el día a día. Google Calendar permite crear una agenda de citas con página de reservas también desde una cuenta personal, así que el cliente elige hora sin cruzar cinco correos. Y Gemini en Gmail ya propone huecos libres de todos los invitados dentro del propio correo, aunque requiere un plan de pago de Workspace o de Google AI.',
+          'El consejo práctico: si la agenda se rellena sola, bloquea tú primero las horas de trabajo creativo. Si no, el calendario se llena de reuniones sobre el diseño y no queda tiempo para diseñar.',
         ], 'calendar'],
         ['Multimedia: el archivo también comunica', [
-          'Imágenes, vídeo y audio ocupan la mayor parte del tráfico de Internet: según Sandvine, solo el vídeo supuso el 65 % en 2022. Para verse bien necesitan códecs y el formato adecuado: JPEG para fotografía, PNG cuando hay transparencia o hace falta precisión, y formatos más recientes como WebP o AVIF, que comprimen mejor.',
-          'Lo más interesante para un diseñador son los metadatos. Un archivo puede llevar dentro su autor, la fecha o el copyright, y Google Imágenes es capaz de mostrar quién creó una imagen leyendo esos campos del estándar IPTC. Las imágenes de este post los llevan incrustados.',
+          'El vídeo sigue siendo la categoría que más tráfico mueve en Internet, según el informe de 2025 de AppLogic Networks (antes Sandvine). Para que imágenes, vídeo y audio se vean bien hacen falta códecs y el formato adecuado: JPEG para fotografía, PNG cuando hay transparencia o hace falta precisión, y formatos más recientes como WebP o AVIF, que comprimen mejor.',
+          'Lo más importante para un diseñador son los metadatos. Un archivo puede llevar dentro su autor, el copyright y el crédito, y Google Imágenes lee esos campos del estándar IPTC. Uno de ellos, el tipo de origen digital, indica si la imagen se ha creado con IA generativa.',
+          'Esto ya no es un detalle técnico. Desde el 2 de agosto de 2026 se aplica el artículo 50 del Reglamento europeo de IA: quien ofrece generadores de imágenes debe marcar lo que producen de forma legible por máquinas, y quien publica deepfakes debe avisar de que lo son. La Comisión publicó en junio un código de buenas prácticas, voluntario, para cumplirlo. Además, Google Merchant Center ya exige que las fotos de producto hechas con IA lo declaren en sus metadatos IPTC, y la función «Sobre esta imagen» de Google puede mostrar las Content Credentials (C2PA), una especie de etiqueta de origen e historial de ediciones del archivo.',
+          'Para un estudio, la consecuencia es concreta: al exportar, no borres los metadatos. Rellena autor y copyright y, si una imagen está hecha con IA, decláralo. Las imágenes de este post están generadas con IA a partir de mis indicaciones y lo indican en sus metadatos.',
         ], 'media'],
+        ['Qué revisar esta semana', [
+          'Cinco comprobaciones rápidas: que cada cliente activo tenga en su ficha la fase y la persona que aprueba; que no haya datos de clientes en herramientas de IA sin saber dónde acaban; que exista una página de reservas para las reuniones con clientes; que las horas de diseño estén bloqueadas en el calendario; y que las imágenes exportadas conserven autor, copyright y, si procede, la marca de IA.',
+        ]],
         ['Conclusión', [
-          'Contactos, calendarios y multimedia parecen herramientas de oficina, pero en un estudio creativo son la estructura que sostiene el trabajo visual. Mi conclusión es sencilla: diseñar bien también es ordenar bien. Un cliente bien documentado, unas fechas claras y unos archivos bien nombrados y firmados hacen que el diseño llegue a tiempo, se vea como debe y, además, se pueda encontrar en Internet.',
+          'Contactos, calendarios y multimedia parecen herramientas de oficina, pero en un estudio creativo son la estructura que sostiene el trabajo visual. Con la IA dentro de las tres, ordenar bien es todavía más importante: un cliente bien documentado, unas fechas claras y unos archivos bien firmados hacen que el diseño llegue a tiempo, se vea como debe, se encuentre en Internet y cumpla las nuevas normas de transparencia.',
         ]],
       ],
     },
     en: {
       title: 'The design you don’t see: contacts, calendars and files',
-      description: 'Contact, calendar and media management applied to the work of a graphic designer.',
-      lead: 'When someone sees a finished logo or poster, they only see the top layer. Underneath there are calls, delivery dates and dozens of files going back and forth. In Unit 2 of Digital Marketing we studied a section called “Other Internet services”: managing contacts, calendars and media. I chose it because, as a graphic designer, it is exactly the part of my work nobody sees and the one that most decides whether a project goes well.',
+      description: 'How contact management, calendars and media files changed in 2026, and what a design or marketing studio should do about each one today.',
+      lead: 'When someone sees a finished logo or poster, they only see the top layer. Underneath there are calls, delivery dates and dozens of files going back and forth. The Digital Marketing syllabus groups these tools as “other Internet services”: managing contacts, calendars and media. In 2026 all three have changed more than it seems: AI now writes in the CRM, proposes meeting times and generates images that must be disclosed. Here is what changed and what is worth doing today.',
       sections: [
-        ['Contacts: from the phone to the CRM', [
+        ['Contacts: from the phone to an AI-powered CRM', [
           'An electronic address book lets you add, edit and group contacts, keep private notes and make backups. The data can live on the device, only in the cloud, or be synced between both, which is the most practical option. When the list grows, the CRM comes in: a tool to manage customer relationships that is now within reach of any small business. HubSpot, for example, has a free plan with no expiry date.',
-          'In design, a client record is much more than a phone number. I can note which stage the project is at, which typefaces the client has ruled out, or who gives the final approval. That note saves me a meeting.',
+          'What is new is that CRMs now include AI assistants that summarise conversations, draft emails or suggest the next step. They work with whatever is in the record: if it is incomplete or messy, the AI is confidently wrong. In design, a useful record notes the project stage, the typefaces the client has ruled out and who gives final approval. That note saves a meeting, for you and for the AI.',
+          'And a reminder that is a fair concern: contact details are personal data. Before pasting a client list into a general-purpose AI tool, check where it is stored and whether you have a legal basis to do so under the GDPR.',
         ], 'contacts'],
         ['Calendars: a project is a series of dates', [
-          'A calendar organises appointments, tasks and meetings, with reminders, recurring events, video calls and invitations that land in every attendee’s calendar on their own. In a visual identity job, the briefing is a meeting, each review round is an appointment and the final delivery is a task with a date. Google Calendar even lets you create a booking page so the client picks a time without five emails back and forth.',
+          'A calendar organises appointments, tasks and meetings, with reminders, recurring events, video calls and invitations that land in every attendee’s calendar on their own. In a visual identity job, the briefing is a meeting, each review round is an appointment and the final delivery is a task with a date.',
+          'Two features change day-to-day work. Google Calendar lets you create an appointment schedule with a booking page from a personal account too, so the client picks a time without five emails back and forth. And Gemini in Gmail now suggests times when every guest is free right inside the email, although it needs a paid Workspace or Google AI plan.',
+          'The practical tip: if your calendar fills itself, block your creative hours first. Otherwise it fills with meetings about the design and leaves no time to design.',
         ], 'calendar'],
         ['Media: the file communicates too', [
-          'Images, video and audio make up most Internet traffic: according to Sandvine, video alone accounted for 65 % in 2022. To look right they need codecs and the right format: JPEG for photography, PNG when there is transparency or precision matters, and newer formats such as WebP or AVIF, which compress better.',
-          'The most interesting part for a designer is metadata. A file can carry its author, date or copyright inside it, and Google Images can show who created an image by reading those IPTC fields. The images in this post have them embedded.',
+          'Video is still the category that moves the most Internet traffic, according to the 2025 report by AppLogic Networks (formerly Sandvine). For images, video and audio to look right they need codecs and the right format: JPEG for photography, PNG when there is transparency or precision matters, and newer formats such as WebP or AVIF, which compress better.',
+          'The most important part for a designer is metadata. A file can carry its author, copyright and credit inside it, and Google Images reads those IPTC fields. One of them, digital source type, says whether the image was made with generative AI.',
+          'This is no longer a technical detail. Since 2 August 2026, Article 50 of the EU AI Act applies: providers of image generators must mark what they produce in a machine-readable way, and anyone publishing deepfakes must disclose them. In June the Commission published a voluntary code of practice to help comply. On top of that, Google Merchant Center already requires AI-made product images to say so in their IPTC metadata, and Google’s “About this image” can show Content Credentials (C2PA), a kind of origin and edit-history label for the file.',
+          'For a studio the consequence is concrete: when exporting, don’t strip the metadata. Fill in author and copyright and, if an image was made with AI, say so. The images in this post were generated with AI from my directions and state it in their metadata.',
         ], 'media'],
+        ['What to check this week', [
+          'Five quick checks: every active client record shows the stage and the person who approves; no client data sits in AI tools without knowing where it ends up; there is a booking page for client meetings; design hours are blocked in the calendar; and exported images keep author, copyright and, where relevant, the AI label.',
+        ]],
         ['Conclusion', [
-          'Contacts, calendars and media look like office tools, but in a creative studio they are the structure that holds the visual work up. My conclusion is simple: designing well is also organising well. A well-documented client, clear dates and well-named, signed files make the design arrive on time, look the way it should and, on top of that, be findable on the Internet.',
+          'Contacts, calendars and media look like office tools, but in a creative studio they are the structure that holds the visual work up. With AI inside all three, being organised matters even more: a well-documented client, clear dates and properly signed files make the design arrive on time, look the way it should, be findable on the Internet and meet the new transparency rules.',
         ]],
       ],
     },
     sources: [
       { text: 'Rodríguez, J. (2026). Marketing Digital. Tema 2: El uso de Internet, correo y transferencia de archivos, apartado 4 «Otros servicios». Apuntes de clase, FP Superior UFV.' },
       { text: 'HubSpot. Free CRM Software for Startups & Small Businesses.', url: 'https://www.hubspot.com/products/crm' },
+      { text: 'Reglamento (UE) 2024/1689 de Inteligencia Artificial, artículo 50 (obligaciones de transparencia) y artículo 113 (aplicación).', url: 'https://artificialintelligenceact.eu/article/50/' },
+      { text: 'Comisión Europea (2026). Code of Practice on Transparency of AI-generated Content.', url: 'https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content' },
       { text: 'Google. Crear una agenda de citas en Google Calendar. Ayuda de Google Calendar.', url: 'https://support.google.com/calendar/answer/10729749?hl=es' },
-      { text: 'Tubefilter (2023). In 2022, 65% of all internet traffic came from video sites (datos del Global Internet Phenomena Report de Sandvine).', url: 'https://www.tubefilter.com/2023/01/20/sandvine-video-data-bandwidth-internet-traffic-report-streaming-video-youtube-netflix/' },
+      { text: 'Google. Suggest times to meet with Gemini in Gmail. Ayuda de Google Calendar.', url: 'https://support.google.com/calendar/answer/16865189?hl=en' },
+      { text: 'AppLogic Networks (2025). The 2025 Global Internet Phenomena Report.', url: 'https://www.applogicnetworks.com/blog/the-2025-global-internet-phenomena-report' },
       { text: 'MDN Web Docs. Image file type and format guide.', url: 'https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types' },
-      { text: 'Google Search Central. Metadatos de imágenes en Google Imágenes.', url: 'https://developers.google.com/search/docs/appearance/image-rights-metadata?hl=es' },
-      { text: 'IPTC. Quick guide to IPTC Photo Metadata on Google Images.', url: 'https://iptc.org/standards/photo-metadata/quick-guide-to-iptc-photo-metadata-and-google-images/' },
+      { text: 'Google Search Central. Metadatos de imágenes en Google Imágenes.', url: 'https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata?hl=es' },
+      { text: 'Google Merchant Center. Contenido generado por IA.', url: 'https://support.google.com/merchants/answer/14743464?hl=es' },
+      { text: 'C2PA. Content Credentials.', url: 'https://c2pa.org/' },
+      { text: 'IPTC. Guidance for AI-generated synthetic media.', url: 'https://iptc.org/news/iptc-publishes-metadata-guidance-for-ai-generated-synthetic-media/' },
     ],
-  },
-  {
-    key: 'consistent-campaign',
-    tag: { es: 'Método', en: 'Method' },
-    slug: { en: 'consistent-product-campaign', es: 'campana-de-producto-consistente' },
-    date: '2026-11-15',
-    images: {
-      cover: {
-        src: '/blog/campana-de-producto-consistente/campana-producto-consistente-portada.jpg', width: 1600, height: 1067,
-        alt: { es: 'Piezas de una misma campaña de producto colocadas en serie sobre una mesa: packshot, cartel y pantalla de móvil.', en: 'Pieces of one product campaign laid out in a row on a table: packshot, poster and phone screen.' },
-      },
-    },
-    projects: ['solfa', 'brasa', 'oye'],
-    es: {
-      title: 'Cómo producir una campaña de producto sin perder consistencia',
-      description: 'Seis reglas para que el producto, la luz, el color y el texto sean los mismos en el packshot, en las redes y en el spot.',
-      lead: 'Una campaña de producto se rompe por los detalles: la etiqueta cambia un poco de una imagen a otra, la luz no es la misma en la story que en el cartel, el titular se mueve de sitio. Estas son las reglas que sigo para que todas las piezas parezcan de la misma marca.',
-      sections: [
-        ['1. Fija el producto antes que la campaña', [
-          'Lo primero no es el key visual, es el producto: una sola imagen de referencia con la etiqueta, el color y las proporciones definitivas. Todo lo demás parte de ella.',
-          'En BRASA, las etiquetas se diseñaron antes como arte final vectorial, y esa imagen de gama es el origen de todas las fotografías y de los dos spots. En OYE se diseñó el objeto en dos variantes, se eligió una y no se volvió a tocar. Si el producto cambia entre piezas, el público no ve una campaña: ve productos distintos.',
-        ]],
-        ['2. Una idea que quepa en una frase', [
-          'Si la idea necesita un párrafo, cada formato acabará contando una cosa diferente. En SOLFA la idea es «Sube el sol»: el círculo rojo de la lata es a la vez el sol de la tarde y una nota musical. En BRASA, tres nombres que suben de intensidad: CHISPA, LLAMA, INCENDIO.',
-          'Una frase así sirve de filtro: cada pieza nueva se compara con ella, y lo que no la cuenta se queda fuera.',
-        ]],
-        ['3. Un esquema de pieza, no veinte diseños', [
-          'Antes de adaptar formatos decido un esquema y lo repito. En SOLFA es siempre el mismo: titular en negro arriba a la izquierda, la línea de marca debajo y el producto como protagonista. En la story solo cambia una cosa, el titular pasa a blanco sobre el cielo.',
-          'Con un esquema fijo, pasar de 1:1 a 9:16 o a 16:9 es recolocar, no rediseñar. Y el público reconoce la marca antes de leer nada.',
-        ]],
-        ['4. Una luz y una paleta para todo', [
-          'La luz también es identidad. En SOLFA toda la campaña usa la misma luz dura de última hora de la tarde, con sombras largas y fondos de un solo color; el packshot sobre blanco cumple las normas de la tienda online y las escenas de terraza llevan esa misma luz al contexto.',
-          'Con el color, menos es más fácil de mantener: en SOLFA el rojo solo aparece una vez por pieza; en OYE el azul ultramar es el único color vivo. Una regla así se cumple sin pensar en cada imagen.',
-        ]],
-        ['5. El texto, siempre maquetado aparte', [
-          'Los titulares, los precios y la letra pequeña se maquetan después, sobre la imagen, con la tipografía de la marca. Nunca se dejan dentro de la imagen generada o retocada, porque ahí es donde aparecen las erratas y las letras deformadas.',
-          'En BRASA las dos líneas finas del packshot se corrigieron a mano, y los carteles se maquetaron sobre las fotografías. Es más trabajo, pero el texto es lo primero que delata una pieza descuidada.',
-        ]],
-        ['6. Revisa la serie, no la pieza', [
-          'Una imagen puede estar bien sola y desentonar al lado de las demás. Antes de entregar pongo todas las piezas juntas, en el orden en que se van a ver, y busco lo que cambia sin motivo: un tono, un margen, un tamaño de logotipo.',
-          'Si algo salta a la vista en la serie, se corrige ahí y no pieza a pieza.',
-        ]],
-        ['En resumen', [
-          'Producto fijo, una idea en una frase, un esquema de pieza, una luz, el texto aparte y una revisión en serie. No es una lista de estilo, es lo que permite producir muchas piezas sin que la marca se diluya en ninguna.',
-        ]],
-      ],
-    },
-    en: {
-      title: 'How to produce a product campaign without losing consistency',
-      description: 'Six rules to keep the product, light, colour and copy the same across the packshot, social media and the spot.',
-      lead: 'A product campaign breaks down in the details: the label shifts slightly from one image to the next, the light in the story doesn’t match the poster, the headline moves around. These are the rules I follow so every piece looks like the same brand.',
-      sections: [
-        ['1. Fix the product before the campaign', [
-          'The first thing isn’t the key visual, it’s the product: a single reference image with the final label, colour and proportions. Everything else starts from it.',
-          'In BRASA, the labels were designed first as vector artwork, and that range image is the source of every photograph and both spots. In OYE the object was designed in two variants, one was chosen and it was never touched again. If the product changes between pieces, people don’t see a campaign: they see different products.',
-        ]],
-        ['2. One idea that fits in a sentence', [
-          'If the idea needs a paragraph, each format will end up telling a different story. In SOLFA the idea is “Turn up the sun”: the red circle on the can is both the evening sun and a musical note. In BRASA, three names that rise in heat: CHISPA, LLAMA, INCENDIO.',
-          'A sentence like that works as a filter: every new piece is checked against it, and whatever doesn’t tell it stays out.',
-        ]],
-        ['3. One layout, not twenty designs', [
-          'Before adapting formats I decide on a layout and repeat it. In SOLFA it is always the same: headline in black at the top left, the brand line below and the product as the hero. In the story only one thing changes: the headline turns white over the sky.',
-          'With a fixed layout, going from 1:1 to 9:16 or 16:9 means rearranging, not redesigning. And people recognise the brand before they read anything.',
-        ]],
-        ['4. One light and one palette for everything', [
-          'Light is part of the identity too. In SOLFA the whole campaign uses the same hard late-afternoon light, with long shadows and single-colour backgrounds; the packshot on white meets online shop requirements and the terrace scenes carry that same light into context.',
-          'With colour, less is easier to keep: in SOLFA the red appears only once per piece; in OYE ultramarine blue is the only vivid colour. A rule like that is followed without thinking about each image.',
-        ]],
-        ['5. Copy is always laid out separately', [
-          'Headlines, prices and small print are laid out afterwards, over the image, in the brand typeface. They are never left inside a generated or retouched image, because that is where typos and warped letters appear.',
-          'In BRASA the two fine lines on the packshot were corrected by hand, and the posters were laid out over the photographs. It takes longer, but copy is the first thing that gives away a careless piece.',
-        ]],
-        ['6. Review the series, not the piece', [
-          'An image can work on its own and clash next to the others. Before delivery I put every piece together, in the order people will see them, and look for whatever changes for no reason: a tone, a margin, a logo size.',
-          'If something stands out in the series, it is fixed there, not piece by piece.',
-        ]],
-        ['In short', [
-          'A fixed product, an idea in one sentence, one layout, one light, copy laid out separately and a review of the whole series. It isn’t a style list: it is what makes it possible to produce many pieces without the brand fading in any of them.',
-        ]],
-      ],
-    },
-  },
-  {
-    key: 'identity-to-campaign',
-    tag: { es: 'Método', en: 'Method' },
-    slug: { en: 'from-identity-to-campaign', es: 'de-identidad-a-campana' },
-    date: '2026-11-15',
-    images: {
-      cover: {
-        src: '/blog/de-identidad-a-campana/de-identidad-a-campana-portada.jpg', width: 1600, height: 1067,
-        alt: { es: 'Una marca de la identidad al spot: logotipo impreso, envase, cartel y fotograma de vídeo en fila.', en: 'A brand from identity to spot: printed logo, pack, poster and video frame in a row.' },
-      },
-    },
-    projects: ['brasa', 'kudake', 'oye'],
-    es: {
-      title: 'De identidad a campaña: cómo una marca llega del logotipo al spot',
-      description: 'Las cuatro fases que sigo, identidad, sistema de producto, campaña y motion, y por qué cada una facilita la siguiente.',
-      lead: 'Muchas marcas encargan el logotipo a una persona, las etiquetas a otra y la campaña a una tercera. Cada pieza puede estar bien, pero la marca no se reconoce de una a otra. Trabajo en cuatro fases encadenadas para que eso no pase: cada decisión se toma una vez y se hereda.',
-      sections: [
-        ['1. Identidad: decisiones que aguanten cualquier tamaño', [
-          'La identidad no es solo el logotipo: es el logotipo, el color, la tipografía y unas pocas reglas. La prueba es si funciona tanto en una etiqueta estrecha como en una fachada.',
-          'En BRASA, el nombre va en una sans condensada extranegra, girada y a toda la altura de la etiqueta: en una botella estrecha, ponerlo en vertical es la manera de que sea lo más grande del lineal. En KUDAKE! la identidad se organiza alrededor de un sello compacto, capaz de ordenar desde un envase hasta la fachada del local.',
-        ]],
-        ['2. Sistema de producto: una regla para toda la gama', [
-          'Cuando hay más de un producto, la identidad necesita un sistema: una regla que diga qué cambia entre versiones y qué no.',
-          'En BRASA cada salsa tiene su color de etiqueta, de tapón y de fondo, y tres puntos que se rellenan según el nivel: el picante se lee de lejos y sin leer. En OYE la regla es un tejido neutro y un color vivo en la banda y el botón: piedra y ultramar, carbón y naranja, arena y salvia. La forma no cambia nunca.',
-        ]],
-        ['3. Campaña: la identidad ya hace la mitad del trabajo', [
-          'Si la identidad y el sistema están claros, la campaña no tiene que inventar un lenguaje nuevo: lo usa. Los carteles de BRASA son tono sobre tono, cada botella sobre su propio color y con el titular en la tipografía del logotipo. Juntos funcionan como tríptico; por separado, cada uno presenta un nivel.',
-          'Una firma común ayuda a cerrar la serie: en BRASA, el aviso «Luego no llores» aparece abajo a la derecha en todas las piezas.',
-        ]],
-        ['4. Motion: el mismo producto, ahora en movimiento', [
-          'El spot es la última fase y la que más se beneficia de las anteriores. Parte de la misma imagen de producto que el resto de la campaña, con la misma luz y los mismos colores, así que no hay que reconstruir la marca para el vídeo.',
-          'En BRASA hay dos spots de 10 segundos, uno vertical y otro horizontal; en OYE, dos de 15 segundos. Cada canal tiene su formato, pero el producto y la idea son los mismos.',
-        ]],
-        ['Qué se gana trabajando así', [
-          'Coherencia, porque cada fase hereda las decisiones de la anterior. Rapidez, porque las adaptaciones parten de reglas ya escritas y no de cero. Y una marca que se reconoce igual en la etiqueta, en el cartel y en el spot.',
-          'Si tu marca está en alguna de estas fases, puedes empezar por la que necesites: el resto se construye sobre ella.',
-        ]],
-      ],
-    },
-    en: {
-      title: 'From identity to campaign: how a brand gets from the logo to the spot',
-      description: 'The four stages I follow, identity, product system, campaign and motion, and why each one makes the next easier.',
-      lead: 'Many brands commission the logo from one person, the labels from another and the campaign from a third. Each piece may be fine, but the brand isn’t recognisable from one to the next. I work in four linked stages so that doesn’t happen: each decision is made once and inherited.',
-      sections: [
-        ['1. Identity: decisions that hold at any size', [
-          'An identity isn’t just a logo: it is the logo, colour, typography and a few rules. The test is whether it works on a narrow label as well as on a shopfront.',
-          'In BRASA, the name is set in an extra-black condensed sans, rotated and running the full height of the label: on a narrow bottle, setting it vertically is how it becomes the biggest thing on the shelf. In KUDAKE! the identity is built around a compact stamp, able to organise everything from a pack to the restaurant front.',
-        ]],
-        ['2. Product system: one rule for the whole range', [
-          'When there is more than one product, the identity needs a system: a rule that says what changes between versions and what doesn’t.',
-          'In BRASA each sauce has its own label, cap and background colour, and three dots fill up with the heat level: you can read the heat from a distance without reading. In OYE the rule is a neutral fabric with one vivid colour on the band and the button: stone and ultramarine, charcoal and orange, sand and sage. The shape never changes.',
-        ]],
-        ['3. Campaign: the identity already does half the work', [
-          'If the identity and the system are clear, the campaign doesn’t need to invent a new language: it uses the existing one. The BRASA posters are tone on tone, each bottle on its own colour with the headline in the logo typeface. Together they work as a triptych; separately, each one introduces a level.',
-          'A shared sign-off helps close the series: in BRASA, the warning “Luego no llores” sits at the bottom right of every piece.',
-        ]],
-        ['4. Motion: the same product, now moving', [
-          'The spot is the last stage and the one that benefits most from the others. It starts from the same product image as the rest of the campaign, with the same light and colours, so the brand doesn’t have to be rebuilt for video.',
-          'BRASA has two 10-second spots, one vertical and one horizontal; OYE has two 15-second spots. Each channel has its format, but the product and the idea are the same.',
-        ]],
-        ['What you gain by working this way', [
-          'Consistency, because each stage inherits the decisions of the one before. Speed, because adaptations start from rules already written rather than from scratch. And a brand that looks the same on the label, the poster and the spot.',
-          'If your brand is at any of these stages, you can start with the one you need: the rest is built on top of it.',
-        ]],
-      ],
-    },
   },
 ];
 
@@ -256,10 +134,10 @@ export const articlePaths = (article) => ({ en: articlePath(article, 'en'), es: 
 
 export const ARTICLES_COPY = {
   es: {
-    title: 'Blog sobre diseño, identidad y campañas | sirtraver',
-    description: 'Blog de Javier Traver sobre identidad, campañas de producto y el trabajo que hay detrás del diseño.',
+    title: 'Blog sobre diseño y marketing | sirtraver',
+    description: 'Blog de Javier Traver sobre diseño, marketing y las herramientas y normas que hay detrás del trabajo visual.',
     heading: 'Blog',
-    lead: 'Cómo trabajo y lo que voy aprendiendo, contado con los proyectos del portfolio.',
+    lead: 'Notas sobre diseño, marketing y lo que hay detrás del trabajo visual.',
     read: 'Leer entrada',
     back: '← Todas las entradas',
     author: 'Javier Traver Villanueva',
@@ -274,10 +152,10 @@ export const ARTICLES_COPY = {
     date: (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   },
   en: {
-    title: 'Blog on design, identity and campaigns | sirtraver',
-    description: 'Blog by Javier Traver on identity, product campaigns and the work behind design.',
+    title: 'Blog on design and marketing | sirtraver',
+    description: 'Blog by Javier Traver on design, marketing and the tools and rules behind visual work.',
     heading: 'Blog',
-    lead: 'How I work and what I keep learning, told through the projects in the portfolio.',
+    lead: 'Notes on design, marketing and what lies behind visual work.',
     read: 'Read post',
     back: '← All posts',
     author: 'Javier Traver Villanueva',

@@ -5,6 +5,7 @@ import { CONTACT_PAGE, PAGES, projectName, projectPath } from '../content.js';
 import { absoluteUrl, assetUrl } from '../lib/assets.js';
 import { assets } from '../generated/assets.js';
 import { html } from '../lib/html.js';
+import { picture } from '../lib/picture.js';
 import { layout } from './layout.js';
 import { sectionIntro } from './section-intro.js';
 import { breadcrumbs, graph, itemList, person, webPage, website } from './schema.js';
@@ -22,6 +23,17 @@ const readingMinutes = (a) => {
   return Math.max(1, Math.round(words / 200));
 };
 
+// Same card as the portfolio grid (home.js projectCard): cover 3:2, title, date on the right, tag below.
+// Without a second image for the hover, the cover zooms in slightly (.card-zoom in site.css).
+const CARD_SIZES = '(max-width: 700px) calc(100vw - 32px), (max-width: 1360px) calc(50vw - 60px), 620px';
+function articleCard(article, lang, priority) {
+  const t = ARTICLES_COPY[lang];
+  const a = article[lang];
+  const cover = readyImage(article, 'cover');
+  const media = cover ? html`<span class="card-zoom">${picture({ src: assetUrl(cover.src), width: cover.width, height: cover.height, color: cover.color ?? '#ecebe7' }, { alt: a.title, sizes: CARD_SIZES, priority })}</span>` : html`<span class="card-zoom card-empty" aria-hidden="true"></span>`;
+  return html`<a class="project-card article-card" href="${articlePath(article, lang)}" data-project="post-${article.key}"><div class="card-media">${media}</div><div class="card-caption"><h3>${a.title}</h3><span class="card-year"><time datetime="${article.date}">${t.shortDate(article.date)}</time></span></div><p>${article.tag?.[lang] ?? t.heading}</p></a>`;
+}
+
 export function articlesIndex(lang) {
   const t = ARTICLES_COPY[lang];
   return layout({
@@ -38,14 +50,7 @@ export function articlesIndex(lang) {
       itemList(t.heading, ARTICLES.map((a) => ({ '@type': 'Article', headline: a[lang].title, url: absoluteUrl(articlePath(a, lang)) }))),
     ),
     body: html`${sectionIntro(lang, t.heading, t.lead)}
-<ol class="article-list">${ARTICLES.map((a) => html`<li>
-  <a href="${articlePath(a, lang)}">
-    <span class="article-meta"><time datetime="${a.date}">${t.date(a.date)}</time>${a.tag ? html` · ${a.tag[lang]}` : ''}</span>
-    <h2>${a[lang].title}</h2>
-    <p>${a[lang].description}</p>
-    <span class="article-read">${t.read} <span aria-hidden="true">→</span></span>
-  </a>
-</li>`)}</ol>`,
+<section class="project-grid project-grid--editorial article-grid" aria-label="${t.gridLabel}" data-cursor-label="${t.read}">${ARTICLES.map((a, i) => articleCard(a, lang, i === 0))}</section>`,
   });
 }
 

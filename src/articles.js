@@ -106,8 +106,15 @@ export const ARTICLES = [
   },
   {
     key: 'consistent-campaign',
+    tag: { es: 'Método', en: 'Method' },
     slug: { en: 'consistent-product-campaign', es: 'campana-de-producto-consistente' },
     date: '2026-11-15',
+    images: {
+      cover: {
+        src: '/blog/campana-de-producto-consistente/campana-producto-consistente-portada.jpg', width: 1600, height: 1067,
+        alt: { es: 'Piezas de una misma campaña de producto colocadas en serie sobre una mesa: packshot, cartel y pantalla de móvil.', en: 'Pieces of one product campaign laid out in a row on a table: packshot, poster and phone screen.' },
+      },
+    },
     projects: ['solfa', 'brasa', 'oye'],
     es: {
       title: 'Cómo producir una campaña de producto sin perder consistencia',
@@ -180,8 +187,15 @@ export const ARTICLES = [
   },
   {
     key: 'identity-to-campaign',
+    tag: { es: 'Método', en: 'Method' },
     slug: { en: 'from-identity-to-campaign', es: 'de-identidad-a-campana' },
     date: '2026-11-15',
+    images: {
+      cover: {
+        src: '/blog/de-identidad-a-campana/de-identidad-a-campana-portada.jpg', width: 1600, height: 1067,
+        alt: { es: 'Una marca de la identidad al spot: logotipo impreso, envase, cartel y fotograma de vídeo en fila.', en: 'A brand from identity to spot: printed logo, pack, poster and video frame in a row.' },
+      },
+    },
     projects: ['brasa', 'kudake', 'oye'],
     es: {
       title: 'De identidad a campaña: cómo una marca llega del logotipo al spot',
@@ -254,6 +268,8 @@ export const ARTICLES_COPY = {
     author: 'Javier Traver Villanueva',
     minutes: (n) => `Lectura de ${n} min`,
     sources: 'Fuentes',
+    gridLabel: 'Entradas del blog',
+    shortDate: (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('.', ''),
     related: 'Proyectos que aparecen en este artículo',
     ctaTitle: '¿Tienes una marca en alguna de estas fases?',
     services: 'Ver servicios',
@@ -270,6 +286,8 @@ export const ARTICLES_COPY = {
     author: 'Javier Traver Villanueva',
     minutes: (n) => `${n} min read`,
     sources: 'Sources',
+    gridLabel: 'Blog posts',
+    shortDate: (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
     related: 'Projects in this article',
     ctaTitle: 'Is your brand at one of these stages?',
     services: 'See services',

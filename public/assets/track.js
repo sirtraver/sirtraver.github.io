@@ -33,6 +33,7 @@
     if (/gumroad\.com/i.test(href)) return ['gumroad-click', { url: href }];
     if (link.matches('.project-card[data-project]')) {
       const slug = link.dataset.project;
+      if (slug.startsWith('post-')) return ['post-open', { post: slug.slice(5) }];
       return slug.startsWith('resource-') ? ['resource-open', { resource: slug.slice(9) }] : ['project-open', { project: slug }];
     }
     const social = [...link.classList].find((name) => name.startsWith('social-'));

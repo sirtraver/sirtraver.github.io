@@ -2762,3 +2762,12 @@ html:has(dialog[open]) .site-cursor { display: none; }
   .site-header nav a, .js .site-menu nav a, .js .site-menu nav.nav-ready a { padding: 0 2px; font-size: 11px; }
   .site-header .language-links a, .js .site-menu .language-links a { min-width: 21px; }
 }
+
+/* Blog grid: the portfolio card; the cover zooms in slightly on hover (no second image) */
+.article-grid .card-zoom { display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.article-grid .card-zoom > img, .article-grid .card-zoom > picture img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.article-grid .card-empty { aspect-ratio: 3 / 2; background: #ecebe7; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .article-grid .project-card:hover .card-zoom, .article-grid .project-card:focus-visible .card-zoom { transform: scale(1.04); }
+}
+.article-grid .card-caption h3 { text-wrap: balance; }

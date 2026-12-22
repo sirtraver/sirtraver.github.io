@@ -57,19 +57,25 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 **Fichas por paneles (v61).** Arriba, el espacio del showreel. Debajo, las escenas del caso: cada una es una franja a todo el ancho, con el desplazamiento normal de la página. Se montan con una lista en `project.json`. Si un proyecto no tiene `scenes`, la web enseña todas sus imágenes en paneles.
 
-**Showreel.** Guarda el MP4 en `public/video/<proyecto>/` y añade a `project.json`:
+**Showreel.** Guarda el vídeo en `public/video/<proyecto>/` y añade a `project.json`:
 
 ```json
 "film": {
-  "src": "/video/remilgo/showreel.mp4",
-  "poster": "imagenes/remilgo-showreel.webp",
-  "aspect": "16:9",
+  "src": "/video/remilgo/proyecto.mp4",
+  "small": "/video/remilgo/proyecto-720.mp4",
+  "vertical": "/video/remilgo/proyecto-vertical.mp4",
+  "poster": "/video/remilgo/proyecto-poster.jpg",
   "date": "2027-01-15",
-  "caption": { "es": "La marca en 30 segundos.", "en": "The brand in 30 seconds." }
+  "caption": { "es": "Vídeo de proyecto · 36 s", "en": "Project film · 36 s" },
+  "alt": { "es": "Qué se ve en el vídeo.", "en": "What the film shows." }
 }
 ```
 
-Ocupa todo el ancho, arranca solo y sin sonido, y tiene botones para pausar y para oírlo. El póster tiene que figurar en `galeria.json`; `date` es el día de publicación. Mientras no haya showreel, el logotipo (o la portada, si el proyecto no tiene logotipo) ocupa ese mismo espacio.
+- `src`: MP4 horizontal 16:9. Ocupa la cabecera de la ficha y, si el proyecto está en el carrusel de la portada (`FEATURED`, en `src/views/home.js`), también su diapositiva. No hay que tocar nada más.
+- `small` (opcional): la misma pieza a 720p, para móvil y pantallas normales.
+- `vertical` (opcional): versión 9:16. En el móvil, el carrusel es vertical (4:5) y recorta un vídeo horizontal; sin esta versión enseña la portada del proyecto (o su bucle, si está en `SPOTS`). Se ve la franja central: deja libre un 15 % arriba y abajo.
+- Arranca solo y sin sonido. En la ficha tiene botones para pausar y para oírlo. En el carrusel va siempre en silencio y, al terminar, pasa al siguiente proyecto.
+- Mientras no haya showreel, el logotipo (o la portada) ocupa ese espacio en la ficha.
 
 - `"line"`: una frase bilingüe. Es el titular del caso.
 - `"theme"`: los colores de la página. `field` y `onField`, para la apertura y las frases grandes; `ground` e `ink`, para el resto; `logo`, los colores del logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo.

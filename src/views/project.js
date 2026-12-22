@@ -71,7 +71,7 @@ function schema(project, lang, path, name, description) {
     caption: galleryAlt(image, index, forLang(project.images, lang).length, name, lang, t.project.imageAlt),
     ...rights,
   }));
-  const videoNodes = [...(project.film && !project.videos.some((video) => video.src === project.film.src) ? [project.film] : []), ...project.videos].map((video, index) => ({
+  const videoNodes = project.videos.map((video, index) => ({
     '@type': 'VideoObject',
     '@id': `${pageUrl}#video-${index + 1}`,
     name: `${name} · ${video.title?.[lang] || `Spot ${video.aspect}`}`,
@@ -84,6 +84,19 @@ function schema(project, lang, path, name, description) {
     creator: { '@id': PERSON_ID },
     isPartOf: { '@id': `${pageUrl}#work` },
   }));
+  if (project.film) videoNodes.unshift({
+    '@type': 'VideoObject',
+    '@id': `${pageUrl}#film`,
+    name: `${name} · ${project.film.caption[lang]}`,
+    description: project.film.alt[lang],
+    thumbnailUrl: absoluteUrl(project.film.poster),
+    contentUrl: absoluteUrl(project.film.src),
+    uploadDate: project.film.date,
+    duration: `PT${project.film.duration}S`,
+    inLanguage: lang,
+    creator: { '@id': PERSON_ID },
+    isPartOf: { '@id': `${pageUrl}#work` },
+  });
   const pieceNode = project.piece && {
     '@type': 'CreativeWork',
     '@id': `${pageUrl}#piece`,

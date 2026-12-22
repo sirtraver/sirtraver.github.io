@@ -62,8 +62,17 @@ async function readProject(slug, media, projectsDir) {
     hover: data.hover ? media.images[data.images.findIndex(image => image.file === data.hover)] ?? null : null,
     // Optional spot shown before the gallery (MP4 from public/video/, poster from the gallery).
     videos: await Promise.all((data.video === undefined ? [] : [data.video].flat()).map(readVideo)),
-    // The project film (a showreel of the whole case): shown right after the cover.
-    film: data.film ? await readVideo(data.film) : null,
+    // Optional project film: the showreel at the top of the case, and its slide in the home gallery.
+    film: data.film ? {
+      src: data.film.src,
+      small: data.film.small ?? '',
+      vertical: data.film.vertical ?? '',
+      poster: data.film.poster,
+      date: data.film.date,
+      duration: Math.round(await videoDuration(path.join(ROOT, 'public', data.film.src))),
+      caption: bilingual(data.film.caption),
+      alt: bilingual(data.film.alt),
+    } : null,
     line: bilingual(data.line),
     theme: data.theme ?? null,
     scenes: data.scenes ?? [],

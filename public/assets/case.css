@@ -43,6 +43,7 @@ body:has(.case-main) .site-header { background: color-mix(in srgb, var(--paper) 
 .opening:not(.has-film) { grid-template-rows: 1fr auto; min-height: var(--screen); }
 .reel { position: relative; display: grid; min-height: 0; background: var(--field); }
 .case .reel video { width: 100%; height: auto; aspect-ratio: var(--reel, 16 / 9); max-height: var(--screen); object-fit: cover; }
+@media (min-aspect-ratio: 2 / 1) { .case .reel video { object-fit: contain; } } /* very wide windows: the whole frame */
 .reel--logo { place-items: center; padding: 32px var(--gutter); }
 .case .opening-logo { width: min(72vw, calc(50vh * (var(--ar)))); max-width: 1180px; }
 .case .reel--cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -335,7 +336,8 @@ body:has(.case-main) .site-header { background: color-mix(in srgb, var(--paper) 
   .scene-voice h2, .scene-voice dl { grid-column: 1 / -1; }
   .case .panel--system .system, .case .scene-palette { min-height: 0; }
   .case .scene-keep img, .case--gigantes .panel--bleed img { aspect-ratio: auto; }
-  .reel-controls { bottom: 12px; }
+  .reel-controls { position: static; padding: 12px var(--gutter) 0; } /* under the film, which is small here */
+  .has-film .opening-text { padding-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .case *, .case *::before, .case *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }

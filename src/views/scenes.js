@@ -24,8 +24,7 @@ export const panel = (content, className = '', style = '') => html`<div class="p
 export function showreel(project, lang, t, name) {
   const { film, piece } = project;
   if (film) {
-    const [w, h] = film.aspect.split(':');
-    return html`<div class="reel" style="--reel:${w}/${h}"><video muted loop playsinline preload="metadata" poster="${largestUrl(film.poster)}" aria-label="${film.caption[lang]}" width="${w * 80}" height="${h * 80}" data-reel><source src="${assetUrl(film.src)}" type="video/mp4"></video><div class="reel-controls"><button type="button" data-reel-play data-play="${t.reelPlay}" data-pause="${t.reelPause}">${t.reelPlay}</button><button type="button" data-reel-sound data-on="${t.reelMute}" data-off="${t.reelSound}">${t.reelSound}</button></div></div>`;
+    return html`<div class="reel"><video muted loop playsinline preload="metadata" poster="${assetUrl(film.poster)}" aria-label="${film.alt[lang]}" width="1920" height="1080" data-reel>${film.small ? html`<source src="${assetUrl(film.small)}" type="video/mp4" media="(max-width: 700px)">` : ''}<source src="${assetUrl(film.src)}" type="video/mp4"></video><div class="reel-controls"><button type="button" data-reel-play data-play="${t.reelPlay}" data-pause="${t.reelPause}">${t.reelPlay}</button><button type="button" data-reel-sound data-on="${t.reelMute}" data-off="${t.reelSound}">${t.reelSound}</button></div></div>`;
   }
   if (piece) return html`<div class="reel reel--piece"><iframe src="${piece.src}?lang=${lang}" title="${piece.title[lang]}" allowfullscreen></iframe></div>`;
   if (hasLogo(project.slug)) return html`<div class="reel reel--logo">${themedLogo(project, 'opening-logo')}</div>`;
@@ -47,8 +46,7 @@ export function renderScenes(project, lang, t, name) {
     const { image, index } = byFile.get(typeof ref === 'string' ? ref : ref[lang]);
     return html`<figure style="--r:${(image.width / image.height).toFixed(3)}">${picture(image, { alt: galleryAlt(image, index, project.images.length, name, lang, t.imageAlt), sizes })}${caption && image.caption[lang] ? html`<figcaption>${image.caption[lang]}</figcaption>` : ''}</figure>`;
   };
-  // The spot that already plays at the top is not repeated below.
-  const spots = project.videos.filter((video) => video.src !== project.film?.src);
+  const spots = project.videos;
   const scene = {
     cover: () => html`<div class="scene scene-cover"${project.theme?.coverPosition ? html` style="--cover:${project.theme.coverPosition}"` : ''}>${picture(project.cover, { alt: `${name} — Javier Traver`, sizes: FULL })}</div>`,
     text: (s) => html`<section class="scene scene-text"><h2>${s.title[lang]}</h2><p>${s.text[lang]}</p></section>`,

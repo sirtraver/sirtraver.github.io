@@ -79,7 +79,7 @@ test('case study pages: showreel space, panels from project.json, credits and st
       // Every image of the gallery shown in this language is on the page, so the sitemap matches what visitors see.
       for (const image of p.images.filter((item) => !item.lang || item.lang === lang)) assert.ok(html.includes(image.webp[0][0]) || html.includes(image.webp.at(-1)[0]), `${path} ${image.file}`);
       if (p.film) assert.ok(html.includes('data-reel') && html.includes('data-reel-play'), 'the showreel can be paused');
-      for (const video of p.videos.filter((item) => item.src !== p.film?.src)) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
+      for (const video of p.videos) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
       assert.ok((html.match(/class="panel /g) || []).length > 3, 'scenes live in full-width panels');
       assert.ok(!html.includes('scene-routes') && !html.includes('is-discarded'), 'discarded ideas are not shown');
       if (p.tools.length) assert.ok(html.includes(p.tools.join(', ')), path);
@@ -89,6 +89,27 @@ test('case study pages: showreel space, panels from project.json, credits and st
       const image = data['@graph'].find((node) => node['@type'] === 'ImageObject');
       assert.equal(image.creditText, 'Javier Traver');
       assert.ok(image.contentUrl.startsWith(`${ORIGIN}/media/`), image.contentUrl);
+    }
+  }
+});
+
+test('a project film opens its case, muted, and plays in the home gallery', async () => {
+  for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
+    const home = await (await get(`${prefix}/`)).text();
+    for (const project of allProjects) {
+      const html = await (await get(`${prefix}/projects/${project.slug}/`)).text();
+      if (!project.film) { assert.ok(!html.includes('data-reel'), project.slug); continue; }
+      const { film } = project;
+      const reel = html.match(/<div class="reel">[\s\S]*?<\/video>/)[0];
+      assert.match(reel, /<video muted loop playsinline/);
+      assert.ok(!/ autoplay/.test(reel), 'case.js starts it, so reduced motion is respected');
+      assert.ok(reel.includes(film.src) && reel.includes(`aria-label="${film.alt[lang]}"`));
+      assert.ok(html.includes('data-reel-play') && html.includes('data-reel-sound'));
+      const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+      assert.ok(nodes.some((node) => node['@id']?.endsWith('#film') && node['@type'] === 'VideoObject'));
+      for (const file of [film.src, film.small, film.vertical, film.poster].filter(Boolean)) assert.equal((await get(file)).status, 200, file);
+      const slide = home.match(/class="gallery-track"[\s\S]*?<\/ul>/)[0].split('data-slide').find((part) => part.includes(`/projects/${project.slug}/"`));
+      if (slide) assert.ok(slide.includes(`data-src="${film.src}`), 'the slide plays the whole film');
     }
   }
 });

@@ -89,12 +89,25 @@ function schema(lang, projects) {
 
 // The opening gallery: one project at a time, large, with the next one showing at the edge. The rest go to the grid.
 const FEATURED = ['brasa', 'oye', 'remilgo', 'solfa'];
-const SPOTS = new Set(['brasa', 'oye']); // horizontal spots, cut to a silent loop
+const SPOTS = new Set(['brasa', 'oye']); // short silent loops, for a project (or a phone) without its film
+
+/**
+ * The film of a slide. A project with a showreel (project.json → film) plays it whole; otherwise, its short loop.
+ * On phones the slide is upright and would cut the titles of a horizontal film: they get the vertical cut or the loop.
+ */
+function slideVideo({ slug, film }) {
+  const loop = (cut = '') => (SPOTS.has(slug) ? assetUrl(`/video/loops/${slug}${cut}.mp4`) : '');
+  const wide = film ? assetUrl(film.src) : loop();
+  const light = film?.small ? assetUrl(film.small) : wide;
+  const upright = film?.vertical ? assetUrl(film.vertical) : loop('-m');
+  if (!wide && !upright) return '';
+  return html`<video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="${wide}" data-light="${light}" data-upright="${upright}"${film ? html` data-whole="${film.vertical ? 'all' : 'wide'}"` : ''}></video>`;
+}
 
 function gallery(projects, lang, t) {
   const slide = (p, i) => {
     const name = projectName(p, lang);
-    return html`<li class="slide" data-slide><a href="${projectPath(p, lang)}"><div class="slide-media"${p.coverPosition ? html` style="--cover-position:${p.coverPosition}"` : ''}>${picture(p.cover, { alt: name, sizes: '(max-width: 700px) 88vw, 1180px', priority: i === 0 })}${SPOTS.has(p.slug) ? html`<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="${assetUrl(`/video/loops/${p.slug}.mp4`)}" data-small="${assetUrl(`/video/loops/${p.slug}-m.mp4`)}"></video>` : ''}</div><h2>${name}</h2><p>${p.line[lang] || p.intro[lang]}</p></a></li>`;
+    return html`<li class="slide" data-slide><a href="${projectPath(p, lang)}"><div class="slide-media"${p.coverPosition ? html` style="--cover-position:${p.coverPosition}"` : ''}>${picture(p.cover, { alt: name, sizes: '(max-width: 700px) 88vw, 1180px', priority: i === 0 })}${slideVideo(p)}</div><h2>${name}</h2><p>${p.line[lang] || p.intro[lang]}</p></a></li>`;
   };
   return html`<section class="gallery" aria-label="${t.galleryLabel}" data-gallery>
 <ul class="gallery-track">${projects.map(slide)}</ul>

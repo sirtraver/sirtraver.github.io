@@ -1,5 +1,6 @@
 // Document shell shared by all pages: <head> metadata, header, footer.
 import { ARTICLES_PAGE } from '../articles.js';
+import { sirtraverLogo } from '../brand.js';
 import { CANONICAL_HOST, ORIGIN, SHARE_IMAGE, SITE_VERIFICATION } from '../config.js';
 import { CONTACT_PAGE, CONTENT, LANGUAGES, PAGES } from '../content.js';
 import { assetUrl } from '../lib/assets.js';
@@ -13,7 +14,7 @@ const menuLabel = { es: { open: 'Menú', close: 'Cerrar' }, en: { open: 'Menu', 
 function header(lang, page, alternates) {
   const t = CONTENT[lang];
   return html`<header class="site-header">
-  <a class="brand" href="${PAGES.home[lang]}" aria-label="${t.brandLabel}"><span class="wordmark">sirtraver</span></a>
+  <a class="brand" href="${PAGES.home[lang]}" aria-label="${t.brandLabel}">${sirtraverLogo()}</a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open="${menuLabel[lang].open}" data-close="${menuLabel[lang].close}">${menuLabel[lang].open}</button>
   <div class="site-menu" id="site-menu">
   <nav aria-label="${t.mainNavLabel}">
@@ -109,7 +110,7 @@ ${schema ? jsonLd(schema) : ''}
 ${runtime().analytics ? html`<script defer src="${runtime().analytics.src}" data-website-id="${runtime().analytics.websiteId}" data-domains="${CANONICAL_HOST}"></script>
 <script defer src="${assetUrl('/assets/track.js')}"></script>` : ''}
 <script src="${assetUrl('/assets/language.js')}"></script>
-${[{ src: '/assets/site.js' }, { src: '/assets/navigation.js' }, ...scripts].map(
+${[{ src: '/assets/site.js' }, ...scripts].map(
   ({ src, data = {} }) =>
     html`<script defer src="${assetUrl(src)}"${Object.entries(data).map(([key, value]) => html` data-${key}="${value}"`)}></script>\n`,
 )}</head>

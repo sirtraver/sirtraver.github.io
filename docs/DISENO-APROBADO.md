@@ -1,6 +1,6 @@
-# Propuesta en revisión — versión 62 (22 de diciembre de 2026)
+# Propuesta en revisión — versión 63 (22 de diciembre de 2026)
 
-Javier descartó el rediseño completo de la v60: quiere su web de siempre (portada, cabecera, estructura) mejorada, no rehecha. De la v60 se quedan solo las fichas de proyecto, con estos cambios suyos: el espacio superior reservado al showreel, sin ideas descartadas, Gigantes con todas sus fotos y en color, y un efecto vertical al hacer scroll. Lo probó en la v61 y no le convenció: las fichas usan ahora el desplazamiento normal. La portada está en estudio.
+Javier descartó el rediseño completo de la v60: quiere su web de siempre (portada, cabecera, estructura) mejorada, no rehecha. De la v60 se quedan solo las fichas de proyecto, con estos cambios suyos: el espacio superior reservado al showreel, sin ideas descartadas, Gigantes con todas sus fotos y en color, y un efecto vertical al hacer scroll. Lo probó en la v61 y no le convenció: las fichas usan ahora el desplazamiento normal. La portada v63 mezcla, a petición suya, tres cosas: un proyecto en grande, el índice de nombres y su cuadrícula de siempre. Referencias que ha dado: Apple y OpenAI.
 
 **No está aprobada ni publicada:** hasta que Javier la confirme, la referencia aprobada sigue siendo la de abajo.
 

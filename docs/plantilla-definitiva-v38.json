@@ -1,11 +1,12 @@
 {
-  "version": "v62-propuesta — Fichas con desplazamiento normal; portada en estudio",
+  "version": "v63-propuesta — Portada: galeria, cuadricula e indice; pendiente de visto bueno",
   "commit": "see git log",
   "visualFiles": {
-    "public/assets/site.css": "849824898e9f169e54009e8dc40630dfe81d5ddb4ed5efe46db9702dccb6cc30",
+    "public/assets/site.css": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
-    "public/assets/navigation.js": "aa7dd27eed7b009a4295a1b2c1b05a0e7502f080247cfa9370216f8e50f9ecea",
-    "public/assets/site.js": "64bc19b740c32dfb6c67cc9801cd7e5a9fbc2c348cdfcf56ed10ce19a3363846"
+    "public/assets/site.js": "46930269e16b98f84c9c5d311acc22a1a3dec01a0b31d9aef44b5a67f53d2db0",
+    "public/assets/home.css": "0f8187b4302fb8fca8e8743bd64b356961e2bee5a736289e13569210a2ccaccf",
+    "public/assets/home.js": "2a983bef95b1c3556672073028edf9cd86927e05672b8f325af03fb7677f66f2"
   }
 }

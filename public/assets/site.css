@@ -2774,22 +2774,54 @@ html:has(dialog[open]) .site-cursor { display: none; }
 }
 .article-grid .card-caption h3 { text-wrap: balance; }
 
-/* ---------- v61: the same home, one step further — spots on hover, availability and a closing panel ---------- */
-.value-hero:has(strong) { grid-template-columns: minmax(0, 1fr) minmax(0, 46ch); }
-.value-hero .value-description:has(strong) { max-width: 46ch; }
-.value-hero .value-description strong { display: block; color: var(--ink); font-weight: 500; }
-@media (max-width: 700px) { .value-hero:has(strong) { grid-template-columns: minmax(0, 1fr); } }
-.card-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s var(--ease-out); }
-.card-loop.is-playing { opacity: 1; }
-.home-closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38ch); align-items: end; gap: 28px 40px; margin: 0 0 56px; padding: 36px 40px 40px; border-radius: var(--r-l); background: var(--ink); color: #fff; }
-.home-closing h2 { max-width: 18ch; margin: 0; font-size: clamp(30px, 3.9vw, 56px); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
-.home-closing p { margin: 0; color: #ffffffd9; font-size: 15px; line-height: 1.5; }
-.home-closing .home-closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
-.home-closing .enquiry-button { width: auto; height: auto; min-height: 46px; gap: 12px; padding: 0 18px; border-color: #fff; background: #fff; color: var(--ink); font-size: 15px; }
-.home-closing .enquiry-button:hover { background: var(--pill); border-color: var(--pill); color: var(--ink); }
-.home-closing-links a:not(.enquiry-button) { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.home-closing a:focus-visible { outline-color: #fff; }
-@media (max-width: 800px) { .home-closing { grid-template-columns: minmax(0, 1fr); padding: 28px 22px 30px; } }
-
+/* ---------- v63: white page, plain navigation, round buttons (after apple.com and openai.com) ---------- */
+:root { --paper: #fff; --ink: #0d0d0d; --text: #0d0d0d; --muted: #5d5d5d; --pill: #f1f1f1; --panel: #f7f7f7; }
+@font-face { font-family: 'Display'; font-weight: 500; font-display: swap; src: url('/assets/fonts/inter-display-500.woff') format('woff'); }
+body { background: var(--paper); }
+.site-header { gap: 28px; padding-inline: max(20px, calc((100vw - 1400px) / 2)); background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.sir-logo { fill: currentColor; }
+.sir-letters { fill: var(--logo-ink, var(--paper)); }
+.site-header .brand svg { display: block; width: auto; height: 40px; }
+.site-header nav { gap: 4px; padding: 0; background: none; font-size: 14px; }
+.site-header nav a, .site-header nav.nav-ready a { padding: 0 11px; border-radius: 999px; }
+.site-header nav a:hover, .site-header nav.nav-ready a:hover { background: var(--pill); }
+.site-header nav a[aria-current="page"], .site-header nav.nav-ready a[aria-current="page"], .js .site-menu nav.nav-ready a[aria-current="page"], .js .site-menu nav:not(.nav-ready) a[aria-current="page"], .site-header nav.nav-ready a.is-previewed { background: var(--pill); color: var(--ink); }
+.site-header .language-links { padding: 0; background: none; font-size: 14px; }
+.site-header .language-links a { border-radius: 999px; }
+.site-header .language-links a[aria-current="true"] { background: none; color: var(--ink); font-weight: 600; }
+.site-header .menu-enquiry, .enquiry-button { border-radius: 999px; }
+.site-header .menu-enquiry { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.more-button, .about-actions .profile-cv-link { border-radius: 999px !important; }
+.pill { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+.pill:hover { background: #3a3a3a; color: #fff; }
+.pill--light { background: #fff; color: var(--ink); }
+.pill--light:hover { background: #e9e9e9; color: var(--ink); }
+/* Cards: the picture, the name and one line. No tags. */
+.project-grid .project-card[data-project] .card-caption { margin-top: 18px !important; }
+.project-grid .project-card[data-project] .card-caption h3 { padding: 0; background: none; font: 500 clamp(22px, 2vw, 30px)/1.1 'Display', Inter, Arial, sans-serif; letter-spacing: -.03em; }
+.project-grid .project-card[data-project] .card-year { display: none; }
+.project-grid .project-card[data-project] > p { display: block; max-width: 34em; margin: 5px 0 0; padding: 0; background: none; color: var(--ink); font-size: clamp(16px, 1.15vw, 18px); font-weight: 400; line-height: 1.4; letter-spacing: -.01em; }
+.project-grid .project-card[data-project] > .card-kind { color: var(--muted); font-size: 14px; }
+.project-grid .project-card[data-project] .card-media { border-radius: 20px; }
+.article-grid .project-card[data-project] .card-caption { display: block; }
+.value-hero h1, .page-title h1, .contact-page h1, .about-resume .about-profile h1, .article-page h1, .service-offer h2 { font-family: 'Display', Inter, Arial, sans-serif; font-weight: 500; letter-spacing: -.035em; }
+.work-heading > span, .about-resume .about-profile .overline { padding: 0; background: none; color: var(--muted); font-size: 14px; }
+.site-footer { width: calc(100% - 40px); max-width: 1400px; }
+@media (max-width: 700px) {
+  .site-header, .js .site-header { gap: 4px; padding: 8px 12px; }
+  .site-header .brand svg { height: 36px; }
+  .site-header nav, .js .site-menu nav { gap: 0; padding: 0; background: none; font-size: 13px; }
+  .site-header nav a, .js .site-menu nav a, .js .site-menu nav.nav-ready a { min-height: 44px; padding: 0 7px; border-radius: 999px; }
+  .site-header nav a[aria-current="page"], .js .site-menu nav:not(.nav-ready) a[aria-current="page"] { background: none; box-shadow: none; color: var(--ink); font-weight: 700; }
+  .site-header .language-links, .js .site-menu .language-links { gap: 0; padding: 0; font-size: 13px; }
+  .site-header .language-links a, .js .site-menu .language-links a { min-width: 26px; min-height: 44px; }
+  .mobile-enquiry { right: auto; left: 50%; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); translate: -50% 0; font-weight: 500; white-space: nowrap; }
+  .mobile-enquiry > span { display: none; }
+  .site-footer { width: calc(100% - 32px); }
+}
+@media (max-width: 360px) {
+  .site-header nav a, .js .site-menu nav a, .js .site-menu nav.nav-ready a { padding: 0 4px; font-size: 12px; }
+  .site-header .language-links a, .js .site-menu .language-links a { min-width: 22px; }
+}
 .contact-page .contact-jobs { max-width: 56ch; margin: 14px auto 0; text-align: center; text-wrap: balance; color: var(--muted); font-size: var(--fs-s); }
 .contact-page .contact-jobs a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

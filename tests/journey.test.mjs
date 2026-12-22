@@ -13,7 +13,8 @@ test('the header contact button leads to a translated contact form with five nat
     const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
     assert.ok(header.includes(`class="enquiry-button menu-enquiry" href="${contact}"`));
     assert.ok(!html.includes('class="hero-enquiry"'));
-    assert.match(html, /class="hero-copy"/);
+    assert.match(html, /class="home-intro"/);
+    assert.ok(html.includes('class="home-closing"'), 'the home closes with a way to get in touch');
     assert.ok(html.includes(`class="mobile-enquiry" href="${contact}"`));
     const page = await (await get(contact)).text();
     assert.ok(page.includes(phrase));
@@ -75,7 +76,7 @@ test('privacy describes remote gallery requests and all rendered main-page image
     for (const path of ['/', '/es/', '/about/', '/es/about/', '/resources/', '/es/resources/', '/es/projects/colorsplash/']) {
       const html = await (await get(path)).text();
       // Hover previews are decorative (aria-hidden): an empty alt is the correct alternative there.
-      const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '');
+      const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '').replace(/<div class="index-shots" aria-hidden="true">[\s\S]*?<\/section>/g, '');
       for (const img of content.match(/<img\b[^>]*>/g) || []) assert.match(img, /\balt="[^"]+"/, path);
       for (const img of html.match(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g) || []) assert.match(img, /\balt=""/, path);
       assert.ok(!html.includes('"@type":"LocalBusiness"') && !html.includes('"@type":"AggregateRating"'));

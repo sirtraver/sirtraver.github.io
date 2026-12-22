@@ -44,33 +44,24 @@ test('each gallery follows its own project folder definition', async () => {
   }
 });
 
-test('home: the selected projects share one grid with lazy images and link to the archive', async () => {
+test('home: gallery, grid and index together show every project once in each place it belongs', async () => {
   await withFetch(offline, async () => {
     for (const [path, prefix] of [['/', ''], ['/es/', '/es']]) {
       const html = await (await get(path)).text();
-      assert.ok(!html.includes('class="featured-project"'));
-      const cards = [...html.matchAll(/<a class="project-card" href="([^"]+)" data-project="([^"]+)"(?: style="--accent:#[0-9A-F]{6}")?>/g)].map((m) => m[2]);
-      assert.deepEqual(cards, homeProjects.map(p => p.slug), path);
-      assert.equal(cards.length % 2, 0, 'two-column grid: an even number of cards, none left alone');
-      assert.ok(html.includes('class="more-button"'), 'a "more projects" button closes the grid');
-      assert.ok(!html.includes('<span aria-hidden="true">↗</span></a>'), 'cards drop the corner arrow');
-      assert.ok(html.includes('style="view-transition-name:cover-kudake"'), 'card cover morphs into the case hero');
-      assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1, 'only the first card cover is high priority');
-      assert.ok(html.includes('<source type="image/avif"'));
+      const links = (part) => [...part.matchAll(/<a[^>]* href="([^"]*\/projects\/([^/"]+)\/)"/g)].map(([, href, slug]) => { assert.equal(href, `${prefix}/projects/${slug}/`); return slug; });
+      const gallery = links(html.match(/<section class="gallery"[\s\S]*?<\/section>/)[0]);
+      const grid = links(html.match(/<section class="project-grid"[\s\S]*?<\/section>/)[0]);
+      const index = links(html.match(/<section class="index"[\s\S]*?<\/section>/)[0]);
+      assert.deepEqual(gallery, ['brasa', 'oye', 'remilgo', 'solfa']);
+      assert.deepEqual([...gallery, ...grid].sort(), homeProjects.map((p) => p.slug).sort(), 'no selected project is missing or repeated');
+      assert.equal(grid.length % 2, 0, 'two columns: no card left alone');
+      assert.deepEqual([...index].sort(), allProjects.map((p) => p.slug).sort(), 'the index lists everything, archive included');
+      assert.ok(html.includes('class="gallery-pause"'), 'the moving gallery can be paused');
+      assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1, 'only the first picture is high priority');
+      assert.equal((html.match(/<video/g) || []).length, (html.match(/preload="none"/g) || []).length, 'videos load only when they play');
       assert.match(html, /style="background-color:#[0-9a-f]{6};--ar:\d+\/\d+"/, 'placeholder colour and reserved ratio');
     }
-    const english = await (await get('/')).text();
-    assert.ok(english.includes('<h3>SOLFA</h3><span class="card-year">2026</span>'));
-    assert.ok(english.includes('<h3>OYE</h3><span class="card-year">2026</span>'));
-    const spanish = await (await get('/es/')).text();
-    assert.ok(!spanish.includes('<h3>Tipografía en movimiento</h3>'), 'archived work stays off the home grid');
-    assert.deepEqual(activeProjects.map(p => p.slug), ['remilgo', 'brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'olmedo-clasico', 'autoescuela-oasis', 'flamenco-urbano', 'sirtraver']);
-    assert.equal(activeProjects.length + archivedProjects.length, allProjects.length);
-    assert.ok(spanish.includes('<p class="archive-link"><a class="more-button" href="/es/archive/">Ver más proyectos'));
-    const hovers = activeProjects.filter(p => p.hover).length;
-    assert.equal(hovers, activeProjects.length, 'every selected project has a hover image');
-    assert.equal((spanish.match(/loading="lazy"/g) || []).length, homeProjects.length - 1 + homeProjects.filter(p => p.hover).length);
-    assert.ok(!spanish.includes('Último proyecto'));
+    assert.deepEqual(activeProjects.map((p) => p.slug), ['remilgo', 'brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'olmedo-clasico', 'autoescuela-oasis', 'flamenco-urbano', 'sirtraver']);
   });
 });
 

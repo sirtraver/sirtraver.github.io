@@ -4,14 +4,14 @@
 .home-main h1, .home-main h2 { font-family: 'Display', Inter, Arial, sans-serif; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
 .home-main :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
 
-.home-intro { padding: clamp(44px, 9vh, 96px) 0 clamp(36px, 6.4vh, 64px); text-align: center; }
+.home-intro { padding: clamp(32px, 6vh, 84px) 0 clamp(28px, 4.4vh, 52px); text-align: center; }
 .home-intro h1 { font-size: clamp(38px, 5.4vw, 80px); line-height: 1; }
 .home-intro p { max-width: 34em; margin: 18px auto 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; letter-spacing: -.012em; text-wrap: balance; }
 .home-intro .home-available { margin-top: 4px; color: var(--muted); }
 
 /* Gallery: the slide in the middle, its neighbours at the edges. Native scroll with snap: it never stops halfway. */
 .gallery { container-type: inline-size; }
-.gallery-track { --w: min(1180px, 100cqw - 120px, (100svh - 150px) * 16 / 9); position: relative; display: flex; gap: 20px; padding-inline: calc((100cqw - var(--w)) / 2) !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gallery-track { --w: min(1180px, 100cqw - 120px, max(480px, 100svh - 352px) * 16 / 9); position: relative; display: flex; gap: 20px; padding-inline: calc((100cqw - var(--w)) / 2) !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gallery-track::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 var(--w); scroll-snap-align: center; scroll-snap-stop: always; }
 .slide a { display: block; }

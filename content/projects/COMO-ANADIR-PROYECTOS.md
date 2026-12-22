@@ -84,4 +84,15 @@ En `project.json`:
 - `"hover"`: una imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada, p. ej. `"imagenes/11.webp"`.
 - `"result"`: cierre del caso. En los proyectos conceptuales empieza por «Proyecto conceptual.» / «Concept project.» y explica qué demuestra, sin clientes, cifras ni resultados inventados.
 
+**Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) puede mostrarse al principio de la galería. Carga al acercarse y solo arranca cuando se pulsa:
+
+```json
+"piece": {
+  "src": "/nueve-puntos/",
+  "date": "2026-12-22",
+  "title": { "es": "Nueve puntos", "en": "Nine dots" },
+  "caption": { "es": "Nueve puntos: pieza interactiva con sonido.", "en": "Nine dots: interactive piece with sound." }
+}
+```
+
 Si cambias el diseño de la web (no el contenido), revísalo y fíjalo de nuevo como diseño aprobado con `node scripts/approve-design.mjs vXX "nota"`.

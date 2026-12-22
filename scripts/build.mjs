@@ -22,6 +22,7 @@ const DIST = path.join(ROOT, 'dist');
 const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.avif': 'image/avif',
+  '.html': 'text/html; charset=utf-8', // self-contained pieces, e.g. public/nueve-puntos/
   '.ico': 'image/x-icon',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',

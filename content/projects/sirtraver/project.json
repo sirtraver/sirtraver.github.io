@@ -14,12 +14,14 @@
     "es": [
       "Identidad visual",
       "Papelería",
-      "Cartelería"
+      "Cartelería",
+      "Pieza interactiva"
     ],
     "en": [
       "Visual identity",
       "Stationery",
-      "Posters"
+      "Posters",
+      "Interactive piece"
     ]
   },
   "intro": {
@@ -36,7 +38,8 @@
   "portfolioOrder": 8,
   "tools": [
     "Affinity",
-    "ChatGPT"
+    "ChatGPT",
+    "Claude"
   ],
   "palette": [
     {
@@ -62,6 +65,18 @@
     }
   ],
   "hover": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
+  "piece": {
+    "src": "/nueve-puntos/",
+    "date": "2026-12-22",
+    "title": {
+      "es": "Nueve puntos",
+      "en": "Nine dots"
+    },
+    "caption": {
+      "es": "Nueve puntos: pieza interactiva con sonido.",
+      "en": "Nine dots: interactive piece with sound."
+    }
+  },
   "caseStudy": [
     {
       "title": {
@@ -89,8 +104,8 @@
         "en": "What was made"
       },
       "text": {
-        "es": "Logotipo y versiones, tipografía Cubano, paleta en blanco, negro y gris, tarjetas y papelería.",
-        "en": "Logo and versions, the Cubano typeface, a black, white and grey palette, cards and stationery."
+        "es": "Logotipo y versiones, tipografía Cubano, paleta en blanco, negro y gris, tarjetas, papelería y Nueve puntos, una pieza interactiva que construye el logotipo en directo.",
+        "en": "Logo and versions, the Cubano typeface, a black, white and grey palette, cards, stationery and Nine dots, an interactive piece that builds the logo live."
       }
     }
   ],

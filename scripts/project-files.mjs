@@ -92,5 +92,11 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
     if (video.row !== undefined && !/^[a-z0-9-]{1,30}$/.test(video.row)) fail('video.row debe ser un nombre corto (a-z, 0-9, -) que comparta fila con imágenes de la galería');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(video.date ?? '')) fail('video.date debe ser la fecha de publicación del spot (AAAA-MM-DD)');
   }
+  // Optional interactive piece: its own page in public/<name>/index.html, shown inside the case study.
+  if (data.piece !== undefined) {
+    if (!/^\/[a-z0-9-]+\/$/.test(data.piece?.src ?? '')) fail('piece.src debe ser una carpeta de public/, como /nueve-puntos/');
+    if (!['title', 'caption'].every(field => ['en', 'es'].every(lang => typeof data.piece[field]?.[lang] === 'string'))) fail('piece debe contener title y caption en español e inglés');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.piece.date ?? '')) fail('piece.date debe tener el formato AAAA-MM-DD');
+  }
   return { ...data, cover, images };
 }

@@ -61,6 +61,8 @@ async function readProject(slug, media, projectsDir) {
       title: video.title ? bilingual(video.title) : null,
       poster: media.images[data.images.findIndex(image => image.file === video.poster)],
     }))),
+    // Optional interactive piece, shown before the spots and the gallery.
+    piece: data.piece ? { src: data.piece.src, date: data.piece.date, title: bilingual(data.piece.title), caption: bilingual(data.piece.caption) } : null,
     coverPosition: data.coverPosition ? String(data.coverPosition) : '',
     featured: data.featured === true,
     archived: data.archived === true,

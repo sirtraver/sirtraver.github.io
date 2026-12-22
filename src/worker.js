@@ -7,7 +7,7 @@ import { getAsset } from './lib/assets.js';
 import { configure } from './lib/runtime.js';
 import { storageEnv } from './lib/storage.js';
 import { languagePreferenceResponse } from './lib/language.js';
-import { SECURITY_HEADERS, emptyResponse, htmlResponse, jsonResponse, redirect } from './lib/http.js';
+import { SECURITY_HEADERS, contentSecurityPolicy, emptyResponse, htmlResponse, jsonResponse, redirect } from './lib/http.js';
 import { catalogApi, getCatalog, productSlug } from './services/catalog.js';
 import { activeProjects, archivedProjects, findProject, homeProjects, moreProjects } from './projects.js';
 import { contact } from './services/contact.js';
@@ -89,6 +89,8 @@ function serveAsset(request, url, asset) {
     headers: {
       ...SECURITY_HEADERS,
       'Content-Type': asset.type,
+      // Interactive pieces are framed by their own case study.
+      ...(asset.type.startsWith('text/html') ? { 'Content-Security-Policy': contentSecurityPolicy().replace("frame-ancestors 'none'", "frame-ancestors 'self'") } : {}),
       ...(asset.type === 'application/pdf' ? { 'Content-Disposition': `attachment; filename="${url.pathname.split('/').pop()}"`, 'X-Robots-Tag': 'noindex' } : {}),
       'Cache-Control': versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
     },
@@ -170,7 +172,7 @@ async function route(request, url, env, ctx) {
     });
   }
 
-  const asset = getAsset(path);
+  const asset = getAsset(path.endsWith('/') ? `${path}index.html` : path);
   if (asset) return serveAsset(request, url, asset);
 
   return notFound(request, path);

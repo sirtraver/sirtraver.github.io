@@ -85,7 +85,7 @@ test('case study pages: facts, captioned gallery and structured data', async () 
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
       // Images tagged with a language (boards with text) only appear on that language's page.
       const shown = p.images.filter((image) => !image.lang || image.lang === (prefix ? 'es' : 'en'));
-      assert.equal((html.match(/<figure[\s>]/g) || []).length, shown.length + p.videos.length, path);
+      assert.equal((html.match(/<figure[\s>]/g) || []).length, shown.length + p.videos.length + (p.piece ? 1 : 0), path);
       for (const video of p.videos) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
       assert.equal((html.match(/class="project-image"/g) || []).length, shown.length, path);
       assert.ok(!html.includes('class="is-full"') && !html.includes('class="gallery-pair"'), 'every image stays inside the page column');
@@ -112,6 +112,24 @@ test('case study pages: facts, captioned gallery and structured data', async () 
       assert.ok(image.contentUrl.startsWith(`${ORIGIN}/media/`), image.contentUrl);
     }
   }
+});
+
+test('an interactive piece has its own page and is framed only by its case study', async () => {
+  const project = findProject('sirtraver');
+  for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
+    const html = await (await get(`${prefix}/projects/sirtraver/`)).text();
+    assert.ok(html.includes(`<iframe src="${project.piece.src}?lang=${lang}" title="${project.piece.title[lang]}" loading="lazy"`), lang);
+    const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    assert.ok(nodes.some((node) => node['@id']?.endsWith('#piece') && node.name === project.piece.title[lang]));
+  }
+  const page = await get(project.piece.src);
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get('Content-Type'), /text\/html/);
+  assert.match(page.headers.get('Content-Security-Policy'), /frame-ancestors 'self'/);
+  const body = await page.text();
+  assert.ok(!/<script(?![^>]*\ssrc=)|<style/.test(body), 'no inline code: the site CSP blocks it');
+  for (const [, file] of body.matchAll(/(?:src|href)="(nueve-puntos\.(?:js|css))\?v=/g)) assert.equal((await get(project.piece.src + file)).status, 200, file);
+  for (const other of allProjects.filter((p) => !p.piece)) assert.ok(!(await (await get(`/projects/${other.slug}/`)).text()).includes('<iframe'), other.slug);
 });
 
 test('old project URLs redirect to the canonical case study', async () => {

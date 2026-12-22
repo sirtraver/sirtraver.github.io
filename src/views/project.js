@@ -55,6 +55,14 @@ function spot(video, lang, inRow = false) {
   return html`<figure class="project-video" style="--video-ratio: ${w} / ${h}${inRow ? `;--r:${(w / h).toFixed(3)}` : ''}"><video controls playsinline preload="none" poster="${largestUrl(video.poster)}" aria-label="${caption}"><source src="${assetUrl(video.src)}" type="video/mp4"></video>${caption ? html`<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
+// Interactive piece with its own page (public/<name>/). It loads near the viewport and starts only when the
+// visitor presses it. The height follows the column: 16:9 on desktop, close to 4:5 on phones.
+function piece(project, lang) {
+  if (!project.piece) return '';
+  const { src, title, caption } = project.piece;
+  return html`<figure class="project-piece"><iframe src="${src}?lang=${lang}" title="${title[lang]}" loading="lazy" allowfullscreen style="display:block;width:100%;height:clamp(420px, 52vw, 630px);border:0"></iframe>${caption[lang] ? html`<figcaption>${caption[lang]}</figcaption>` : ''}</figure>`;
+}
+
 // Images marked with a language (lang: 'es' | 'en') only appear on that language's page.
 export const forLang = (images, lang) => images.filter((image) => !image.lang || image.lang === lang);
 
@@ -142,6 +150,17 @@ function schema(project, lang, path, name, description) {
     creator: { '@id': PERSON_ID },
     isPartOf: { '@id': `${pageUrl}#work` },
   }));
+  const pieceNode = project.piece && {
+    '@type': 'CreativeWork',
+    '@id': `${pageUrl}#piece`,
+    name: project.piece.title[lang],
+    description: project.piece.caption[lang],
+    url: absoluteUrl(project.piece.src),
+    dateCreated: project.piece.date,
+    inLanguage: lang,
+    creator: { '@id': PERSON_ID },
+    isPartOf: { '@id': `${pageUrl}#work` },
+  };
   return graph(
     person(lang),
     website(),
@@ -169,6 +188,7 @@ function schema(project, lang, path, name, description) {
       thumbnailUrl: cover.contentUrl,
       image: [cover, ...imageNodes].map((node) => ({ '@id': node['@id'] })),
       ...(videoNodes.length ? { video: videoNodes.map((node) => ({ '@id': node['@id'] })) } : {}),
+      ...(pieceNode ? { hasPart: { '@id': pieceNode['@id'] } } : {}),
       ...(project.behance ? { sameAs: project.behance } : {}),
       inLanguage: lang,
     },
@@ -176,6 +196,7 @@ function schema(project, lang, path, name, description) {
     cover,
     ...imageNodes,
     ...videoNodes,
+    ...(pieceNode ? [pieceNode] : []),
   );
 }
 
@@ -217,7 +238,7 @@ export function projectPage(project, siblings, lang) {
   </div>
   ${project.caseStudy.length ? html`<section class="project-story" aria-label="${t.project.story}">${project.caseStudy.map(section => html`<div><h2>${section.title[lang]}</h2><p>${section.text[lang]}</p></div>`)}</section>` : ''}
   ${design(project, lang, t.project)}
-  <div class="project-gallery">${spots(project, lang, forLang(project.images, lang))}${gallery(forLang(project.images, lang), name, lang, t.project, project.videos)}</div>
+  <div class="project-gallery">${piece(project, lang)}${spots(project, lang, forLang(project.images, lang))}${gallery(forLang(project.images, lang), name, lang, t.project, project.videos)}</div>
   ${project.result[lang] ? html`<section class="project-result"><h2>${t.project.resultTitle}</h2><p>${project.result[lang]}</p></section>` : ''}
   <nav class="project-pager" aria-label="${t.project.pagerLabel}">${
     previous ? html`<a href="${projectPath(previous, lang)}" rel="prev"${accentStyle(previous) ? html` style="${accentStyle(previous)}"` : ''}>${t.project.previous}<span>${projectName(previous, lang)}</span></a>` : html`<span></span>`

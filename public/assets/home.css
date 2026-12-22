@@ -20,6 +20,8 @@
 .slide-media img, .slide-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--cover-position, 50% 50%); }
 .slide-media video { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); opacity: 0; transition: opacity .5s; }
 .slide-media video.is-playing { opacity: 1; }
+/* Once the film covers it, the picture goes: its colour showed as a thin dark line around the rounded corners. */
+.slide-media:has(video.is-playing) img { opacity: 0; transition: opacity 0s .5s; }
 .slide h2 { margin: 20px 0 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.05; }
 .slide p { max-width: 38em; margin: 6px 0 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.4; letter-spacing: -.01em; }
 .slide:not(.is-on) :is(h2, p) { opacity: 0; }

@@ -15,8 +15,8 @@
     "es": []
   },
   "intro": {
-    "es": "Serie fotográfica sobre la presencia de la arquitectura en la ciudad. Los edificios se observan desde abajo para transformar fachadas, líneas y reflejos en composiciones de escala y perspectiva.",
-    "en": "A photographic series on the presence of architecture in the city. Buildings are viewed from below, turning façades, lines and reflections into compositions of scale and perspective."
+    "es": "Serie fotográfica de arquitectura, 2019.",
+    "en": "Architecture photography series, 2019."
   },
   "result": {
     "es": "Una serie que transforma la observación arquitectónica en un ejercicio de composición. Perspectiva, luz y repetición conectan edificios diferentes y hacen visible una forma común de mirar la ciudad.",
@@ -26,46 +26,8 @@
   "archived": true,
   "order": 4,
   "draft": false,
-  "portfolioOrder": 11,
+  "portfolioOrder": 13,
   "tools": [],
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El proyecto",
-        "en": "The project"
-      },
-      "text": {
-        "es": "Una serie fotográfica sobre la arquitectura de la ciudad, siempre mirada desde abajo, desde el nivel de la calle.",
-        "en": "A photo series on the city’s architecture, always seen from below, from street level."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "Sin el contexto de la calle, las fachadas se leen como planos que convergen, se curvan o se recortan contra el cielo.",
-        "en": "Without the street around them, façades read as planes that converge, curve or cut against the sky."
-      }
-    },
-    {
-      "title": {
-        "es": "La serie",
-        "en": "The series"
-      },
-      "text": {
-        "es": "Vidrio, piedra, superficies lisas y ornamento. El mismo punto de vista une edificios de épocas y estilos distintos.",
-        "en": "Glass, stone, smooth surfaces and ornament. One point of view connects buildings from different periods and styles."
-      }
-    }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
-  "hover": "imagenes/gigantes-diseno-visual-04.webp",
   "palette": [
     {
       "name": {
@@ -87,6 +49,72 @@
         "en": "Glass"
       },
       "hex": "#3078C0"
+    }
+  ],
+  "line": {
+    "es": "Nueve edificios vistos desde la acera, en blanco y negro.",
+    "en": "Nine buildings seen from the pavement, in black and white."
+  },
+  "theme": {
+    "field": "#0B0B0B",
+    "onField": "#FFFFFF",
+    "ground": "#0B0B0B",
+    "ink": "#F2F2F2",
+    "mono": true
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "Siempre desde abajo.",
+        "en": "Always from below."
+      },
+      "text": {
+        "es": "Una serie fotográfica con una sola regla: el nivel de la calle. Sin la acera ni el tráfico, las fachadas se leen como planos que convergen, se curvan o se recortan contra el cielo. El blanco y negro deja solo eso.",
+        "en": "A photo series with a single rule: street level. Without the pavement or the traffic, façades read as planes that converge, curve or cut against the sky. Black and white leaves only that."
+      }
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/gigantes-diseno-visual-01.webp",
+        "imagenes/gigantes-diseno-visual-04.webp"
+      ],
+      "wide": true
+    },
+    {
+      "type": "image",
+      "file": "imagenes/gigantes-diseno-visual-06.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/gigantes-diseno-visual-05.webp",
+        "imagenes/gigantes-diseno-visual-08.webp"
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/gigantes-diseno-visual-16.webp",
+        "imagenes/gigantes-diseno-visual-17.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/gigantes-diseno-visual-20.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/gigantes-diseno-visual-19.webp",
+        "imagenes/gigantes-diseno-visual-22.webp"
+      ]
     }
   ]
 }

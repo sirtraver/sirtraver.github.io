@@ -2,54 +2,44 @@
   {
     "file": "imagenes/wobble-diseno-visual-01.webp",
     "caption": {
-      "es": "Presentación del nombre WOBBLE con letras desplazadas sobre fondo turquesa.",
-      "en": "WOBBLE name with displaced letters on a turquoise background."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/wobble-diseno-visual-05.webp",
-    "caption": {
-      "es": "Identidad de WOBBLE: logotipo, Gotham Rounded Book y gama turquesa y blanca.",
-      "en": "WOBBLE identity: logo, Gotham Rounded Book and turquoise and white range."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/wobble-diseno-visual-03.webp",
-    "caption": {
-      "es": "El asiento en verde lima, con respaldo abierto y base curva.",
-      "en": "The seat in lime green, with an open back and a curved base."
+      "es": "Logotipo WOBBLE con las letras en movimiento",
+      "en": "WOBBLE logo with moving letters"
     }
   },
   {
     "file": "imagenes/wobble-diseno-visual-04.webp",
     "caption": {
-      "es": "Vistas de línea que describen la forma del asiento y su base.",
-      "en": "Line views describing the seat and its base."
+      "es": "Vistas del asiento y de su base",
+      "en": "Views of the seat and its base"
+    }
+  },
+  {
+    "file": "imagenes/wobble-diseno-visual-03.webp",
+    "caption": {
+      "es": "El asiento en verde lima",
+      "en": "The seat in lime green"
     },
-    "row": "forma"
+    "wide": true
   },
   {
     "file": "imagenes/wobble-diseno-visual-06.webp",
     "caption": {
-      "es": "Diagrama de inclinación y recuperación de la posición del asiento propuesto.",
-      "en": "Diagram of the proposed seat tilting and returning to position."
-    },
-    "row": "forma"
+      "es": "Diagrama de inclinación y recuperación",
+      "en": "Tilt and recovery diagram"
+    }
   },
   {
     "file": "imagenes/wobble-diseno-visual-07.webp",
     "caption": {
-      "es": "Pareja de asientos en cian y rojo.",
-      "en": "A pair of seats in cyan and red."
+      "es": "Asientos en cian y rojo",
+      "en": "Seats in cyan and red"
     }
   },
   {
     "file": "imagenes/wobble-diseno-visual-08.webp",
     "caption": {
-      "es": "Asientos en amarillo y magenta en un salón con luz natural.",
-      "en": "Seats in yellow and magenta in a living room with natural light."
+      "es": "Asientos en amarillo y magenta",
+      "en": "Seats in yellow and magenta"
     }
   }
 ]

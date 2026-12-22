@@ -1,5 +1,6 @@
 import { ORIGIN, PERSON_ID, PORTRAIT } from '../config.js';
-import { CONTENT, PAGES, ROLE } from '../content.js';
+import { CONTACT_PAGE, CONTENT, PAGES } from '../content.js';
+import { about } from '../generated/content.js';
 import { assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { layout } from './layout.js';
@@ -29,35 +30,28 @@ function schema(lang) {
 
 export function aboutPage(lang) {
   const t = CONTENT[lang].about;
+  const { resume } = about;
+  const entry = (item) => html`<li><span>${item.period[lang]}</span><strong>${(item.role ?? item.title)[lang]}</strong><em>${item.organization ?? item.institution}</em>${item.description ? html`<p>${item.description[lang]}</p>` : ''}</li>`;
   return layout({
     lang,
     page: 'about',
-    styles: ['/assets/about-cv.css'],
     title: t.title,
     description: t.description,
     shareImage: { url: ORIGIN + PORTRAIT.path, width: PORTRAIT.width, height: PORTRAIT.height, alt: t.portraitAlt },
     schema: schema(lang),
-    body: html`<article class="about-editorial about-resume">
-    <header class="about-profile">
-      <div class="about-copy">
-        <p class="overline">${t.overline}</p>
-        <h1>${t.positionTitle[0]}<br>${t.positionTitle[1]}</h1>
-        <p class="position-lead">${t.lead}</p>
-        <p class="position-bio">${t.bio}</p>
-        <div class="about-actions">
-          ${socialIcons(lang, 'profile-social')}
-          <!-- curriculum:access --><a class="profile-cv-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${t.cvLink}<span aria-hidden="true">↗</span></a><!-- /curriculum:access -->
-        </div>
-      </div>
-      <figure class="about-portrait">
-        <img class="editorial-portrait" src="${assetUrl(PORTRAIT.small)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 700px) 112px, 300px" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
-        <figcaption><strong>Javier Traver</strong><p class="profile-role">${t.role}</p><span class="profile-location">${t.location}</span></figcaption>
-      </figure>
-    </header>
-  <section class="about-method" aria-labelledby="about-method">
-    <div class="about-method-intro"><div><h2 id="about-method">${t.method.heading}</h2><p>${t.method.lead}</p></div><a class="method-link" href="${PAGES.services[lang]}">${t.method.link} <span aria-hidden="true">→</span></a></div>
-    <ol class="method-steps">${t.method.steps.map(([name, text], i) => html`<li><span class="method-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${name}</h3><p>${text}</p></li>`)}</ol>
+    body: html`<article class="about">
+  <header class="about-head"><h1>${t.heading}</h1>
+    <img src="${assetUrl(PORTRAIT.small)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 700px) 60vw, 34vw" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
+    <div class="about-copy"><p>${t.lead}</p><p>${t.bio}</p>
+    <p class="contact-links"><!-- curriculum:access --><a class="button profile-cv-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${t.cvLink}</a><!-- /curriculum:access --><a class="text-link" href="${CONTACT_PAGE[lang]}">${t.contactLink}</a><a class="text-link" href="${PAGES.services[lang]}">${t.servicesLink}</a></p></div>
+  </header>
+  <section class="about-ai"><h2>${t.aiTitle}</h2><p>${t.ai}</p></section>
+  <section class="about-resume">
+    <div><h2>${t.experience}</h2><ul class="timeline">${resume.experience.map(entry)}</ul></div>
+    <div><h2>${t.education}</h2><ul class="timeline">${resume.education.map(entry)}</ul></div>
+    <dl><div><dt>${t.skills}</dt><dd>${resume.skills[lang].join(', ')}</dd></div><div><dt>${t.tools}</dt><dd>${resume.tools.join(', ')}</dd></div><div><dt>${t.languages}</dt><dd>${t.native}${resume.languages.map((item) => html`<br>${item.name[lang]}, ${item.level}`)}</dd></div></dl>
   </section>
+  ${socialIcons(lang, 'profile-social')}
 </article>`,
   });
 }

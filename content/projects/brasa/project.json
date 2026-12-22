@@ -6,8 +6,8 @@
   "conceptual": true,
   "draft": false,
   "intro": {
-    "es": "Spec work. Una marca inventada de salsas picantes con tres niveles, del nombre a la campaña.",
-    "en": "Spec work. An invented hot sauce brand with three heat levels, from the name to the campaign."
+    "es": "Una marca inventada de salsas picantes con tres niveles, del nombre a la campaña.",
+    "en": "An invented hot sauce brand with three heat levels, from the name to the campaign."
   },
   "client": "",
   "role": {
@@ -39,13 +39,11 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 1,
-  "hover": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
-  "coverPosition": "50% 90%",
+  "portfolioOrder": 3,
   "video": [
     {
       "src": "/video/brasa/spot-vertical.mp4",
-      "poster": "imagenes/brasa-story-pica-punto-incendio.webp",
+      "poster": "imagenes/brasa-fotograma-spot-vertical.webp",
       "aspect": "9:16",
       "date": "2026-11-13",
       "caption": {
@@ -55,7 +53,7 @@
     },
     {
       "src": "/video/brasa/spot-horizontal.mp4",
-      "poster": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
+      "poster": "imagenes/brasa-fotograma-spot-horizontal.webp",
       "aspect": "16:9",
       "date": "2026-11-13",
       "caption": {
@@ -64,39 +62,6 @@
       }
     }
   ],
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El reto",
-        "en": "The challenge"
-      },
-      "text": {
-        "es": "En el lineal, ninguna salsa dice lo que el comprador quiere saber: cuánto pica.",
-        "en": "On the shelf, no sauce says what buyers want to know: how hot it is."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "El picante como sistema: tres nombres que suben (CHISPA, LLAMA, INCENDIO), tres puntos y tres colores. Y un solo aviso: «Luego no llores».",
-        "en": "Heat as the system: three names that climb (CHISPA, LLAMA, INCENDIO: spark, flame, blaze), three dots and three colours. And one warning: “You were warned”."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Naming, identidad, etiquetas, caja regalo, carteles, mupis, redes, web, email, banners y dos spots.",
-        "en": "Naming, identity, labels, gift box, posters, street panels, social, web, email, banners and two spots."
-      }
-    }
-  ],
-  "designDetails": [],
   "palette": [
     {
       "name": {
@@ -131,12 +96,222 @@
       "share": 20
     }
   ],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
   "result": {
     "es": "Proyecto conceptual: BRASA es una marca inventada. El caso completo está disponible bajo petición.",
     "en": "Concept project: BRASA is an invented brand. The full case is available on request."
-  }
+  },
+  "line": {
+    "es": "Salsas picantes que dicen cuánto pican antes de abrirlas.",
+    "en": "Hot sauces that tell you how hot they are before you open them."
+  },
+  "theme": {
+    "field": "#E1311B",
+    "onField": "#FFFFFF",
+    "ground": "#1A1614",
+    "ink": "#F6ECD6",
+    "logo": [
+      "#F6ECD6"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "La categoría habla de valentía. El comprador quiere control.",
+        "en": "The category talks about bravery. The buyer wants control."
+      },
+      "text": {
+        "es": "En el lineal, ninguna salsa dice lo que importa antes de comprarla: cuánto pica. BRASA convierte el picor en sistema: tres nombres que suben, tres puntos y tres colores. Se entiende sin leer.",
+        "en": "On the shelf, no sauce says the one thing that matters before you buy it: how hot it is. BRASA turns heat into the system: three names that climb, three dots and three colours. You get it without reading."
+      }
+    },
+    {
+      "type": "system"
+    },
+    {
+      "type": "routes",
+      "title": {
+        "es": "Tres caminos. Uno se entiende sin leer.",
+        "en": "Three routes. One you understand without reading."
+      },
+      "items": [
+        {
+          "file": "imagenes/brasa-ruta-escala.webp",
+          "name": {
+            "es": "Escala",
+            "en": "Scale"
+          },
+          "text": {
+            "es": "Franca y gráfica. Nombre, color y puntos suben juntos.",
+            "en": "Frank and graphic. Name, colour and dots climb together."
+          },
+          "why": {
+            "es": "Es la única que responde a «¿cuánto pica?» sin leer, y funciona a una tinta.",
+            "en": "It is the only one that answers “how hot?” without reading, and it works in one ink."
+          },
+          "chosen": true
+        },
+        {
+          "file": "imagenes/brasa-ruta-rescoldo.webp",
+          "name": {
+            "es": "Rescoldo",
+            "en": "Ember"
+          },
+          "text": {
+            "es": "Nocturna y ahumada. La textura del carbón encendido.",
+            "en": "Nocturnal and smoky. The texture of glowing coal."
+          },
+          "why": {
+            "es": "Bonita, pero el negro la acerca a las extremas y el brillo no se lee como escala. Encarece la impresión.",
+            "en": "Handsome, but the black pulls it towards the extreme sauces and the glow doesn’t read as a scale. Costlier to print."
+          }
+        },
+        {
+          "file": "imagenes/brasa-ruta-recetario.webp",
+          "name": {
+            "es": "Recetario",
+            "en": "Recipe book"
+          },
+          "text": {
+            "es": "Cálida, de cocina. Serif clásica y escala de guindillas.",
+            "en": "Warm, from the kitchen. Classic serif and a chilli scale."
+          },
+          "why": {
+            "es": "Artesana y cercana, pero el nivel vuelve a quedar pequeño y las tres etiquetas se confunden.",
+            "en": "Crafted and friendly, but the level goes small again and the three labels get mixed up."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/brasa-identidad-construccion-logotipo-colores-tipografia.webp",
+        "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp"
+      ]
+    },
+    {
+      "type": "statement",
+      "title": {
+        "es": "Luego no llores.",
+        "en": "You were warned."
+      },
+      "text": {
+        "es": "Un solo aviso para toda la campaña. La marca dice las cosas una vez.",
+        "en": "One warning for the whole campaign. The brand says things once."
+      }
+    },
+    {
+      "type": "image",
+      "file": "imagenes/brasa-carteles-muro-calle-exterior.webp",
+      "bleed": true,
+      "keep": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
+        "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
+        "imagenes/brasa-story-pica-punto-incendio.webp"
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/brasa-caja-regalo-tres-salsas-picantes.webp",
+        "imagenes/brasa-packshot-salsa-llama-fondo-blanco-tienda.webp"
+      ]
+    },
+    {
+      "type": "spots"
+    },
+    {
+      "type": "voice",
+      "title": {
+        "es": "Dice las cosas una vez.",
+        "en": "It says things once."
+      },
+      "rows": [
+        [
+          {
+            "es": "Describir Incendio",
+            "en": "Describing Incendio"
+          },
+          {
+            "es": "Pica. Punto.",
+            "en": "Hot. Full stop."
+          },
+          {
+            "es": "¡¡El infierno en una botella!!",
+            "en": "Hell in a bottle!!"
+          }
+        ],
+        [
+          {
+            "es": "¿Cuánto pica?",
+            "en": "How hot is it?"
+          },
+          {
+            "es": "Mira los puntos. Tres es mucho.",
+            "en": "Look at the dots. Three is a lot."
+          },
+          {
+            "es": "Depende de tu tolerancia, ¡atrévete!",
+            "en": "Depends on your tolerance, dare you!"
+          }
+        ],
+        [
+          {
+            "es": "Email de envío",
+            "en": "Shipping email"
+          },
+          {
+            "es": "Ya va. Ten un vaso de leche cerca.",
+            "en": "On its way. Keep a glass of milk nearby."
+          },
+          {
+            "es": "Tu pedido ha sido procesado con éxito",
+            "en": "Your order has been successfully processed"
+          }
+        ],
+        [
+          {
+            "es": "Agotado",
+            "en": "Sold out"
+          },
+          {
+            "es": "Se nos acabó. Vuelve el jueves.",
+            "en": "We ran out. Back on Thursday."
+          },
+          {
+            "es": "Producto no disponible temporalmente",
+            "en": "Product temporarily unavailable"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/brasa-pagina-producto-web-elige-tu-nivel.webp",
+        "imagenes/brasa-email-lanzamiento-banners-display.webp"
+      ]
+    },
+    {
+      "type": "palette"
+    }
+  ],
+  "systemFiles": [
+    "imagenes/brasa-nivel-chispa.webp",
+    "imagenes/brasa-nivel-llama.webp",
+    "imagenes/brasa-nivel-incendio.webp"
+  ]
 }

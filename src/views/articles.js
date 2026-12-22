@@ -30,8 +30,8 @@ function articleCard(article, lang, priority) {
   const t = ARTICLES_COPY[lang];
   const a = article[lang];
   const cover = readyImage(article, 'cover');
-  const media = cover ? html`<span class="card-zoom">${picture({ src: assetUrl(cover.src), width: cover.width, height: cover.height, color: cover.color ?? '#ecebe7' }, { alt: a.title, sizes: CARD_SIZES, priority })}</span>` : html`<span class="card-zoom card-empty" aria-hidden="true"></span>`;
-  return html`<a class="project-card article-card" href="${articlePath(article, lang)}" data-project="post-${article.key}"><div class="card-media">${media}</div><div class="card-caption"><h3>${a.title}</h3><span class="card-year"><time datetime="${article.date}">${t.shortDate(article.date)}</time></span></div><p>${article.tag?.[lang] ?? t.heading}</p></a>`;
+  const media = cover ? html`${picture({ src: assetUrl(cover.src), width: cover.width, height: cover.height, color: cover.color ?? '#ecebe7' }, { alt: a.title, sizes: CARD_SIZES, priority })}` : '';
+  return html`<a class="project-card span-6 article-card" href="${articlePath(article, lang)}"><div class="card-media">${media}</div><h3>${a.title}</h3><p class="card-kind">${article.tag?.[lang] ?? t.heading}, <time datetime="${article.date}">${t.shortDate(article.date)}</time></p></a>`;
 }
 
 export function articlesIndex(lang) {
@@ -50,7 +50,7 @@ export function articlesIndex(lang) {
       itemList(t.heading, ARTICLES.map((a) => ({ '@type': 'Article', headline: a[lang].title, url: absoluteUrl(articlePath(a, lang)) }))),
     ),
     body: html`${sectionIntro(lang, t.heading, t.lead)}
-<section class="project-grid project-grid--editorial article-grid" aria-label="${t.gridLabel}" data-cursor-label="${t.read}">${ARTICLES.map((a, i) => articleCard(a, lang, i === 0))}</section>`,
+<section class="project-grid article-grid" aria-label="${t.gridLabel}">${ARTICLES.map((a, i) => articleCard(a, lang, i === 0))}</section>`,
   });
 }
 
@@ -105,7 +105,7 @@ export function articlePage(article, lang, projects) {
   ${related.length ? html`<aside class="article-related"><h2>${t.related}</h2><ul>${related.map((p) => html`<li><a href="${projectPath(p, lang)}">${projectName(p, lang)}</a></li>`)}</ul></aside>` : ''}
   ${article.cta === false ? '' : html`<aside class="article-cta">
     <h2>${t.ctaTitle}</h2>
-    <p><a class="more-button" href="${CONTACT_PAGE[lang]}">${t.contact} <span aria-hidden="true">→</span></a> <a class="method-link" href="${PAGES.services[lang]}">${t.services}</a></p>
+    <p><a class="button" href="${CONTACT_PAGE[lang]}">${t.contact}</a> <a class="text-link" href="${PAGES.services[lang]}">${t.services}</a></p>
   </aside>`}
 </article>`,
   });

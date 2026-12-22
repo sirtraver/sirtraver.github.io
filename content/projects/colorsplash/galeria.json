@@ -1,72 +1,96 @@
 [
- {
-  "file": "imagenes/colorsplash-logotipo-blanco-fondo-cian.webp",
-  "caption": {
-   "es": "Logotipo.",
-   "en": "Wordmark."
+  {
+    "file": "imagenes/colorsplash-banner-paint-it-botes-salpicaduras.webp",
+    "caption": {
+      "es": "Banner «Paint it»: los cuatro botes salpican",
+      "en": "“Paint it” banner: the four tins splash"
+    },
+    "wide": true
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/colorsplash-versiones-monograma-cs-paleta-colores.webp",
-  "caption": {
-   "es": "Monograma y color.",
-   "en": "Monogram and colour."
+  {
+    "file": "imagenes/colorsplash-post-paint-it-cyan-gota.webp",
+    "caption": {
+      "es": "Post «Paint it cyan»",
+      "en": "“Paint it cyan” post"
+    }
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/colorsplash-packshot-bote-amarillo-sol.webp",
-  "caption": {
-   "es": "Packshot.",
-   "en": "Packshot."
+  {
+    "file": "imagenes/colorsplash-pieza-paint-it-magenta-pared.webp",
+    "caption": {
+      "es": "Pieza «Paint it magenta»",
+      "en": "“Paint it magenta” piece"
+    }
   },
-  "row": "producto"
- },
- {
-  "file": "imagenes/colorsplash-caja-presentacion-botes-pintura-piezas.webp",
-  "caption": {
-   "es": "La caja.",
-   "en": "The box."
+  {
+    "file": "imagenes/colorsplash-pieza-paint-it-black-trazo.webp",
+    "caption": {
+      "es": "Pieza «Paint it black»",
+      "en": "“Paint it black” piece"
+    }
   },
-  "row": "producto"
- },
- {
-  "file": "imagenes/colorsplash-banner-paint-it-botes-salpicaduras.webp",
-  "caption": {
-   "es": "Paint it.",
-   "en": "Paint it."
+  {
+    "file": "imagenes/colorsplash-versiones-monograma-cs-paleta-colores.webp",
+    "caption": {
+      "es": "Monograma CS, color y tipografía",
+      "en": "CS monogram, colour and type"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/colorsplash-caja-presentacion-botes-pintura-piezas.webp",
+    "caption": {
+      "es": "Caja de presentación con los cuatro botes",
+      "en": "Presentation box with the four tins"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-packshot-bote-amarillo-sol.webp",
+    "caption": {
+      "es": "Packshot del bote amarillo",
+      "en": "Yellow tin packshot"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp",
+    "caption": {
+      "es": "Expositor de tienda ordenado por color",
+      "en": "Shop display arranged by colour"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/colorsplash-estancia-cian.webp",
+    "caption": {
+      "es": "Estancia pintada de cian",
+      "en": "Room painted cyan"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-estancia-magenta.webp",
+    "caption": {
+      "es": "Estancia pintada de magenta",
+      "en": "Room painted magenta"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-estancia-amarillo.webp",
+    "caption": {
+      "es": "Estancia pintada de amarillo",
+      "en": "Room painted yellow"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-estancia-negro.webp",
+    "caption": {
+      "es": "Estancia pintada de negro",
+      "en": "Room painted black"
+    }
+  },
+  {
+    "file": "imagenes/colorsplash-fotograma-spot.webp",
+    "caption": {
+      "es": "Fotograma del spot",
+      "en": "Still from the spot"
+    }
   }
- },
- {
-  "file": "imagenes/colorsplash-post-paint-it-cyan-gota.webp",
-  "caption": {
-   "es": "Cyan.",
-   "en": "Cyan."
-  },
-  "row": "campana"
- },
- {
-  "file": "imagenes/colorsplash-pieza-paint-it-magenta-pared.webp",
-  "caption": {
-   "es": "Magenta.",
-   "en": "Magenta."
-  },
-  "row": "campana"
- },
- {
-  "file": "imagenes/colorsplash-pieza-paint-it-black-trazo.webp",
-  "caption": {
-   "es": "Black.",
-   "en": "Black."
-  },
-  "row": "campana"
- },
- {
-  "file": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp",
-  "caption": {
-   "es": "En tienda.",
-   "en": "In store."
-  }
- }
 ]

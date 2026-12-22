@@ -35,7 +35,7 @@
   "featured": false,
   "archived": false,
   "draft": false,
-  "portfolioOrder": 8,
+  "portfolioOrder": 10,
   "tools": [
     "Affinity",
     "ChatGPT",
@@ -64,7 +64,6 @@
       "hex": "#777777"
     }
   ],
-  "hover": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
   "piece": {
     "src": "/nueve-puntos/",
     "date": "2026-12-22",
@@ -77,41 +76,41 @@
       "en": "Nine dots: interactive piece with sound."
     }
   },
-  "caseStudy": [
+  "line": {
+    "es": "Mi marca: nueve letras en una caja y la manera de salir de ella.",
+    "en": "My own brand: nine letters in a box, and the way out of it."
+  },
+  "theme": {
+    "field": "#000000",
+    "onField": "#FFFFFF",
+    "ground": "#FFFFFF",
+    "ink": "#000000",
+    "logo": [
+      "#FFFFFF"
+    ]
+  },
+  "scenes": [
     {
+      "type": "piece"
+    },
+    {
+      "type": "text",
       "title": {
-        "es": "El proyecto",
-        "en": "The project"
+        "es": "Nueve letras, tres sílabas, un bloque.",
+        "en": "Nine letters, three syllables, one block."
       },
       "text": {
-        "es": "Una marca para firmar mi trabajo, que convive con proyectos de mucho color sin competir con ellos.",
-        "en": "A brand to sign my work, sitting next to very colourful projects without competing with them."
+        "es": "SIR · TRA · VER: el nombre se parte en tres sílabas y cabe en una caja que sirve de logotipo, sello y firma. Va en blanco y negro para convivir con proyectos de mucho color sin competir con ellos. La pieza de arriba sale de ahí: nueve letras en tres por tres son la figura del problema de los nueve puntos.",
+        "en": "SIR · TRA · VER: the name splits into three syllables and fits a box that works as logo, stamp and signature. It is black and white so it can sit next to very colourful projects without competing. The piece above comes from there: nine letters in a three-by-three grid are the figure of the nine dots problem."
       }
     },
     {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "SIR · TRA · VER: el nombre en tres sílabas apiladas dentro de un bloque redondeado que sirve de logotipo, sello y avatar.",
-        "en": "SIR · TRA · VER: the name in three stacked syllables inside a rounded block that works as logo, stamp and avatar."
-      }
+      "type": "system"
     },
     {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Logotipo y versiones, tipografía Cubano, paleta en blanco, negro y gris, tarjetas, papelería y Nueve puntos, una pieza interactiva que construye el logotipo en directo.",
-        "en": "Logo and versions, the Cubano typeface, a black, white and grey palette, cards, stationery and Nine dots, an interactive piece that builds the logo live."
-      }
+      "type": "image",
+      "file": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
+      "bleed": true
     }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  }
+  ]
 }

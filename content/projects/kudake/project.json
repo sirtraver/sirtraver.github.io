@@ -28,8 +28,8 @@
     ]
   },
   "intro": {
-    "es": "Spec work. Identidad, packaging y campaña de apertura para una hamburguesería de smash burgers con alma japonesa.",
-    "en": "Spec work. Identity, packaging and opening campaign for a smash burger restaurant with a Japanese soul."
+    "es": "Identidad, packaging y campaña de apertura para una hamburguesería de smash burgers con alma japonesa.",
+    "en": "Identity, packaging and opening campaign for a smash burger restaurant with a Japanese soul."
   },
   "result": {
     "es": "Proyecto conceptual. KUDAKE! es una marca inventada. El caso completo está disponible bajo petición.",
@@ -39,7 +39,7 @@
   "archived": false,
   "order": 1,
   "draft": false,
-  "portfolioOrder": 3,
+  "portfolioOrder": 5,
   "tools": [
     "Affinity",
     "ChatGPT",
@@ -74,53 +74,111 @@
       "share": 10
     }
   ],
-  "hover": "imagenes/kudake-japan-burgers-identidad-visual-11.webp",
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El reto",
-        "en": "The challenge"
-      },
-      "text": {
-        "es": "La ciudad está llena de smash burgers nuevas y, en las apps de delivery, todas las fotos parecen la misma.",
-        "en": "The city is full of new smash burger places, and on delivery apps every photo looks the same."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "El nombre es un grito: 砕け! (¡aplástala!). Un sello azul y naranja lo convierte en marca y en el momento «smash» de la campaña.",
-        "en": "The name is a shout: 砕け! (smash it!). A blue and orange stamp turns it into the brand and into the campaign’s smash moment."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Sello e identidad, packaging, local y merchandising, piezas para redes y delivery, banner «SMASH.» y un spot vertical de 8 segundos.",
-        "en": "Stamp and identity, packaging, restaurant and merchandise, social and delivery pieces, a “SMASH.” banner and an 8-second vertical spot."
-      }
-    }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
   "video": {
     "src": "/video/kudake/spot.mp4",
-    "poster": "imagenes/kudake-japan-burgers-identidad-visual-13.webp",
+    "poster": "imagenes/kudake-fotograma-spot.webp",
     "aspect": "9:16",
     "date": "2026-11-12",
     "caption": {
       "es": "Spot vertical · 8 s",
       "en": "Vertical spot · 8 s"
+    }
+  },
+  "line": {
+    "es": "Una hamburguesería cuyo nombre es una orden: ¡aplástala!",
+    "en": "A burger place whose name is an order: smash it!"
+  },
+  "theme": {
+    "field": "#1F4FFF",
+    "onField": "#F4EBDD",
+    "plate": "#F4EBDD",
+    "ground": "#F4EBDD",
+    "ink": "#12235E",
+    "logo": [
+      "#1F4FFF",
+      "#FF5A2A"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "cover"
     },
-    "row": "smash"
-  }
+    {
+      "type": "text",
+      "title": {
+        "es": "El nombre es un grito.",
+        "en": "The name is a shout."
+      },
+      "text": {
+        "es": "砕け! significa «¡aplástala!», que es justo lo que se hace con una smash burger. En las apps de reparto casi todas las fotos se parecen, así que la marca tenía que reconocerse antes de leer el nombre: un sello, dos colores planos y una exclamación.",
+        "en": "砕け! means “smash it!”, which is exactly what you do to a smash burger. On delivery apps most photos look alike, so the brand had to be recognised before the name is read: a stamp, two flat colours and an exclamation mark."
+      }
+    },
+    {
+      "type": "system"
+    },
+    {
+      "type": "image",
+      "file": "imagenes/kudake-japan-burgers-identidad-visual-11.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/kudake-japan-burgers-detalle-packaging.webp",
+        "imagenes/kudake-japan-burgers-identidad-visual-13.webp"
+      ]
+    },
+    {
+      "type": "split",
+      "file": "imagenes/kudake-japan-burgers-identidad-visual-06.webp",
+      "title": {
+        "es": "Un sello, seis versiones.",
+        "en": "One stamp, six versions."
+      },
+      "text": {
+        "es": "El marco grueso lo hace leer como un cuño. El japonés va arriba, como gesto; el nombre en alfabeto latino, debajo, para que lo pronuncie cualquiera.",
+        "en": "The thick frame makes it read as a stamp. The Japanese goes on top, as a gesture; the name in Latin letters sits below so anyone can say it."
+      },
+      "stack": true
+    },
+    {
+      "type": "image",
+      "file": {
+        "es": "imagenes/kudake-japan-burgers-campana-05.webp",
+        "en": "imagenes/kudake-japan-burgers-campana-05-en.webp"
+      },
+      "bleed": true,
+      "keep": true
+    },
+    {
+      "type": "row",
+      "files": [
+        {
+          "es": "imagenes/kudake-japan-burgers-campana-01.webp",
+          "en": "imagenes/kudake-japan-burgers-campana-01-en.webp"
+        },
+        "imagenes/kudake-japan-burgers-campana-02.webp"
+      ]
+    },
+    {
+      "type": "spots",
+      "title": {
+        "es": "Prensa, queso, pan.",
+        "en": "Press, cheese, bun."
+      },
+      "text": {
+        "es": "Ocho segundos en vertical. El golpe de la prensa abre el spot y la bandeja con el sello lo cierra.",
+        "en": "Eight vertical seconds. The press opens the spot and the stamped tray closes it."
+      }
+    },
+    {
+      "type": "image",
+      "file": "imagenes/kudake-japan-burgers-identidad-visual-12.webp",
+      "bleed": true
+    },
+    {
+      "type": "palette"
+    }
+  ]
 }

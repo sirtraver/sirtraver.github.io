@@ -6,8 +6,8 @@
   "conceptual": true,
   "draft": false,
   "intro": {
-    "es": "Spec work. Comida húmeda para gatos por suscripción que aprende de lo que tu gato se come.",
-    "en": "Spec work. A wet cat food subscription that learns from what your cat actually eats."
+    "es": "Comida húmeda para gatos por suscripción que aprende de lo que tu gato se come.",
+    "en": "A wet cat food subscription that learns from what your cat actually eats."
   },
   "client": "",
   "role": {
@@ -39,41 +39,6 @@
   "featured": false,
   "archived": false,
   "portfolioOrder": 1,
-  "hover": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
-  "coverPosition": "65% 45%",
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El reto",
-        "en": "The challenge"
-      },
-      "text": {
-        "es": "El dueño compra latas a ciegas, el gato las huele, se da la vuelta y la comida acaba en la basura.",
-        "en": "Owners buy cans blind; the cat sniffs, turns away, and the food ends up in the bin."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "«El gato decide.» Raciones de una toma y un veredicto en tres platos (limpio, a medias o intacto) que ajusta cada caja.",
-        "en": "“The cat decides.” Single-serve pots and a three-plate verdict (clean, half or untouched) that adjusts every box."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Investigación, naming, identidad, seis tapas, etiqueta con troquel real, caja de cata, producto en 3D, carteles, app, web y email.",
-        "en": "Research, naming, identity, six lids, a label on a real dieline, tasting box, 3D product, posters, app, web and email."
-      }
-    }
-  ],
-  "designDetails": [],
   "palette": [
     {
       "name": {
@@ -108,12 +73,135 @@
       "share": 10
     }
   ],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
   "result": {
     "es": "Proyecto conceptual: REMILGO es una marca inventada. El caso completo, con el manual de marca, está disponible bajo petición.",
     "en": "Concept project: REMILGO is an invented brand. The full case, including the brand manual, is available on request."
-  }
+  },
+  "line": {
+    "es": "El gato decide. Comida húmeda por suscripción que ajusta cada caja a lo que queda en el plato.",
+    "en": "The cat decides. Wet food by subscription that adjusts every box to what is left on the plate."
+  },
+  "theme": {
+    "field": "#FF6B35",
+    "onField": "#23201C",
+    "ground": "#FFF4E6",
+    "ink": "#23201C",
+    "logo": [
+      "#23201C"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "El dueño compra. El gato decide.",
+        "en": "The owner buys. The cat decides."
+      },
+      "text": {
+        "es": "El dueño compra latas a ciegas; el gato las huele, se da la vuelta y la comida acaba en la basura. REMILGO parte del plato y no del lineal: raciones de una sola toma y un veredicto por cena. Lo que el gato deja hoy decide lo que llega en la caja siguiente.",
+        "en": "Owners buy cans blind; the cat sniffs, turns away and the food ends up in the bin. REMILGO starts from the plate, not the shelf: single-serve pots and one verdict per dinner. What the cat leaves today decides what arrives in the next box."
+      }
+    },
+    {
+      "type": "split",
+      "file": "imagenes/remilgo-sobras-latas-nevera.webp",
+      "title": {
+        "es": "El problema está en la nevera.",
+        "en": "The problem is in the fridge."
+      },
+      "text": {
+        "es": "Latas abiertas que ya no se va a comer nadie. De ahí sale la primera decisión de producto: tarrina de 50 g, una toma, sin sobras.",
+        "en": "Open cans nobody is going to eat. That is where the first product decision comes from: a 50 g pot, one serving, no leftovers."
+      }
+    },
+    {
+      "type": "split",
+      "file": "imagenes/remilgo-identidad-logotipo-plato-tres-estados.webp",
+      "title": {
+        "es": "La «o» es un plato.",
+        "en": "The “o” is a plate."
+      },
+      "text": {
+        "es": "El logotipo contiene el sistema entero: plato limpio, a medias o intacto. El mismo signo sirve de veredicto en la caja, en la app y en los carteles.",
+        "en": "The logo holds the whole system: clean plate, half eaten or untouched. The same sign works as the verdict on the box, in the app and on the posters."
+      },
+      "stack": true
+    },
+    {
+      "type": "system"
+    },
+    {
+      "type": "image",
+      "file": "imagenes/remilgo-bodegon-tres-veredictos-cuencos.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/remilgo-ni-lo-olio-gato-negro-cuenco.webp",
+        "imagenes/remilgo-lo-probo-gato-naranja-relamiendose.webp",
+        "imagenes/remilgo-plato-limpio-cuenco-vacio-sol.webp"
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/remilgo-caja-de-cata-entrega-puerta.webp",
+        "imagenes/remilgo-caja-de-cata-unboxing-gata.webp"
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/remilgo-app-veredicto-movil-gato.webp",
+        "imagenes/remilgo-el-mes-de-mishi-calendario.webp",
+        "imagenes/remilgo-gato-dentro-caja-de-cata.webp"
+      ]
+    },
+    {
+      "type": "statement",
+      "title": {
+        "es": "Tu gato no es difícil. Es remilgo.",
+        "en": "Your cat isn’t difficult. It’s remilgo."
+      },
+      "text": {
+        "es": "La campaña no vende sabor: publica veredictos. Cada cartel es un plato y una sentencia.",
+        "en": "The campaign doesn’t sell flavour: it publishes verdicts. Every poster is a plate and a ruling."
+      }
+    },
+    {
+      "type": "row",
+      "files": [
+        {
+          "es": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro.webp",
+          "en": "imagenes/remilgo-cartel-ni-lo-olio-gato-negro-en.webp"
+        },
+        {
+          "es": "imagenes/remilgo-cartel-lo-probo-gato-naranja.webp",
+          "en": "imagenes/remilgo-cartel-lo-probo-gato-naranja-en.webp"
+        },
+        {
+          "es": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio.webp",
+          "en": "imagenes/remilgo-cartel-plato-limpio-cuenco-vacio-en.webp"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/remilgo-mano-pelando-tapa-tarrina.webp",
+        "imagenes/remilgo-patas-gato-tarrina-salmon.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/remilgo-web-pagina-producto-caja-de-cata.webp"
+    },
+    {
+      "type": "palette"
+    }
+  ]
 }

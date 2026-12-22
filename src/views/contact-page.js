@@ -36,6 +36,7 @@ export function contactPage(lang, sent = null) {
   <p class="contact-lead">${t.lead}</p>
   <p class="response-time">${JOURNEY[lang].response}</p>
   ${trustStrip(lang)}
+  <p class="contact-jobs">${t.jobs} <a href="${lang === 'es' ? '/cv/' : '/resume/'}">${CONTENT[lang].about.cvLink}</a></p>
   ${formEnabled ? html`<p class="contact-brief">${JOURNEY[lang].brief}</p>` : ''}
   ${formEnabled ? html`<form class="contact-form" method="post" action="/api/contact" data-enhance data-redirect="${THANKS_PAGE[lang]}" data-sending="${t.sending}" data-success="${t.success}" data-error="${t.error}" data-limited="${t.limited}">
     <input type="hidden" name="language" value="${lang}">

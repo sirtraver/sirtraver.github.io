@@ -1,126 +1,88 @@
 [
- {
-  "file": "imagenes/kudake-japan-burgers-identidad-visual-03.webp",
-  "caption": {
-   "es": "El sello.",
-   "en": "The stamp."
+  {
+    "file": "imagenes/kudake-japan-burgers-identidad-visual-11.webp",
+    "caption": {
+      "es": "El local de KUDAKE!: barra a cuadros y neón",
+      "en": "The KUDAKE! restaurant: checkerboard counter and lit sign"
+    },
+    "wide": true
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-identidad-visual-06.webp",
-  "caption": {
-   "es": "Versiones de color.",
-   "en": "Colour versions."
+  {
+    "file": "imagenes/kudake-japan-burgers-detalle-packaging.webp",
+    "caption": {
+      "es": "Packaging: caja, patatas, vaso y salsa",
+      "en": "Packaging: box, fries, cup and sauce"
+    }
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-identidad-visual-11.webp",
-  "caption": {
-   "es": "El local.",
-   "en": "The restaurant."
+  {
+    "file": "imagenes/kudake-japan-burgers-identidad-visual-13.webp",
+    "caption": {
+      "es": "La bandeja completa",
+      "en": "The full tray"
+    }
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-identidad-visual-06.webp",
+    "caption": {
+      "es": "Versiones del sello de KUDAKE!",
+      "en": "Versions of the KUDAKE! stamp"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-campana-05.webp",
+    "caption": {
+      "es": "Banner «SMASH.»: la prensa sobre la plancha",
+      "en": "“SMASH.” banner: the press on the griddle"
+    },
+    "lang": "es",
+    "wide": true
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-campana-05-en.webp",
+    "caption": {
+      "es": "Banner «SMASH.»: la prensa sobre la plancha",
+      "en": "“SMASH.” banner: the press on the griddle"
+    },
+    "lang": "en",
+    "wide": true
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-campana-01.webp",
+    "caption": {
+      "es": "Post «砕け!»",
+      "en": "“砕け!” post"
+    },
+    "lang": "es"
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-campana-01-en.webp",
+    "caption": {
+      "es": "Post «砕け!»",
+      "en": "“砕け!” post"
+    },
+    "lang": "en"
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-campana-02.webp",
+    "caption": {
+      "es": "Vista cenital para las apps de reparto",
+      "en": "Overhead shot for delivery apps"
+    }
+  },
+  {
+    "file": "imagenes/kudake-japan-burgers-identidad-visual-12.webp",
+    "caption": {
+      "es": "Merchandising: gorra, sudadera y bolsa",
+      "en": "Merchandise: cap, sweatshirt and tote"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/kudake-fotograma-spot.webp",
+    "caption": {
+      "es": "Fotograma del spot",
+      "en": "Still from the spot"
+    }
   }
- },
- {
-  "file": "imagenes/kudake-japan-burgers-detalle-packaging.webp",
-  "caption": {
-   "es": "Packaging.",
-   "en": "Packaging."
-  },
-  "row": "producto"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-identidad-visual-13.webp",
-  "caption": {
-   "es": "La bandeja.",
-   "en": "The tray."
-  },
-  "row": "producto"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-identidad-visual-12.webp",
-  "caption": {
-   "es": "Merchandising.",
-   "en": "Merchandise."
-  }
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-05.webp",
-  "caption": {
-   "es": "SMASH.",
-   "en": "SMASH."
-  },
-  "lang": "es"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-05-en.webp",
-  "caption": {
-   "es": "SMASH.",
-   "en": "SMASH."
-  },
-  "lang": "en"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-01.webp",
-  "caption": {
-   "es": "砕け!",
-   "en": "砕け!"
-  },
-  "row": "smash",
-  "lang": "es"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-01-en.webp",
-  "caption": {
-   "es": "砕け!",
-   "en": "砕け!"
-  },
-  "row": "smash",
-  "lang": "en"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-04.webp",
-  "caption": {
-   "es": "Bordes que crujen.",
-   "en": "Crispy edges."
-  },
-  "row": "smash",
-  "lang": "es"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-04-en.webp",
-  "caption": {
-   "es": "Bordes que crujen.",
-   "en": "Crispy edges."
-  },
-  "row": "smash",
-  "lang": "en"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-02.webp",
-  "caption": {
-   "es": "Para delivery.",
-   "en": "For delivery."
-  },
-  "row": "pedido"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-03.webp",
-  "caption": {
-   "es": "Para llevar. Para ya.",
-   "en": "To go. Right now."
-  },
-  "row": "pedido",
-  "lang": "es"
- },
- {
-  "file": "imagenes/kudake-japan-burgers-campana-03-en.webp",
-  "caption": {
-   "es": "Para llevar. Para ya.",
-   "en": "To go. Right now."
-  },
-  "row": "pedido",
-  "lang": "en"
- }
 ]

@@ -3,8 +3,8 @@
   "date": "2026-10-19",
   "order": 1,
   "intro": {
-    "es": "Propuesta conceptual independiente para un festival de teatro clásico. Una identidad editorial que relaciona la memoria del grabado con una composición tipográfica contemporánea.",
-    "en": "An independent concept for a classical theatre festival. An editorial identity connecting the visual memory of engraving with contemporary typographic composition."
+    "es": "Identidad para un festival de teatro clásico: grabado, letra condensada y dos tintas. Propuesta independiente, sin relación con el festival.",
+    "en": "Identity for a classical theatre festival: engraving, condensed lettering and two inks. An independent proposal, not affiliated with the festival."
   },
   "deliverables": {
     "es": [
@@ -29,13 +29,13 @@
     "es": ""
   },
   "result": {
-    "es": "Proyecto conceptual. Explora cómo dos colores, una tipografía condensada y una ilustración de grabado pueden dar a un festival de teatro clásico una imagen contemporánea y reconocible, del cartel a la entrada.",
-    "en": "Concept project. It explores how two colours, a condensed typeface and an engraving-style illustration can give a classical theatre festival a contemporary, recognisable image, from poster to ticket."
+    "es": "Proyecto conceptual: propuesta independiente, sin encargo ni relación con el festival.",
+    "en": "Concept project: an independent proposal, neither commissioned by nor affiliated with the festival."
   },
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 5,
+  "portfolioOrder": 7,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -56,42 +56,73 @@
       "hex": "#F2E8D8"
     }
   ],
-  "hover": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
-  "caseStudy": [
+  "line": {
+    "es": "Un festival de teatro clásico que no huele a cerrado.",
+    "en": "A classical theatre festival that doesn’t feel like a museum."
+  },
+  "theme": {
+    "field": "#722F43",
+    "onField": "#F2E8D8",
+    "ground": "#F2E8D8",
+    "ink": "#3A1722",
+    "logo": [
+      "#F2E8D8"
+    ]
+  },
+  "scenes": [
     {
+      "type": "cover"
+    },
+    {
+      "type": "text",
       "title": {
-        "es": "El reto",
-        "en": "The challenge"
+        "es": "El grabado mira atrás. La letra, adelante.",
+        "en": "The engraving looks back. The type looks forward."
       },
       "text": {
-        "es": "Un festival de teatro clásico necesita que cada obra tenga protagonismo y que todas se reconozcan como una misma programación.",
-        "en": "A classical theatre festival needs each play to stand out while all of them read as one programme."
+        "es": "Un festival necesita que cada obra tenga su cartel y que todas se lean como una misma programación. La identidad junta dos tiempos: ilustración de grabado y una letra altísima y estrecha, siempre a dos tintas.",
+        "en": "A festival needs each play to have its own poster and all of them to read as one programme. The identity joins two eras: engraving-style illustration and very tall, narrow lettering, always in two inks."
       }
     },
     {
+      "type": "system"
+    },
+    {
+      "type": "image",
+      "file": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/olmedo-clasico-logotipo-tipografico-marfil-burdeos.webp",
+        "imagenes/olmedo-clasico-variantes-logotipo-monograma-oc-colores.webp"
+      ]
+    },
+    {
+      "type": "statement",
       "title": {
-        "es": "La idea",
-        "en": "The idea"
+        "es": "Dos tintas bastan.",
+        "en": "Two inks are enough."
       },
       "text": {
-        "es": "Dos tiempos: ilustraciones de grabado y una tipografía alta y estrecha. Dos colores, burdeos y marfil, y el monograma OC.",
-        "en": "Two eras: engraving-style illustrations and a tall, narrow typeface. Two colours, burgundy and ivory, and the OC monogram."
+        "es": "Burdeos y marfil se turnan como fondo y figura. Con solo invertirlos, cuatro carteles forman una serie.",
+        "en": "Burgundy and ivory take turns as ground and figure. Simply swapping them makes four posters a series."
       }
     },
     {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Logotipo y monograma, cuatro carteles, entradas, programa de mano y la simulación del festival en el espacio.",
-        "en": "Wordmark and monogram, four posters, tickets, a programme and a simulation of the festival on site."
-      }
+      "type": "image",
+      "file": "imagenes/olmedo-clasico-simulacion-identidad-festival-carteles-escenario.webp",
+      "bleed": true
+    },
+    {
+      "type": "palette"
     }
   ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  }
+  "systemFiles": [
+    "imagenes/olmedo-clasico-cartel-el-caballero-de-olmedo.webp",
+    "imagenes/olmedo-clasico-cartel-la-vengadora-de-las-mujeres.webp",
+    "imagenes/olmedo-clasico-cartel-timon-de-atenas.webp",
+    "imagenes/olmedo-clasico-cartel-el-retablo-de-las-maravillas.webp"
+  ]
 }

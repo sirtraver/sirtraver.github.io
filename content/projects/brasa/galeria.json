@@ -1,104 +1,137 @@
 [
- {
-  "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
-  "caption": {
-   "es": "La gama.",
-   "en": "The range."
+  {
+    "file": "imagenes/brasa-ruta-escala.webp",
+    "caption": {
+      "es": "Ruta creativa «Escala», la elegida",
+      "en": "“Scale” creative route, the chosen one"
+    }
+  },
+  {
+    "file": "imagenes/brasa-ruta-rescoldo.webp",
+    "caption": {
+      "es": "Ruta creativa «Rescoldo», descartada",
+      "en": "“Ember” creative route, discarded"
+    }
+  },
+  {
+    "file": "imagenes/brasa-ruta-recetario.webp",
+    "caption": {
+      "es": "Ruta creativa «Recetario», descartada",
+      "en": "“Recipe book” creative route, discarded"
+    }
+  },
+  {
+    "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
+    "caption": {
+      "es": "La gama BRASA: Chispa, Llama e Incendio",
+      "en": "The BRASA range: Chispa, Llama and Incendio"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/brasa-identidad-construccion-logotipo-colores-tipografia.webp",
+    "caption": {
+      "es": "Construcción del logotipo, color y tipografía",
+      "en": "Logo construction, colour and type"
+    }
+  },
+  {
+    "file": "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp",
+    "caption": {
+      "es": "Sistema de niveles y etiquetas",
+      "en": "Level system and labels"
+    }
+  },
+  {
+    "file": "imagenes/brasa-carteles-muro-calle-exterior.webp",
+    "caption": {
+      "es": "Los tres carteles en la calle",
+      "en": "The three posters in the street"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
+    "caption": {
+      "es": "BRASA en la mesa, con tacos y huevos fritos",
+      "en": "BRASA on the table, with tacos and fried eggs"
+    }
+  },
+  {
+    "file": "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
+    "caption": {
+      "es": "Post «Luego no llores»",
+      "en": "“Luego no llores” post"
+    }
+  },
+  {
+    "file": "imagenes/brasa-story-pica-punto-incendio.webp",
+    "caption": {
+      "es": "Story de Incendio: «Pica. Punto.»",
+      "en": "Incendio story: “Pica. Punto.”"
+    }
+  },
+  {
+    "file": "imagenes/brasa-caja-regalo-tres-salsas-picantes.webp",
+    "caption": {
+      "es": "Caja regalo con los tres niveles",
+      "en": "Gift box with the three levels"
+    }
+  },
+  {
+    "file": "imagenes/brasa-packshot-salsa-llama-fondo-blanco-tienda.webp",
+    "caption": {
+      "es": "Packshot de Llama para tienda online",
+      "en": "Llama packshot for the online shop"
+    }
+  },
+  {
+    "file": "imagenes/brasa-pagina-producto-web-elige-tu-nivel.webp",
+    "caption": {
+      "es": "Página de producto: elige tu nivel",
+      "en": "Product page: pick your level"
+    }
+  },
+  {
+    "file": "imagenes/brasa-email-lanzamiento-banners-display.webp",
+    "caption": {
+      "es": "Email de lanzamiento y banners",
+      "en": "Launch email and banners"
+    }
+  },
+  {
+    "file": "imagenes/brasa-nivel-chispa.webp",
+    "caption": {
+      "es": "Chispa: jalapeño y mango",
+      "en": "Chispa: jalapeño and mango"
+    }
+  },
+  {
+    "file": "imagenes/brasa-nivel-llama.webp",
+    "caption": {
+      "es": "Llama: chile rojo ahumado",
+      "en": "Llama: smoked red chilli"
+    }
+  },
+  {
+    "file": "imagenes/brasa-nivel-incendio.webp",
+    "caption": {
+      "es": "Incendio: habanero y ajo negro",
+      "en": "Incendio: habanero and black garlic"
+    }
+  },
+  {
+    "file": "imagenes/brasa-fotograma-spot-vertical.webp",
+    "caption": {
+      "es": "Fotograma del spot",
+      "en": "Still from the spot"
+    }
+  },
+  {
+    "file": "imagenes/brasa-fotograma-spot-horizontal.webp",
+    "caption": {
+      "es": "Fotograma del spot",
+      "en": "Still from the spot"
+    }
   }
- },
- {
-  "file": "imagenes/brasa-identidad-construccion-logotipo-colores-tipografia.webp",
-  "caption": {
-   "es": "Logotipo y color.",
-   "en": "Wordmark and colour."
-  },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp",
-  "caption": {
-   "es": "Niveles y etiquetas.",
-   "en": "Levels and labels."
-  },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/brasa-packshot-salsa-llama-fondo-blanco-tienda.webp",
-  "caption": {
-   "es": "Packshot.",
-   "en": "Packshot."
-  },
-  "row": "producto"
- },
- {
-  "file": "imagenes/brasa-caja-regalo-tres-salsas-picantes.webp",
-  "caption": {
-   "es": "Caja regalo.",
-   "en": "Gift box."
-  },
-  "row": "producto"
- },
- {
-  "file": "imagenes/brasa-carteles-pica-pero-poco-pero-bien-punto.webp",
-  "caption": {
-   "es": "Los tres carteles.",
-   "en": "The three posters."
-  }
- },
- {
-  "file": "imagenes/brasa-carteles-muro-calle-exterior.webp",
-  "caption": {
-   "es": "En la calle.",
-   "en": "On the street."
-  },
-  "row": "calle"
- },
- {
-  "file": "imagenes/brasa-mupis-calle-tres-niveles-pica.webp",
-  "caption": {
-   "es": "Mupis.",
-   "en": "Street panels."
-  },
-  "row": "calle"
- },
- {
-  "file": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
-  "caption": {
-   "es": "En la mesa.",
-   "en": "At the table."
-  },
-  "row": "redes"
- },
- {
-  "file": "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
-  "caption": {
-   "es": "Post.",
-   "en": "Post."
-  },
-  "row": "redes"
- },
- {
-  "file": "imagenes/brasa-story-pica-punto-incendio.webp",
-  "caption": {
-   "es": "Story.",
-   "en": "Story."
-  },
-  "row": "redes"
- },
- {
-  "file": "imagenes/brasa-pagina-producto-web-elige-tu-nivel.webp",
-  "caption": {
-   "es": "Web.",
-   "en": "Website."
-  },
-  "row": "web"
- },
- {
-  "file": "imagenes/brasa-email-lanzamiento-banners-display.webp",
-  "caption": {
-   "es": "Email y banners.",
-   "en": "Email and banners."
-  },
-  "row": "web"
- }
 ]

@@ -1,46 +1,61 @@
 [
- {
-  "file": "imagenes/autoescuela-oasis-logotipo-verde-menta-fondo-oscuro.webp",
-  "caption": {
-   "es": "Logotipo.",
-   "en": "Wordmark."
+  {
+    "file": "imagenes/autoescuela-oasis-campana-sin-drama-con-carnet-coche.webp",
+    "caption": {
+      "es": "Campaña «Sin drama. Con carnet.» con el coche rotulado",
+      "en": "“Sin drama. Con carnet.” campaign with the branded car"
+    },
+    "wide": true
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/autoescuela-oasis-versiones-logotipo-paleta-verde-menta.webp",
-  "caption": {
-   "es": "Versiones y color.",
-   "en": "Versions and colour."
+  {
+    "file": "imagenes/autoescuela-oasis-logotipo-verde-menta-fondo-oscuro.webp",
+    "caption": {
+      "es": "Logotipo de Autoescuela OASIS",
+      "en": "Autoescuela OASIS logo"
+    }
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/autoescuela-oasis-campana-sin-drama-con-carnet-coche.webp",
-  "caption": {
-   "es": "Sin drama. Con carnet.",
-   "en": "No drama. Just your licence."
+  {
+    "file": "imagenes/autoescuela-oasis-versiones-logotipo-paleta-verde-menta.webp",
+    "caption": {
+      "es": "Versiones, color y tipografía",
+      "en": "Versions, colour and type"
+    }
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
+    "caption": {
+      "es": "La campaña en una parada de autobús",
+      "en": "The campaign at a bus stop"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-cartel-campana.webp",
+    "caption": {
+      "es": "Cartel de la campaña",
+      "en": "Campaign poster"
+    }
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-story-sin-drama.webp",
+    "caption": {
+      "es": "Story con llamada a la acción",
+      "en": "Story with a call to action"
+    }
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-story-destino.webp",
+    "caption": {
+      "es": "Story «Tu primer destino, donde quieras»",
+      "en": "“Your first destination, wherever you want” story"
+    }
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-pagina-web-inicio.webp",
+    "caption": {
+      "es": "Propuesta de página de inicio",
+      "en": "Homepage proposal"
+    },
+    "wide": true
   }
- },
- {
-  "file": "imagenes/autoescuela-oasis-adaptaciones-campana-carteleria-formatos-verticales.webp",
-  "caption": {
-   "es": "Cartel y stories.",
-   "en": "Poster and stories."
-  }
- },
- {
-  "file": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
-  "caption": {
-   "es": "En la parada.",
-   "en": "At the bus stop."
-  }
- },
- {
-  "file": "imagenes/autoescuela-oasis-propuesta-pagina-web-ordenador.webp",
-  "caption": {
-   "es": "Web.",
-   "en": "Website."
-  }
- }
 ]

@@ -6,8 +6,8 @@
   "conceptual": true,
   "draft": false,
   "intro": {
-    "es": "Spec work. Un refresco de limón inventado en tres sabores, de la lata al lanzamiento.",
-    "en": "Spec work. An invented sparkling lemon soda in three flavours, from the can to the launch."
+    "es": "Un refresco de limón inventado en tres sabores, de la lata al lanzamiento.",
+    "en": "An invented sparkling lemon soda in three flavours, from the can to the launch."
   },
   "client": "",
   "role": {
@@ -39,53 +39,17 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 2,
-  "hover": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
-  "coverPosition": "50% 88%",
+  "portfolioOrder": 4,
   "video": {
     "src": "/video/solfa/spot.mp4",
-    "poster": "imagenes/solfa-story-sube-el-sol-lata-azotea.webp",
+    "poster": "imagenes/solfa-fotograma-spot.webp",
     "aspect": "9:16",
     "date": "2026-11-12",
     "caption": {
       "es": "Spot vertical · 15 s",
       "en": "Vertical spot · 15 s"
-    },
-    "row": "identidad"
-  },
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El reto",
-        "en": "The challenge"
-      },
-      "text": {
-        "es": "En la nevera de cualquier terraza hay cinco refrescos de limón casi iguales. Nadie pide uno por su nombre.",
-        "en": "Every terrace fridge holds five near-identical lemon sodas. Nobody asks for one by name."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "SOLFA, sol y solfeo: abrir la lata es subir el sol de la tarde. «Sube el sol.» La gama suena como una escala: do, re, mi.",
-        "en": "SOLFA, sun and sol-fa: opening the can turns up the evening sun. “Turn up the sun.” The range plays like a scale: do, re, mi."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Naming, identidad, la lata en tres sabores, mupis en los que el sol sube, redes, kit de terraza, web, email, banners y un spot.",
-        "en": "Naming, identity, the can in three flavours, street panels where the sun rises, social, terrace kit, web, email, banners and a spot."
-      }
     }
-  ],
-  "designDetails": [],
+  },
   "palette": [
     {
       "name": {
@@ -136,12 +100,233 @@
       "share": 5
     }
   ],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
   "result": {
     "es": "Proyecto conceptual: SOLFA es una marca inventada. El caso completo está disponible bajo petición.",
     "en": "Concept project: SOLFA is an invented brand. The full case is available on request."
-  }
+  },
+  "line": {
+    "es": "Un refresco de limón para que la tarde no se acabe.",
+    "en": "A lemon soda to keep the afternoon from ending."
+  },
+  "theme": {
+    "field": "#E9D27F",
+    "onField": "#141414",
+    "ground": "#F6E9C2",
+    "ink": "#141414",
+    "logo": [
+      "#141414",
+      "#E03A24"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "A las seis de la tarde no hay sed. Hay ganas de que la tarde no se acabe.",
+        "en": "At six in the evening nobody is thirsty. They just don’t want the afternoon to end."
+      },
+      "text": {
+        "es": "En la nevera de una terraza los refrescos de limón se parecen tanto que nadie pide uno por su nombre. SOLFA no vende frescor, vende ese rato. El nombre junta sol y solfeo, y abrir la lata es subir el sol.",
+        "en": "In a terrace fridge the lemon sodas look so alike that nobody asks for one by name. SOLFA doesn’t sell refreshment, it sells that moment. The name joins sun and sol-fa, and opening the can turns up the sun."
+      }
+    },
+    {
+      "type": "system"
+    },
+    {
+      "type": "routes",
+      "title": {
+        "es": "Tres maneras de servir un limón.",
+        "en": "Three ways to serve a lemon."
+      },
+      "items": [
+        {
+          "file": "imagenes/solfa-ruta-sol.webp",
+          "name": {
+            "es": "Sol",
+            "en": "Sun"
+          },
+          "text": {
+            "es": "Esencial y luminosa. Un color, un sol y el nombre en pie.",
+            "en": "Essential and bright. One colour, one sun and the name standing up."
+          },
+          "why": {
+            "es": "Se reconoce a dos metros y sostiene la idea de campaña.",
+            "en": "You recognise it from two metres away and it carries the campaign idea."
+          },
+          "chosen": true
+        },
+        {
+          "file": "imagenes/solfa-ruta-limonar.webp",
+          "name": {
+            "es": "Limonar",
+            "en": "Lemon grove"
+          },
+          "text": {
+            "es": "Retro y artesana. Limones ilustrados y verde botella.",
+            "en": "Retro and crafted. Illustrated lemons and bottle green."
+          },
+          "why": {
+            "es": "Es exactamente el código de la categoría.",
+            "en": "It is exactly the category’s code."
+          }
+        },
+        {
+          "file": "imagenes/solfa-ruta-partitura.webp",
+          "name": {
+            "es": "Partitura",
+            "en": "Score"
+          },
+          "text": {
+            "es": "Musical y gráfica. Pentagrama y notas en blanco y negro.",
+            "en": "Musical and graphic. Staves and notes in black and white."
+          },
+          "why": {
+            "es": "Elegante pero fría: se pierden el sol y el sabor.",
+            "en": "Elegant but cold: the sun and the flavour are gone."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp"
+    },
+    {
+      "type": "image",
+      "file": {
+        "es": "imagenes/solfa-banner-do-re-mi-gama.webp",
+        "en": "imagenes/solfa-banner-do-re-mi-gama-en.webp"
+      },
+      "bleed": true,
+      "keep": true
+    },
+    {
+      "type": "row",
+      "files": [
+        {
+          "es": "imagenes/solfa-key-visual-sube-el-sol.webp",
+          "en": "imagenes/solfa-key-visual-turn-up-the-sun.webp"
+        },
+        {
+          "es": "imagenes/solfa-story-sube-el-sol-lata-azotea.webp",
+          "en": "imagenes/solfa-story-turn-up-the-sun-rooftop.webp"
+        },
+        "imagenes/solfa-lata-pomelo-terraza-posavasos.webp"
+      ]
+    },
+    {
+      "type": "statement",
+      "title": {
+        "es": "Sube el sol.",
+        "en": "Turn up the sun."
+      },
+      "text": {
+        "es": "En el paseo marítimo el sol sube de un mupi al siguiente. El soporte hace la animación.",
+        "en": "Along the seafront the sun rises from one panel to the next. The street does the animation."
+      }
+    },
+    {
+      "type": "image",
+      "file": {
+        "es": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
+        "en": "imagenes/solfa-mupis-paseo-maritimo-turn-up-the-sun.webp"
+      },
+      "bleed": true
+    },
+    {
+      "type": "spots",
+      "title": {
+        "es": "Quince segundos de tarde.",
+        "en": "Fifteen seconds of evening."
+      },
+      "text": {
+        "es": "La lata se abre y la luz sube hasta que aparece el sol del logotipo.",
+        "en": "The can opens and the light rises until the sun from the logo appears."
+      }
+    },
+    {
+      "type": "voice",
+      "title": {
+        "es": "Tres palabras y un punto.",
+        "en": "Three words and a full stop."
+      },
+      "rows": [
+        [
+          {
+            "es": "Claim",
+            "en": "Claim"
+          },
+          {
+            "es": "Sube el sol.",
+            "en": "Turn up the sun."
+          },
+          {
+            "es": "¡La explosión más refrescante del verano!",
+            "en": "The most refreshing explosion of the summer!"
+          }
+        ],
+        [
+          {
+            "es": "Producto",
+            "en": "Product"
+          },
+          {
+            "es": "Limón. Gas. Poco azúcar.",
+            "en": "Lemon. Fizz. Little sugar."
+          },
+          {
+            "es": "100 % natural con extracto de limón",
+            "en": "100% natural with lemon extract"
+          }
+        ],
+        [
+          {
+            "es": "Gama",
+            "en": "Range"
+          },
+          {
+            "es": "Do, re, mi.",
+            "en": "Do, re, mi."
+          },
+          {
+            "es": "¡Descubre nuestros nuevos sabores!",
+            "en": "Discover our new flavours!"
+          }
+        ],
+        [
+          {
+            "es": "Frío",
+            "en": "Cold"
+          },
+          {
+            "es": "Frío. Luego, sube el sol.",
+            "en": "Cold. Then turn up the sun."
+          },
+          {
+            "es": "Sírvase muy frío",
+            "en": "Serve well chilled"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/solfa-pagina-producto-web-elige-tu-nota.webp",
+        "imagenes/solfa-email-banners-display.webp"
+      ]
+    },
+    {
+      "type": "palette"
+    }
+  ],
+  "systemFiles": [
+    "imagenes/solfa-lata-limon.webp",
+    "imagenes/solfa-lata-pomelo.webp",
+    "imagenes/solfa-lata-mandarina.webp"
+  ]
 }

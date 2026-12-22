@@ -16,17 +16,16 @@ const OUTPUT = path.join(ROOT, 'public/media');
 const CACHE = path.join(ROOT, 'src/generated/media-cache.json');
 
 export const WIDTHS = [800, 1600, 2400];
-// Galleries render at up to 1120 CSS pixels. Keep 2400px masters in the project
-// folder and ship up to 1600px for a sharp gallery without duplicating heavy media.
+// Gallery images ship up to 1600px; those marked "wide" in galeria.json (full-bleed scenes) up to 2400px.
 const GALLERY_WIDTHS = [800, 1600];
 const SETTINGS = 'v2|avif:q52e3|webp:q80';
 const exists = (file) => fs.access(file).then(() => true, () => false);
 
 /** @param {{og?: boolean}} options og: also write a 1200×630 JPEG for social previews (covers). */
-async function processImage(slug, file, cache, { og = false, projectsDir, outputDir } = {}) {
+async function processImage(slug, file, cache, { og = false, wide = false, projectsDir, outputDir } = {}) {
   const source = projectFile(path.join(projectsDir, slug), file);
   const bytes = await fs.readFile(source);
-  const hash = createHash('sha256').update(bytes).update(SETTINGS + (og ? '|og:1200x630' : '|gallery:max1600')).digest('hex').slice(0, 10);
+  const hash = createHash('sha256').update(bytes).update(SETTINGS + (og ? '|og:1200x630' : wide ? '|gallery:max2400' : '|gallery:max1600')).digest('hex').slice(0, 10);
   const key = `${slug}/${file}`;
 
   const cached = cache[key];
@@ -38,7 +37,7 @@ async function processImage(slug, file, cache, { og = false, projectsDir, output
   const { width, height } = await image.metadata().then((m) => (m.orientation >= 5 ? { width: m.height, height: m.width } : m));
   const { dominant, isOpaque } = await image.clone().stats();
   // Standard widths that are clearly smaller than the original, plus the largest useful size.
-  const targetWidths = og ? WIDTHS : GALLERY_WIDTHS;
+  const targetWidths = og || wide ? WIDTHS : GALLERY_WIDTHS;
   const widths = [...new Set([...targetWidths.filter((w) => w <= width * 0.9), Math.min(width, targetWidths.at(-1))])].sort((a, b) => a - b);
   const stem = og ? 'cover' : (path.parse(file).name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]/g, '-').replace(/-+/g, '-').toLowerCase() || 'image');
   const files = [];
@@ -88,16 +87,16 @@ export async function buildMedia({ projectsDir = PROJECTS_DIR, outputDir = OUTPU
   for (const slug of slugs) {
     const project = await readProjectDefinition(slug, projectsDir);
     if (!project) continue;
-    const process = async (file, og = false) => {
+    const process = async (file, og = false, wide = false) => {
       used.add(`${slug}/${file}`);
-      return processImage(slug, file, cache, { og, projectsDir, outputDir });
+      return processImage(slug, file, cache, { og, wide, projectsDir, outputDir });
     };
     media[slug] = {
       cover: await process(project.cover, true),
       images: [],
     };
     for (const image of project.images) {
-      media[slug].images.push(image.file ? await process(image.file) : image);
+      media[slug].images.push(image.file ? await process(image.file, false, image.wide === true) : image);
     }
   }
 

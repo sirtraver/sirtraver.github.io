@@ -49,7 +49,7 @@ test('a new folder creates a complete local-image project without editing a cent
   const home = String(homePage('en', { projects: content.projects, hasArchive: false, galleriesUrl: '/assets/galleries.json' }));
   assert.ok(home.includes('data-project="local-project"'));
   const page = String(projectPage(project, content.projects, 'es'));
-  assert.equal((page.match(/<figure>/g) || []).length, 3);
+  assert.equal((page.match(/<figure\b/g) || []).length, 3);
   assert.ok(page.includes('/media/local-project/'));
   assert.ok(!page.includes('PRIVATE WORKING FILE'));
 

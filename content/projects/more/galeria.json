@@ -1,96 +1,52 @@
 [
   {
-    "file": "imagenes/more-diseno-visual-01.webp",
-    "caption": {
-      "es": "Versiones del nombre MORE+ en negro, cian y magenta.",
-      "en": "MORE+ name variants in black, cyan and magenta."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/more-diseno-visual-03.webp",
-    "caption": {
-      "es": "Variación geométrica con figuras claras sobre un rectángulo oscuro.",
-      "en": "Geometric variation with light shapes on a dark rectangle."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/more-diseno-visual-04.webp",
-    "caption": {
-      "es": "Composición de círculos y rectángulos con cambios de escala.",
-      "en": "Composition of circles and rectangles with changes in scale."
-    },
-    "row": "identidad"
-  },
-  {
     "file": "imagenes/more-diseno-visual-05.webp",
     "caption": {
-      "es": "Cartel de MORE+ con trama de trazos y figura geométrica central.",
-      "en": "MORE+ poster with a short-line pattern and central geometric figure."
-    },
-    "row": "carteles"
+      "es": "Cartel de trama",
+      "en": "Pattern poster"
+    }
   },
   {
     "file": "imagenes/more-diseno-visual-06.webp",
     "caption": {
-      "es": "Cartel de MORE+ con campos magenta, blanco y negro.",
-      "en": "MORE+ poster with magenta, white and black fields."
-    },
-    "row": "carteles"
+      "es": "Cartel magenta",
+      "en": "Magenta poster"
+    }
   },
   {
     "file": "imagenes/more-diseno-visual-07.webp",
     "caption": {
-      "es": "Cartel de MORE+ con composición modular y acentos cian y magenta.",
-      "en": "MORE+ poster with a modular composition and cyan and magenta accents."
-    },
-    "row": "carteles"
-  },
-  {
-    "file": "imagenes/more-detalle-impresion-cartel.webp",
-    "caption": {
-      "es": "Detalle de impresión del cartel de trama con el logotipo MORE+.",
-      "en": "Print detail of the dash-pattern poster with the MORE+ logo."
+      "es": "Cartel modular",
+      "en": "Modular poster"
     }
   },
   {
     "file": "imagenes/more-diseno-visual-08.webp",
     "caption": {
-      "es": "Vista de los modelos tridimensionales relacionados con los carteles.",
-      "en": "View of the three-dimensional models associated with the posters."
+      "es": "Los tres modelos tridimensionales",
+      "en": "The three 3D models"
     }
   },
   {
     "file": "imagenes/more-movil-realidad-aumentada-cartel.webp",
     "caption": {
-      "es": "El móvil frente al cartel magenta muestra su modelo tridimensional.",
-      "en": "A phone in front of the magenta poster shows its three-dimensional model."
-    },
-    "row": "ra"
-  },
-  {
-    "file": "imagenes/more-diseno-visual-12.webp",
-    "caption": {
-      "es": "Captura con teléfono que relaciona el cartel de trama y su representación digital.",
-      "en": "Phone capture connecting the patterned poster with its digital representation."
-    },
-    "row": "ra"
+      "es": "El móvil frente al cartel muestra su modelo",
+      "en": "The phone in front of the poster shows its model"
+    }
   },
   {
     "file": "imagenes/more-diseno-visual-13.webp",
     "caption": {
-      "es": "Captura con teléfono que muestra la interpretación volumétrica de la composición magenta.",
-      "en": "Phone capture showing the volumetric interpretation of the magenta composition."
-    },
-    "row": "ra"
+      "es": "Prueba original en el teléfono, 2019",
+      "en": "Original phone test, 2019"
+    }
   },
   {
-    "file": "imagenes/more-diseno-visual-14.webp",
+    "file": "imagenes/more-detalle-impresion-cartel.webp",
     "caption": {
-      "es": "Captura de la relación entre la composición modular impresa y su lectura en pantalla.",
-      "en": "Capture connecting the printed modular composition with its on-screen reading."
+      "es": "Detalle de impresión",
+      "en": "Print detail"
     },
-    "row": "ra"
+    "wide": true
   }
 ]

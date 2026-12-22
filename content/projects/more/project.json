@@ -25,8 +25,8 @@
     ]
   },
   "intro": {
-    "es": "Exploración de realidad aumentada aplicada al diseño gráfico y la cartelería impresa. MORE+ relaciona una composición plana con formas tridimensionales que amplían su lectura a través de una pantalla.",
-    "en": "An exploration of augmented reality in graphic design and printed posters. MORE+ connects a flat composition with three-dimensional forms that extend its reading through a screen."
+    "es": "Exploración de realidad aumentada sobre cartelería impresa.",
+    "en": "An exploration of augmented reality on printed posters."
   },
   "result": {
     "es": "Un ejercicio sobre la continuidad entre gráfica impresa y representación digital. La geometría, el color y la repetición permiten seguir la transformación de los elementos del cartel en un espacio tridimensional.",
@@ -36,46 +36,8 @@
   "archived": true,
   "order": 1,
   "draft": false,
-  "portfolioOrder": 8,
+  "portfolioOrder": 12,
   "tools": [],
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El proyecto",
-        "en": "The project"
-      },
-      "text": {
-        "es": "Cartelería impresa como punto de partida de una experiencia de realidad aumentada: cada cartel funciona solo y también en la pantalla.",
-        "en": "Printed posters as the starting point for an augmented reality experience: each poster works on its own and on screen."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "El «+» del nombre es una capa más de lectura. Círculos y rectángulos pasan del plano al volumen.",
-        "en": "The “+” in the name is an extra layer of reading. Circles and rectangles move from flat shapes to volumes."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Logotipo, tres carteles, sus modelos tridimensionales y la prueba con el móvil frente a los carteles impresos.",
-        "en": "Wordmark, three posters, their three-dimensional models and the phone test in front of the printed posters."
-      }
-    }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
-  "hover": "imagenes/more-detalle-impresion-cartel.webp",
   "palette": [
     {
       "name": {
@@ -104,6 +66,56 @@
         "en": "White"
       },
       "hex": "#FFFFFF"
+    }
+  ],
+  "line": {
+    "es": "Tres carteles que ganan volumen al mirarlos con el móvil.",
+    "en": "Three posters that gain volume when you look at them through a phone."
+  },
+  "theme": {
+    "field": "#383838",
+    "onField": "#FFFFFF",
+    "ground": "#FFFFFF",
+    "ink": "#222222"
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "El «+» es la capa que falta.",
+        "en": "The “+” is the missing layer."
+      },
+      "text": {
+        "es": "Cartelería impresa como punto de partida para la realidad aumentada. Cada cartel funciona solo, a base de círculos y rectángulos; con la pantalla delante, esas mismas figuras pasan del plano al volumen.",
+        "en": "Printed posters as the starting point for augmented reality. Each one works on its own, built from circles and rectangles; seen through a screen, the same figures move from flat to volume."
+      }
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/more-diseno-visual-05.webp",
+        "imagenes/more-diseno-visual-06.webp",
+        "imagenes/more-diseno-visual-07.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/more-diseno-visual-08.webp"
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/more-movil-realidad-aumentada-cartel.webp",
+        "imagenes/more-diseno-visual-13.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/more-detalle-impresion-cartel.webp",
+      "bleed": true
     }
   ]
 }

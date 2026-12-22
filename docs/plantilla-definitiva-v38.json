@@ -1,11 +1,10 @@
 {
-  "version": "v95 — Blog: section in the main nav, portfolio card grid with hover zoom, first post with images",
+  "version": "v60-propuesta — Rediseño general, pendiente de aprobación de Javier",
   "commit": "see git log",
   "visualFiles": {
-    "public/assets/site.css": "db8ee1a947ef0cf33a1fb329502edb270972b102a26de7bedf264c975b31ba75",
+    "public/assets/site.css": "b42202422ce8511b24cce4f9c4b56eecacd3d50bb830f2d86fb5b4726bacb7cf",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
-    "public/assets/navigation.js": "aa7dd27eed7b009a4295a1b2c1b05a0e7502f080247cfa9370216f8e50f9ecea",
-    "public/assets/site.js": "d0bfe6186dc01915d77fa68816a90f34d5253dfc45e7a9034dbcb2c76e5c25db"
+    "public/assets/site.js": "ebcfe46e87362216491346583008942655c641faba35e125992fec8749997c69"
   }
 }

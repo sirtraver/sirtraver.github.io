@@ -1,48 +1,60 @@
 [
   {
+    "file": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
+    "caption": {
+      "es": "Los cuatro carteles pegados en un muro de piedra",
+      "en": "The four posters on a stone wall"
+    },
+    "wide": true
+  },
+  {
     "file": "imagenes/olmedo-clasico-logotipo-tipografico-marfil-burdeos.webp",
     "caption": {
-      "es": "Logotipo tipográfico de Olmedo Clásico en marfil sobre burdeos.",
-      "en": "Ivory Olmedo Clásico wordmark on burgundy."
-    },
-    "row": "identidad"
+      "es": "Logotipo de Olmedo Clásico en marfil sobre burdeos",
+      "en": "Olmedo Clásico logo in ivory on burgundy"
+    }
   },
   {
     "file": "imagenes/olmedo-clasico-variantes-logotipo-monograma-oc-colores.webp",
     "caption": {
-      "es": "Variantes del logotipo, monograma OC, colores burdeos y marfil y tipografía condensada.",
-      "en": "Logo variants, OC monogram, burgundy and ivory palette and condensed typography."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
-    "caption": {
-      "es": "Los cuatro carteles pegados en un muro de piedra.",
-      "en": "The four posters pasted on a stone wall."
+      "es": "Variantes, monograma OC, color y tipografía",
+      "en": "Variants, OC monogram, colour and type"
     }
-  },
-  {
-    "file": "imagenes/olmedo-clasico-carteles-conceptuales-timon-atenas-caballero.webp",
-    "caption": {
-      "es": "Carteles conceptuales de Timón de Atenas y El caballero de Olmedo.",
-      "en": "Concept posters for Timon of Athens and The Knight from Olmedo."
-    },
-    "row": "carteles"
-  },
-  {
-    "file": "imagenes/olmedo-clasico-carteles-conceptuales-vengadora-mujeres-retablo.webp",
-    "caption": {
-      "es": "Carteles conceptuales de La vengadora de las mujeres y El retablo de las maravillas.",
-      "en": "Concept posters for La vengadora de las mujeres and El retablo de las maravillas."
-    },
-    "row": "carteles"
   },
   {
     "file": "imagenes/olmedo-clasico-simulacion-identidad-festival-carteles-escenario.webp",
     "caption": {
-      "es": "Simulación de la identidad del festival en carteles y escenario de un teatro al aire libre.",
-      "en": "Festival identity mockup on posters and a stage in an open-air theatre."
+      "es": "Simulación del festival: carteles y escenario",
+      "en": "Festival simulation: posters and stage"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/olmedo-clasico-cartel-el-caballero-de-olmedo.webp",
+    "caption": {
+      "es": "Cartel de El caballero de Olmedo",
+      "en": "Poster for El caballero de Olmedo"
+    }
+  },
+  {
+    "file": "imagenes/olmedo-clasico-cartel-la-vengadora-de-las-mujeres.webp",
+    "caption": {
+      "es": "Cartel de La vengadora de las mujeres",
+      "en": "Poster for La vengadora de las mujeres"
+    }
+  },
+  {
+    "file": "imagenes/olmedo-clasico-cartel-timon-de-atenas.webp",
+    "caption": {
+      "es": "Cartel de Timón de Atenas",
+      "en": "Poster for Timon of Athens"
+    }
+  },
+  {
+    "file": "imagenes/olmedo-clasico-cartel-el-retablo-de-las-maravillas.webp",
+    "caption": {
+      "es": "Cartel de El retablo de las maravillas",
+      "en": "Poster for El retablo de las maravillas"
     }
   }
 ]

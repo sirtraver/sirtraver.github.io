@@ -1,25 +1,10 @@
 [
   {
-    "file": "imagenes/sirtraver-identidad-visual-01.webp",
-    "caption": {
-      "es": "Logotipo sirtraver: tres sílabas apiladas dentro de un rectángulo redondeado.",
-      "en": "sirtraver logo: three stacked syllables inside a rounded rectangle."
-    },
-    "row": "marca"
-  },
-  {
-    "file": "imagenes/sirtraver-identidad-visual-03.webp",
-    "caption": {
-      "es": "Sistema de identidad: versiones de la marca, Cubano Regular, paleta y aplicaciones.",
-      "en": "Identity system: mark variants, Cubano Regular, palette and applications."
-    },
-    "row": "marca"
-  },
-  {
     "file": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
     "caption": {
-      "es": "Papelería en blanco y negro: carta, sobre y tarjetas.",
-      "en": "Black and white stationery: letterhead, envelope and cards."
-    }
+      "es": "Papelería: carta, sobre y tarjetas",
+      "en": "Stationery: letter, envelope and cards"
+    },
+    "wide": true
   }
 ]

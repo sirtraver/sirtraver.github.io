@@ -28,8 +28,8 @@
     ]
   },
   "intro": {
-    "es": "Spec work. Una marca de moda urbana de inspiración flamenca, lanzada en Tokio.",
-    "en": "Spec work. A flamenco-inspired streetwear brand, launched in Tokyo."
+    "es": "Una marca de moda urbana de inspiración flamenca, lanzada en Tokio.",
+    "en": "A flamenco-inspired streetwear brand, launched in Tokyo."
   },
   "result": {
     "es": "Proyecto conceptual: Flamenco Urbano es una marca inventada. El caso completo está disponible bajo petición.",
@@ -39,7 +39,7 @@
   "archived": false,
   "order": 2,
   "draft": false,
-  "portfolioOrder": 7,
+  "portfolioOrder": 6,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -70,42 +70,82 @@
       "share": 15
     }
   ],
-  "hover": "imagenes/flamenco-urbano-identidad-visual-11.webp",
-  "caseStudy": [
+  "line": {
+    "es": "Moda urbana de raíz flamenca, lanzada en Tokio.",
+    "en": "Streetwear with flamenco roots, launched in Tokyo."
+  },
+  "theme": {
+    "field": "#EDE3D5",
+    "onField": "#111111",
+    "ground": "#111111",
+    "ink": "#EDE3D5",
+    "logo": [
+      "#111111",
+      "#C61F2E"
+    ]
+  },
+  "scenes": [
     {
+      "type": "cover"
+    },
+    {
+      "type": "text",
       "title": {
-        "es": "El reto",
-        "en": "The challenge"
+        "es": "Del tablao a la calle.",
+        "en": "From the tablao to the street."
       },
       "text": {
-        "es": "En Japón el flamenco tiene mucha afición, pero vive en academias y tablaos. Había que lanzar moda española sin caer en el disfraz.",
-        "en": "Flamenco has a big following in Japan, but it lives in academies and tablaos. The task: launch Spanish streetwear without it looking like a costume."
+        "es": "En Japón hay mucha afición al flamenco, pero vive en academias y tablaos. El reto era llevarlo a la ropa de diario sin caer en el disfraz: el lunar, el volante y el abanico, pero en una sudadera, un pantalón y una gorra.",
+        "en": "Flamenco has a big following in Japan, but it lives in academies and tablaos. The challenge was to bring it into everyday clothes without it becoming a costume: the polka dot, the ruffle and the fan, but on a hoodie, trousers and a cap."
       }
     },
     {
+      "type": "row",
+      "files": [
+        "imagenes/flamenco-urbano-lookbook-estudio-volante.webp",
+        "imagenes/flamenco-urbano-lookbook-harajuku-abanico.webp",
+        "imagenes/flamenco-urbano-detalle-gorra-abanico.webp"
+      ]
+    },
+    {
+      "type": "system"
+    },
+    {
+      "type": "split",
+      "file": "imagenes/flamenco-urbano-identidad-visual-03.webp",
       "title": {
-        "es": "La idea",
-        "en": "The idea"
+        "es": "Dos alfabetos y un punto.",
+        "en": "Two alphabets and one dot."
       },
       "text": {
-        "es": "Del tablao a la calle: lunar, volante y abanico en ropa de diario. Monograma FU, nombre en katakana y un punto carmín.",
-        "en": "From the tablao to the street: polka dot, ruffle and fan in everyday clothes. An FU monogram, the name in katakana and a carmine dot."
+        "es": "Una serif de mucho contraste para las iniciales y una redondeada para el nombre en katakana. El punto carmín aparece dos veces, corona el monograma y abre el nombre, y es el único color del logotipo.",
+        "en": "A high-contrast serif for the initials and a rounded face for the name in katakana. The carmine dot appears twice, crowning the monogram and opening the name, and it is the only colour in the logo."
       }
     },
     {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Naming, identidad bilingüe, etiquetas y bolsa, Drop 01, lookbook, valla y carteles B1, pop-up en Harajuku y página de producto.",
-        "en": "Naming, bilingual identity, labels and bag, Drop 01, lookbook, billboard and B1 posters, a Harajuku pop-up and product page."
-      }
+      "type": "image",
+      "file": "imagenes/flamenco-urbano-valla-shinjuku-del-tablao-a-la-calle.webp",
+      "bleed": true,
+      "keep": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/flamenco-urbano-detalle-merchandising.webp",
+        "imagenes/flamenco-urbano-packaging-etiqueta-bolsa.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/flamenco-urbano-identidad-visual-11.webp",
+      "bleed": true
+    },
+    {
+      "type": "image",
+      "file": "imagenes/flamenco-urbano-pagina-producto-drop-01.webp"
+    },
+    {
+      "type": "palette"
     }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  }
+  ]
 }

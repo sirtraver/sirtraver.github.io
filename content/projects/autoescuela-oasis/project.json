@@ -3,8 +3,8 @@
   "date": "2026-10-19",
   "order": 2,
   "intro": {
-    "es": "Spec work. Identidad y campaña para una autoescuela: «Sin drama. Con carnet.»",
-    "en": "Spec work. Identity and campaign for a driving school: “Sin drama. Con carnet.”"
+    "es": "Identidad y campaña para una autoescuela: «Sin drama. Con carnet.»",
+    "en": "Identity and campaign for a driving school: “Sin drama. Con carnet.”"
   },
   "deliverables": {
     "es": [
@@ -31,13 +31,13 @@
     "es": ""
   },
   "result": {
-    "es": "Proyecto conceptual. El caso completo está disponible bajo petición.",
-    "en": "Concept project. The full case is available on request."
+    "es": "Proyecto conceptual: Autoescuela OASIS es una marca inventada, sin encargo real.",
+    "en": "Concept project: Autoescuela OASIS is an invented brand, not a real commission."
   },
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 6,
+  "portfolioOrder": 9,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -65,42 +65,70 @@
       "hex": "#263DD8"
     }
   ],
-  "hover": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
-  "caseStudy": [
+  "line": {
+    "es": "Una autoescuela que quita los nervios en vez de repartir señales.",
+    "en": "A driving school that calms nerves instead of handing out road signs."
+  },
+  "theme": {
+    "field": "#A8F0CC",
+    "onField": "#18252B",
+    "ground": "#18252B",
+    "ink": "#E9FBF2",
+    "logo": [
+      "#18252B"
+    ],
+    "coverPosition": "50% 8%"
+  },
+  "scenes": [
     {
+      "type": "cover"
+    },
+    {
+      "type": "text",
       "title": {
-        "es": "El reto",
-        "en": "The challenge"
+        "es": "Las autoescuelas hablan con señales. Esta habla bajo.",
+        "en": "Driving schools talk in road signs. This one speaks softly."
       },
       "text": {
-        "es": "Aprender a conducir da nervios, y casi todas las autoescuelas hablan con señales de tráfico.",
-        "en": "Learning to drive is stressful, and most driving schools speak in traffic signs."
+        "es": "Aprender a conducir da nervios, y casi toda la categoría los alimenta con triángulos y prohibiciones. OASIS baja el tono: verde menta en lugar de rojo, una frase corta y un coche que se reconoce desde la otra acera.",
+        "en": "Learning to drive is nerve-racking, and most of the category feeds those nerves with triangles and prohibitions. OASIS lowers the volume: mint green instead of red, one short line and a car you recognise from across the street."
       }
     },
     {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "Una marca que quita tensión: OASIS, verde menta y una frase corta. «Sin drama. Con carnet.»",
-        "en": "A brand that takes the tension out: OASIS, mint green and one short line. “Sin drama. Con carnet.” (No drama. Just your licence.)"
-      }
+      "type": "system"
     },
     {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Identidad, coche rotulado, carteles, mupi y redes, material de clase y propuesta web.",
-        "en": "Identity, branded car, posters, street panel and social, course materials and website concept."
-      }
+      "type": "image",
+      "file": "imagenes/autoescuela-oasis-campana-sin-drama-con-carnet-coche.webp",
+      "bleed": true,
+      "keep": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/autoescuela-oasis-logotipo-verde-menta-fondo-oscuro.webp",
+        "imagenes/autoescuela-oasis-versiones-logotipo-paleta-verde-menta.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
+      "bleed": true
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/autoescuela-oasis-cartel-campana.webp",
+        "imagenes/autoescuela-oasis-story-sin-drama.webp",
+        "imagenes/autoescuela-oasis-story-destino.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/autoescuela-oasis-pagina-web-inicio.webp"
+    },
+    {
+      "type": "palette"
     }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  }
+  ]
 }

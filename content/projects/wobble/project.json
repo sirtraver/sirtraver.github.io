@@ -15,8 +15,8 @@
     "es": []
   },
   "intro": {
-    "es": "Propuesta de diseño de producto que convierte el acto de sentarse en una experiencia de equilibrio. WOBBLE explora un asiento de base curva, acompañado por una identidad visual de formas inestables y redondeadas.",
-    "en": "A product design proposal that turns sitting into an experience of balance. WOBBLE explores a curved-base seat, accompanied by a visual identity with rounded, unstable forms."
+    "es": "Diseño de un asiento de base curva y de la marca que lo acompaña.",
+    "en": "Design of a curved-base seat and the brand that goes with it."
   },
   "result": {
     "es": "Una propuesta que conecta forma de producto e identidad visual mediante la misma idea de equilibrio. La presentación permite recorrer el concepto desde la silueta y las vistas hasta su traducción tipográfica.",
@@ -26,46 +26,8 @@
   "archived": true,
   "order": 2,
   "draft": false,
-  "portfolioOrder": 9,
+  "portfolioOrder": 11,
   "tools": [],
-  "caseStudy": [
-    {
-      "title": {
-        "es": "El proyecto",
-        "en": "The project"
-      },
-      "text": {
-        "es": "Un asiento que convierte el acto de sentarse en una experiencia de equilibrio, con una identidad que comparte su forma.",
-        "en": "A seat that turns sitting down into a balancing experience, with an identity that shares its shape."
-      }
-    },
-    {
-      "title": {
-        "es": "La idea",
-        "en": "The idea"
-      },
-      "text": {
-        "es": "Como un tentetieso, la base curva deja que el asiento se incline y recupere su posición. Las letras del nombre también se balancean.",
-        "en": "Like a roly-poly toy, the curved base lets the seat tilt and return to its position. The letters of the name sway too."
-      }
-    },
-    {
-      "title": {
-        "es": "Qué se hizo",
-        "en": "What was made"
-      },
-      "text": {
-        "es": "Forma y vistas del asiento, diagrama de inclinación, logotipo, tipografía Gotham Rounded, paleta turquesa y blanca y gama de colores.",
-        "en": "Seat form and views, a tilt diagram, wordmark, the Gotham Rounded typeface, a turquoise and white palette and a colour range."
-      }
-    }
-  ],
-  "designDetails": [],
-  "paletteNote": {
-    "es": "",
-    "en": ""
-  },
-  "hover": "imagenes/wobble-diseno-visual-07.webp",
   "palette": [
     {
       "name": {
@@ -80,6 +42,54 @@
         "en": "White"
       },
       "hex": "#FFFFFF"
+    }
+  ],
+  "line": {
+    "es": "Un asiento que se tambalea y siempre vuelve a su sitio.",
+    "en": "A seat that wobbles and always comes back."
+  },
+  "theme": {
+    "field": "#28B8BC",
+    "onField": "#0F3638",
+    "ground": "#FFFFFF",
+    "ink": "#0F3638"
+  },
+  "scenes": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "text",
+      "title": {
+        "es": "Sentarse como entretenimiento.",
+        "en": "Sitting as entertainment."
+      },
+      "text": {
+        "es": "WOBBLE parte del tentetieso: una base redonda y un contrapeso dentro hacen que el asiento se incline en cualquier dirección y recupere la posición. Las letras del nombre hacen lo mismo.",
+        "en": "WOBBLE starts from the roly-poly toy: a round base and an inner counterweight let the seat tilt in any direction and right itself. The letters of the name do the same."
+      }
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/wobble-diseno-visual-01.webp",
+        "imagenes/wobble-diseno-visual-04.webp"
+      ]
+    },
+    {
+      "type": "image",
+      "file": "imagenes/wobble-diseno-visual-03.webp"
+    },
+    {
+      "type": "image",
+      "file": "imagenes/wobble-diseno-visual-06.webp"
+    },
+    {
+      "type": "row",
+      "files": [
+        "imagenes/wobble-diseno-visual-07.webp",
+        "imagenes/wobble-diseno-visual-08.webp"
+      ]
     }
   ]
 }

@@ -1,74 +1,68 @@
 [
   {
-    "file": "imagenes/flamenco-urbano-identidad-visual-03.webp",
-    "caption": {
-      "es": "FU, punto y katakana.",
-      "en": "FU, dot and katakana."
-    },
-    "row": "identidad"
-  },
-  {
-    "file": "imagenes/flamenco-urbano-identidad-visual-09.webp",
-    "caption": {
-      "es": "El punto como sistema.",
-      "en": "The dot as a system."
-    },
-    "row": "identidad"
-  },
-  {
     "file": "imagenes/flamenco-urbano-lookbook-estudio-volante.webp",
     "caption": {
-      "es": "El volante.",
-      "en": "The ruffle."
-    },
-    "row": "lookbook"
+      "es": "Lookbook en estudio: el volante",
+      "en": "Studio lookbook: the ruffle"
+    }
   },
   {
     "file": "imagenes/flamenco-urbano-lookbook-harajuku-abanico.webp",
     "caption": {
-      "es": "Harajuku.",
-      "en": "Harajuku."
-    },
-    "row": "lookbook"
+      "es": "Lookbook de noche en Harajuku",
+      "en": "Night lookbook in Harajuku"
+    }
   },
   {
     "file": "imagenes/flamenco-urbano-detalle-gorra-abanico.webp",
     "caption": {
-      "es": "Gorra y abanico.",
-      "en": "Cap and fan."
+      "es": "Gorra y abanico",
+      "en": "Cap and fan"
+    }
+  },
+  {
+    "file": "imagenes/flamenco-urbano-identidad-visual-03.webp",
+    "caption": {
+      "es": "Monograma FU con punto carmín y nombre en katakana",
+      "en": "FU monogram with carmine dot and the name in katakana"
     },
-    "row": "lookbook"
+    "wide": true
+  },
+  {
+    "file": "imagenes/flamenco-urbano-valla-shinjuku-del-tablao-a-la-calle.webp",
+    "caption": {
+      "es": "Valla «Del tablao a la calle» en Shinjuku, de noche",
+      "en": "“Del tablao a la calle” billboard in Shinjuku at night"
+    },
+    "wide": true
   },
   {
     "file": "imagenes/flamenco-urbano-detalle-merchandising.webp",
     "caption": {
-      "es": "Drop 01.",
-      "en": "Drop 01."
-    },
-    "row": "drop"
+      "es": "Las prendas de Drop 01",
+      "en": "The pieces of Drop 01"
+    }
   },
   {
     "file": "imagenes/flamenco-urbano-packaging-etiqueta-bolsa.webp",
     "caption": {
-      "es": "Etiqueta y bolsa.",
-      "en": "Label and bag."
-    },
-    "row": "drop"
+      "es": "Etiqueta y bolsa",
+      "en": "Label and bag"
+    }
   },
   {
     "file": "imagenes/flamenco-urbano-identidad-visual-11.webp",
     "caption": {
-      "es": "El pop-up.",
-      "en": "The pop-up."
+      "es": "El pop-up de Harajuku",
+      "en": "The Harajuku pop-up"
     },
-    "row": "tienda"
+    "wide": true
   },
   {
     "file": "imagenes/flamenco-urbano-pagina-producto-drop-01.webp",
     "caption": {
-      "es": "Página de producto.",
-      "en": "Product page."
-    },
-    "row": "tienda"
+      "es": "Página de producto de Drop 01",
+      "en": "Drop 01 product page"
+    }
   }
 ]

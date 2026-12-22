@@ -2,80 +2,44 @@
   {
     "file": "imagenes/greens-identidad-visual-01.webp",
     "caption": {
-      "es": "Logotipo Greens y símbolo de hoja sobre fondo beige.",
-      "en": "Greens wordmark and leaf symbol on a beige background."
-    },
-    "row": "marca"
+      "es": "Logotipo de Greens",
+      "en": "Greens logo"
+    }
   },
   {
     "file": "imagenes/greens-identidad-visual-08.webp",
     "caption": {
-      "es": "Mascota en forma de vaso de café junto al logotipo Greens.",
-      "en": "Coffee-cup mascot beside the Greens wordmark."
-    },
-    "row": "marca"
-  },
-  {
-    "file": "imagenes/greens-identidad-visual-02.webp",
-    "caption": {
-      "es": "Versiones positiva y negativa del logotipo en verde y beige.",
-      "en": "Positive and negative wordmark variants in green and beige."
-    },
-    "row": "color"
-  },
-  {
-    "file": "imagenes/greens-identidad-visual-07.webp",
-    "caption": {
-      "es": "Versiones monocromas del logotipo en gris y blanco.",
-      "en": "Monochrome wordmark variants in grey and white."
-    },
-    "row": "color"
+      "es": "La mascota de Greens",
+      "en": "The Greens mascot"
+    }
   },
   {
     "file": "imagenes/greens-identidad-visual-10.webp",
     "caption": {
-      "es": "Bolsa de café en grano con el logotipo Greens.",
-      "en": "Coffee bean bag with the Greens wordmark."
-    },
-    "row": "producto"
+      "es": "Bolsa de café en grano",
+      "en": "Coffee bean bag"
+    }
   },
   {
     "file": "imagenes/greens-identidad-visual-11.webp",
     "caption": {
-      "es": "Vaso para llevar con la funda de Greens.",
-      "en": "Takeaway cup with the Greens sleeve."
-    },
-    "row": "producto"
-  },
-  {
-    "file": "imagenes/greens-identidad-visual-13.webp",
-    "caption": {
-      "es": "Bolsa de papel con el logotipo Greens en verde.",
-      "en": "Paper bag with the green Greens wordmark."
-    },
-    "row": "producto"
-  },
-  {
-    "file": "imagenes/greens-identidad-visual-12.webp",
-    "caption": {
-      "es": "Camiseta del equipo con el logotipo Greens.",
-      "en": "Team T-shirt with the Greens wordmark."
-    },
-    "row": "equipo"
+      "es": "Vaso para llevar",
+      "en": "Takeaway cup"
+    }
   },
   {
     "file": "imagenes/greens-identidad-visual-14.webp",
     "caption": {
-      "es": "Cartel con la mascota de Greens en el metro.",
-      "en": "Poster with the Greens mascot in the metro."
-    },
-    "row": "equipo"
+      "es": "Cartel con la mascota",
+      "en": "Poster with the mascot"
+    }
   },
   {
     "file": "imagenes/greens-identidad-visual-15.webp",
     "caption": {
-      "es": "Tarjetas en verde y beige, solo con el logotipo.",
-      "en": "Cards in green and beige, with the wordmark only."
-    }
+      "es": "Tarjetas en verde y beige",
+      "en": "Cards in green and beige"
+    },
+    "wide": true
   }
 ]

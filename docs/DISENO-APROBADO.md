@@ -1,3 +1,7 @@
+# Propuesta en revisión — versión 60 (22 de diciembre de 2026)
+
+Javier pide un rediseño general que mantenga la estructura y eleve las fichas de proyecto. La propuesta está en la rama `rediseno`. **No está aprobada ni publicada:** hasta que Javier la confirme, la referencia aprobada sigue siendo la de abajo.
+
 # Plantilla definitiva — versión 38
 
 ## Revisión de contenido de proyectos — v52

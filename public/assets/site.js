@@ -1,54 +1,26 @@
-// Phones: the two-row header slides away while scrolling down and returns on scroll up.
+// Header: it leaves while reading down and returns when scrolling up. Phones: one button opens the menu.
 (() => {
   const header = document.querySelector('.site-header');
-  const phone = window.matchMedia('(max-width: 700px)');
   if (!header) return;
-  let lastY = window.scrollY;
+  let last = window.scrollY;
   let ticking = false;
-
   const update = () => {
-    const y = window.scrollY;
-    const goingDown = y > lastY + 4;
-    const goingUp = y < lastY - 4;
-    if (!phone.matches || y < 140 || goingUp || header.classList.contains('is-open')) header.classList.remove('is-hidden');
-    else if (goingDown && !header.contains(document.activeElement)) header.classList.add('is-hidden');
-    if (goingDown || goingUp) lastY = y;
     ticking = false;
+    const y = window.scrollY;
+    const open = header.classList.contains('is-open');
+    header.classList.toggle('is-solid', y > 40);
+    if (y < 120 || y < last - 3 || open) header.classList.remove('is-hidden');
+    else if (y > last + 3 && !header.contains(document.activeElement)) header.classList.add('is-hidden');
+    last = y;
   };
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) requestAnimationFrame(update);
-      ticking = true;
-    },
-    { passive: true },
-  );
-  // Keyboard users tabbing into the header always see it.
+  window.addEventListener('scroll', () => { if (!ticking) requestAnimationFrame(update); ticking = true; }, { passive: true });
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-})();
+  update();
 
-// The mobile contact shortcut takes over once the main CTA leaves the screen.
-// Native links and a visible fixed fallback remain available without this API.
-(() => {
-  const fixed = document.querySelector('.mobile-enquiry');
-  const targets = [...document.querySelectorAll('.hero-enquiry, .project-enquiry, .about-actions')];
-  if (!fixed || !targets.length || typeof IntersectionObserver !== 'function') return;
-  const visible = new Set();
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
-    fixed.classList.toggle('is-redundant', visible.size > 0);
-  });
-  targets.forEach((target) => observer.observe(target));
-})();
-
-// Phone menu: one button opens the navigation, languages and contact as a full-screen panel.
-(() => {
-  const header = document.querySelector('.site-header');
-  const toggle = header?.querySelector('.menu-toggle');
+  const toggle = header.querySelector('.menu-toggle');
   const menu = document.getElementById('site-menu');
   if (!toggle || !menu) return;
-  const setOpen = (open, { focus = false } = {}) => {
+  const setOpen = (open, focus = false) => {
     header.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -57,235 +29,144 @@
     else if (focus) toggle.focus();
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && header.classList.contains('is-open')) setOpen(false, { focus: true });
-  });
-  // Leaving the phone layout closes the panel so the desktop header is never covered.
-  window.matchMedia('(max-width: 700px)').addEventListener?.('change', (event) => { if (!event.matches) setOpen(false); });
-  window.addEventListener('pageshow', () => setOpen(false));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && header.classList.contains('is-open')) setOpen(false, true); });
+  window.matchMedia('(max-width: 700px)').addEventListener('change', (event) => { if (!event.matches) setOpen(false); });
+  window.addEventListener('pageshow', () => { if (header.classList.contains('is-open')) setOpen(false); });
 })();
 
-// Scroll reveals: content below the fold fades up once as it enters the viewport.
-// Anything already on screen stays as rendered, so there is no flash on load.
+// Home: silent loops of the spots. They load and play only on screen, stop with one button, and never start
+// for people who ask for less motion or less data (the still cover stays).
 (() => {
-  if (typeof IntersectionObserver !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const items = [...document.querySelectorAll('.project-grid > .project-card, .project-story > div, .project-palette, .project-gallery > figure, .gallery-pair > figure, .gallery-row > figure, .project-result, .project-enquiry, .resume-section')];
+  const loops = [...document.querySelectorAll('.card-loop')];
+  const button = document.querySelector('[data-motion]');
+  if (!loops.length || !button || typeof IntersectionObserver !== 'function') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  let paused = false;
+  const visible = new Set();
+  const play = (video) => {
+    if (!video.src) video.src = video.dataset.src;
+    video.play().then(() => video.classList.add('is-playing'), () => {});
+  };
   const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) { visible.add(target); if (!paused) play(target); } else { visible.delete(target); target.pause(); }
     }
-  }, { rootMargin: '0px 0px -6% 0px' });
-  for (const item of items) {
-    if (item.getBoundingClientRect().top < window.innerHeight) continue;
-    // Siblings that enter together are staggered slightly (pairs, story columns).
-    const index = [...item.parentElement.children].indexOf(item);
-    item.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 80}ms`);
-    item.classList.add('reveal');
-    observer.observe(item);
-  }
-})();
-
-// Own cursor on mouse-driven screens: an arrow with a chip that names what is under it and takes
-// the colour of the project it is over. Decorative: hidden from assistive technology, never shown on
-// touch screens, and the native cursor returns inside dialogs and form fields.
-(() => {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const spanish = document.documentElement.lang === 'es';
-  const words = spanish ? { you: 'Tú', open: 'Abrir', zoom: 'Ampliar' } : { you: 'You', open: 'Open', zoom: 'Zoom' };
-  const cardLabel = document.querySelector('.project-grid[data-cursor-label]')?.dataset.cursorLabel ?? words.open;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const cursor = document.createElement('div');
-  cursor.className = 'site-cursor';
-  cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<div class="site-cursor-body"><svg viewBox="0 0 26 28"><path class="site-cursor-arrow" d="M3 3l6.2 20.5 3.6-8.3 8.6-2.7z"/></svg><span class="site-cursor-chip"><span></span><i></i></span></div>';
-  document.body.append(cursor);
-  const body = cursor.firstChild;
-  const [label, mark] = cursor.querySelector('.site-cursor-chip').children;
-
-  // Dark or light chip text, whichever reads on the project colour.
-  const inkOn = (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#1a1a19' : '#fff';
-  };
-  const describe = (target) => {
-    const card = target.closest?.('.project-card');
-    if (card) return { text: cardLabel, mark: '→', accent: card.style.getPropertyValue('--accent') };
-    const pager = target.closest?.('.project-pager a');
-    if (pager) return { text: words.open, mark: '→', accent: pager.style.getPropertyValue('--accent') };
-    if (target.closest?.('.gallery-zoom')) return { text: words.zoom, mark: '+' };
-    if (target.closest?.('a, button, summary, label, [role="button"]')) return { text: words.open, mark: '↗' };
-    return { text: words.you, mark: '' };
-  };
-
-  let x = 0;
-  let lastX = 0;
-  let tilt = 0;
-  let frame = 0;
-  let state = '';
-  const settle = () => {
-    frame = 0;
-    const lean = Math.max(-10, Math.min(10, (x - lastX) * 0.6));
-    lastX = x;
-    tilt += (lean - tilt) * 0.2;
-    body.style.setProperty('--tilt', `${still.matches ? 0 : tilt.toFixed(2)}deg`);
-    if (Math.abs(tilt) > 0.05) frame = requestAnimationFrame(settle);
-  };
-  let pointY = 0;
-  // Content scrolling under a still mouse changes what the hand is over.
-  window.addEventListener('scroll', () => {
-    if (!cursor.classList.contains('is-on')) return;
-    const target = document.elementFromPoint(x, pointY);
-    if (target) relabel(target);
-  }, { passive: true });
-  window.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    document.documentElement.classList.add('has-cursor');
-    cursor.classList.add('is-on');
-    x = event.clientX;
-    pointY = event.clientY;
-    cursor.style.transform = `translate3d(${event.clientX - 3}px, ${event.clientY - 3}px, 0)`;
-    relabel(event.target);
-    if (!frame) frame = requestAnimationFrame(settle);
-  }, { passive: true });
-  function relabel(target) {
-    const next = describe(target);
-    const key = `${next.text}|${next.mark}|${next.accent ?? ''}`;
-    if (key !== state) {
-      state = key;
-      label.textContent = next.text;
-      mark.textContent = next.mark;
-      if (next.accent) {
-        cursor.style.setProperty('--chip', next.accent);
-        cursor.style.setProperty('--chip-ink', inkOn(next.accent));
-      } else {
-        cursor.style.removeProperty('--chip');
-        cursor.style.removeProperty('--chip-ink');
-      }
-    }
-  }
-  window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
-  window.addEventListener('blur', () => cursor.classList.remove('is-on'));
-  window.addEventListener('pagehide', () => cursor.classList.remove('is-on', 'is-down'));
-})();
-
-// Display type scrambles under the pointer: letters near it turn into coloured symbols for a moment
-// and settle back. The heading keeps its text as an accessible name; letters are split only when a
-// mouse first reaches it, so touch screens and search engines see plain text.
-(() => {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const headings = document.querySelectorAll('.value-hero h1, .project-header h1, .about-copy h1, .project-result p, .project-pager a span');
-  const GLYPHS = '<>*!&%$#@^+=/';
-  // Process inks: cyan, magenta and yellow on every page.
-  const colours = ['#00AEEF', '#EC008C', '#FFE600'];
-
-  const split = (heading) => {
-    const size = parseFloat(getComputedStyle(heading).fontSize);
-    const text = heading.textContent;
-    if (!heading.hasAttribute('aria-label') && /^H\d$/.test(heading.tagName)) heading.setAttribute('aria-label', text.trim());
-    const letters = [];
-    const walk = (node) => {
-      for (const child of [...node.childNodes]) {
-        if (child.nodeType === 1) { walk(child); continue; }
-        if (child.nodeType !== 3) continue;
-        const fragment = document.createDocumentFragment();
-        for (const part of child.textContent.split(/(\s+)/)) {
-          if (!part) continue;
-          if (/^\s+$/.test(part)) { fragment.append(part); continue; }
-          const word = document.createElement('span');
-          word.className = 'scramble-word';
-          for (const char of part) {
-            const letter = document.createElement('span');
-            letter.className = 'scramble-ch';
-            letter.setAttribute('aria-hidden', 'true');
-            letter.textContent = char;
-            word.append(letter);
-            letters.push({ node: letter, char, until: 0 });
-          }
-          fragment.append(word);
-        }
-        child.replaceWith(fragment);
-      }
-    };
-    walk(heading);
-    // Freeze each letter's width (in em, so it follows the fluid type size) before any glyph changes.
-    const widths = letters.map((letter) => letter.node.getBoundingClientRect().width);
-    letters.forEach((letter, index) => { letter.node.style.width = `${(widths[index] / size).toFixed(4)}em`; });
-    return letters;
-  };
-
-  for (const heading of headings) {
-    let letters = null;
-    let pointer = null;
-    let timer = 0;
-    const tick = () => {
-      const now = performance.now();
-      const reach = parseFloat(getComputedStyle(heading).fontSize) * 1.5;
-      let busy = false;
-      for (const letter of letters) {
-        if (pointer) {
-          const box = letter.node.getBoundingClientRect();
-          const distance = Math.hypot(box.left + box.width / 2 - pointer.x, box.top + box.height / 2 - pointer.y);
-          if (distance < reach) letter.until = now + 160 + Math.random() * 260;
-        }
-        if (letter.until > now) {
-          busy = true;
-          letter.node.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          letter.node.style.color = colours[Math.floor(Math.random() * colours.length)];
-        } else if (letter.node.textContent !== letter.char || letter.node.style.color) {
-          letter.node.textContent = letter.char;
-          letter.node.style.color = '';
-        }
-      }
-      if (!busy && !pointer) { clearInterval(timer); timer = 0; }
-    };
-    heading.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      letters ??= split(heading);
-      pointer = { x: event.clientX, y: event.clientY };
-      if (!timer) timer = setInterval(tick, 55);
-    });
-    heading.addEventListener('pointerleave', () => { pointer = null; });
-  }
-})();
-
-// Home: the page background takes a tint of the project under the pointer; without a pointer
-// (touch) or while scrolling, of the card nearest the middle of the screen.
-(() => {
-  const grid = document.querySelector('.project-grid[data-cursor-label]');
-  if (!grid) return;
-  const cards = [...grid.querySelectorAll('.project-card')];
-  const accentOf = (card) => card?.style.getPropertyValue('--accent') || '';
-  const paint = (card) => {
-    const accent = accentOf(card);
-    if (accent) document.body.style.setProperty('--page-tint', accent);
-    else document.body.style.removeProperty('--page-tint');
-  };
-  let hovered = null;
-  let ticking = false;
-  const nearest = () => {
-    const middle = window.innerHeight / 2;
-    let best = null;
-    let bestDistance = Infinity;
-    for (const card of cards) {
-      const box = card.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > window.innerHeight) continue;
-      const distance = Math.abs((box.top + box.bottom) / 2 - middle);
-      if (distance < bestDistance) [best, bestDistance] = [card, distance];
-    }
-    return window.scrollY < 80 ? null : best; // the top of the page stays neutral
-  };
-  const update = () => { ticking = false; paint(hovered ?? nearest()); };
-  window.addEventListener('scroll', () => { if (!ticking) requestAnimationFrame(update); ticking = true; }, { passive: true });
-  grid.addEventListener('pointerover', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    hovered = event.target.closest('.project-card');
-    update();
+  }, { threshold: 0.35 });
+  loops.forEach((video) => observer.observe(video));
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    paused = !paused;
+    button.textContent = paused ? button.dataset.resume : button.dataset.pause;
+    visible.forEach((video) => (paused ? video.pause() : play(video)));
   });
-  grid.addEventListener('pointerleave', () => { hovered = null; update(); });
-  window.addEventListener('pagehide', () => document.body.style.removeProperty('--page-tint'));
+})();
+
+// Live brand systems (src/views/systems.js).
+(() => {
+  let audio;
+  const tone = (frequency, { length = 0.9, type = 'sine', level = 0.14 } = {}) => {
+    try {
+      audio ??= new AudioContext();
+      const now = audio.currentTime;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(level, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(now);
+      oscillator.stop(now + length);
+    } catch { /* sound is optional */ }
+  };
+
+  for (const system of document.querySelectorAll('[data-system]')) {
+    const setters = [...system.querySelectorAll('[data-set]')];
+    const set = (value) => {
+      system.dataset.state = value;
+      setters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.set === value)));
+    };
+    for (const button of setters) {
+      button.addEventListener('click', () => set(button.dataset.set));
+      if (button.hasAttribute('data-hover')) button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') set(button.dataset.set); });
+    }
+    const toggle = system.querySelector('[data-toggle]');
+    toggle?.addEventListener('click', () => {
+      const next = system.dataset.state === '1' ? '0' : '1';
+      system.dataset.state = next;
+      toggle.setAttribute('aria-pressed', String(next === '1'));
+      // The plate drives back in by itself so the piece can be seen again.
+      if (next === '1') setTimeout(() => { system.dataset.state = '0'; toggle.setAttribute('aria-pressed', 'false'); }, 4200);
+    });
+  }
+
+  // solfa: do, re, mi
+  [261.63, 293.66, 329.63].forEach((frequency, i) => document.querySelector(`[data-play="solfa-${i}"]`)?.addEventListener('click', () => { tone(frequency, { length: 1.4, type: 'triangle' }); tone(frequency * 2, { length: 0.8, level: 0.05 }); }));
+
+  // oye: the button sends rings out of the stone
+  document.querySelector('[data-play="oye"]')?.addEventListener('click', (event) => {
+    tone(174.61, { length: 1.6, level: 0.2 });
+    tone(261.63, { length: 1.2, level: 0.09 });
+    for (let i = 0; i < 4; i++) setTimeout(() => {
+      const ring = document.createElement('span');
+      ring.className = 'ring';
+      event.target.before(ring);
+      ring.addEventListener('animationend', () => ring.remove());
+    }, i * 190);
+  });
+
+  // kudake: stamps on paper
+  const paper = document.querySelector('.paper');
+  if (paper) {
+    let count = 0;
+    const stamp = (x, y) => {
+      const mark = document.createElement('i');
+      mark.style.cssText = `left:${x}%;top:${y}%;--turn:${(Math.random() * 28 - 14).toFixed(1)}deg;--mask:url(${paper.dataset.stamp})`;
+      if (++count % 3 === 0) mark.className = 'cobalt';
+      paper.append(mark);
+      if (paper.children.length > 60) paper.firstChild.remove();
+    };
+    const start = [[17, 22], [50, 30], [83, 19], [31, 55], [68, 62], [15, 84], [47, 88], [86, 86]];
+    start.forEach(([x, y]) => stamp(x, y));
+    paper.addEventListener('pointerdown', (event) => {
+      const box = paper.getBoundingClientRect();
+      stamp(((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100);
+      tone(82, { length: 0.16, type: 'triangle', level: 0.3 });
+    });
+    document.querySelector('[data-stamp-one]').addEventListener('click', () => stamp(8 + Math.random() * 84, 10 + Math.random() * 80));
+    document.querySelector('[data-stamp-clear]').addEventListener('click', () => { paper.replaceChildren(); count = 0; });
+  }
+
+  // remilgo: what is left on the plate decides the next box
+  const mishi = document.querySelector('.mishi');
+  if (mishi) {
+    const names = JSON.parse(mishi.dataset.states);
+    const rows = [...mishi.querySelectorAll('.mishi-row')].map((row) => [...row.querySelectorAll('.plate')]);
+    const pots = [...mishi.querySelectorAll('.mishi-pots .pot')];
+    const status = mishi.querySelector('[role="status"]');
+    const update = () => {
+      // Clean plate counts 2, half eaten 1, untouched 0. A recipe the cat mostly refuses is dropped.
+      const scores = rows.map((plates) => plates.reduce((sum, plate) => sum + 2 - plate.dataset.plate, 0));
+      const kept = scores.map((score) => (score > 3 ? score : 0));
+      const base = kept.some(Boolean) ? kept : scores.map(() => 1);
+      const total = base.reduce((a, b) => a + b, 0);
+      const exact = base.map((score) => (score / total) * pots.length);
+      const share = exact.map(Math.floor);
+      while (share.reduce((a, b) => a + b, 0) < pots.length) {
+        const next = exact.map((value, i) => [value - share[i], i]).sort((a, b) => b[0] - a[0])[0][1];
+        share[next] += 1;
+      }
+      const box = share.flatMap((amount, i) => Array(amount).fill(i + 1));
+      pots.forEach((pot, i) => { pot.className = `pot pot-${box[i]}`; pot.textContent = `0${box[i]}`; });
+      const out = share.flatMap((amount, i) => (amount ? [] : [`0${i + 1}`]));
+      status.textContent = out.length ? out.map((n) => mishi.dataset.out.replace('{n}', n)).join(' ') : mishi.dataset.all;
+    };
+    rows.flat().forEach((plate) => plate.addEventListener('click', () => {
+      plate.dataset.plate = (Number(plate.dataset.plate) + 1) % 3;
+      plate.setAttribute('aria-label', `${plate.dataset.label}: ${names[plate.dataset.plate]}`);
+      update();
+    }));
+    update();
+  }
 })();

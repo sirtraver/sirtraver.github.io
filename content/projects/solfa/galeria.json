@@ -1,118 +1,148 @@
 [
- {
-  "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp",
-  "caption": {
-   "es": "Logotipo y color.",
-   "en": "Wordmark and colour."
+  {
+    "file": "imagenes/solfa-ruta-sol.webp",
+    "caption": {
+      "es": "Ruta de identidad «Sol», la elegida",
+      "en": "“Sun” identity route, the chosen one"
+    }
   },
-  "row": "identidad"
- },
- {
-  "file": "imagenes/solfa-packshot-lata-fondo-blanco-tienda.webp",
-  "caption": {
-   "es": "La lata.",
-   "en": "The can."
+  {
+    "file": "imagenes/solfa-ruta-limonar.webp",
+    "caption": {
+      "es": "Ruta de identidad «Limonar», descartada",
+      "en": "“Lemon grove” identity route, discarded"
+    }
   },
-  "row": "producto"
- },
- {
-  "file": "imagenes/solfa-packshot-gama-tres-latas-fondo-blanco.webp",
-  "caption": {
-   "es": "Tres sabores.",
-   "en": "Three flavours."
+  {
+    "file": "imagenes/solfa-ruta-partitura.webp",
+    "caption": {
+      "es": "Ruta de identidad «Partitura», descartada",
+      "en": "“Score” identity route, discarded"
+    }
   },
-  "row": "producto"
- },
- {
-  "file": "imagenes/solfa-banner-do-re-mi-gama.webp",
-  "caption": {
-   "es": "Do, re, mi.",
-   "en": "Do, re, mi."
+  {
+    "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp",
+    "caption": {
+      "es": "Identidad de SOLFA: logotipo con sol, color y tipografía",
+      "en": "SOLFA identity: logo with its sun, colour and type"
+    },
+    "wide": true
   },
-  "lang": "es"
- },
- {
-  "file": "imagenes/solfa-banner-do-re-mi-gama-en.webp",
-  "caption": {
-   "es": "Do, re, mi.",
-   "en": "Do, re, mi."
+  {
+    "file": "imagenes/solfa-banner-do-re-mi-gama.webp",
+    "caption": {
+      "es": "Banner «Do, re, mi»: tres latas en escala",
+      "en": "“Do, re, mi” banner: three cans on a scale"
+    },
+    "lang": "es",
+    "wide": true
   },
-  "lang": "en"
- },
- {
-  "file": "imagenes/solfa-key-visual-sube-el-sol.webp",
-  "caption": {
-   "es": "Key visual.",
-   "en": "Key visual."
+  {
+    "file": "imagenes/solfa-banner-do-re-mi-gama-en.webp",
+    "caption": {
+      "es": "Banner «Do, re, mi»: tres latas en escala",
+      "en": "“Do, re, mi” banner: three cans on a scale"
+    },
+    "lang": "en",
+    "wide": true
   },
-  "row": "campana",
-  "lang": "es"
- },
- {
-  "file": "imagenes/solfa-key-visual-turn-up-the-sun.webp",
-  "caption": {
-   "es": "Key visual.",
-   "en": "Key visual."
+  {
+    "file": "imagenes/solfa-key-visual-sube-el-sol.webp",
+    "caption": {
+      "es": "Key visual «Sube el sol»",
+      "en": "“Turn up the sun” key visual"
+    },
+    "lang": "es"
   },
-  "row": "campana",
-  "lang": "en"
- },
- {
-  "file": "imagenes/solfa-story-sube-el-sol-lata-azotea.webp",
-  "caption": {
-   "es": "Story.",
-   "en": "Story."
+  {
+    "file": "imagenes/solfa-key-visual-turn-up-the-sun.webp",
+    "caption": {
+      "es": "Key visual «Sube el sol»",
+      "en": "“Turn up the sun” key visual"
+    },
+    "lang": "en"
   },
-  "row": "campana",
-  "lang": "es"
- },
- {
-  "file": "imagenes/solfa-story-turn-up-the-sun-rooftop.webp",
-  "caption": {
-   "es": "Story.",
-   "en": "Story."
+  {
+    "file": "imagenes/solfa-story-sube-el-sol-lata-azotea.webp",
+    "caption": {
+      "es": "Story en una azotea",
+      "en": "Rooftop story"
+    },
+    "lang": "es"
   },
-  "row": "campana",
-  "lang": "en"
- },
- {
-  "file": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
-  "caption": {
-   "es": "En la terraza.",
-   "en": "On the terrace."
+  {
+    "file": "imagenes/solfa-story-turn-up-the-sun-rooftop.webp",
+    "caption": {
+      "es": "Story en una azotea",
+      "en": "Rooftop story"
+    },
+    "lang": "en"
   },
-  "row": "campana"
- },
- {
-  "file": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
-  "caption": {
-   "es": "En el paseo.",
-   "en": "On the promenade."
+  {
+    "file": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
+    "caption": {
+      "es": "SOLFA Pomelo en la terraza, con su posavasos",
+      "en": "SOLFA Grapefruit on the terrace, with its coaster"
+    }
   },
-  "lang": "es"
- },
- {
-  "file": "imagenes/solfa-mupis-paseo-maritimo-turn-up-the-sun.webp",
-  "caption": {
-   "es": "En el paseo.",
-   "en": "On the promenade."
+  {
+    "file": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
+    "caption": {
+      "es": "Mupis en el paseo marítimo: el sol sube",
+      "en": "Panels along the seafront: the sun rises"
+    },
+    "lang": "es",
+    "wide": true
   },
-  "lang": "en"
- },
- {
-  "file": "imagenes/solfa-pagina-producto-web-elige-tu-nota.webp",
-  "caption": {
-   "es": "Página de producto.",
-   "en": "Product page."
+  {
+    "file": "imagenes/solfa-mupis-paseo-maritimo-turn-up-the-sun.webp",
+    "caption": {
+      "es": "Mupis en el paseo marítimo: el sol sube",
+      "en": "Panels along the seafront: the sun rises"
+    },
+    "lang": "en",
+    "wide": true
   },
-  "row": "web"
- },
- {
-  "file": "imagenes/solfa-email-banners-display.webp",
-  "caption": {
-   "es": "Email y banners.",
-   "en": "Email and banners."
+  {
+    "file": "imagenes/solfa-pagina-producto-web-elige-tu-nota.webp",
+    "caption": {
+      "es": "Página de producto: elige tu nota",
+      "en": "Product page: pick your note"
+    }
   },
-  "row": "web"
- }
+  {
+    "file": "imagenes/solfa-email-banners-display.webp",
+    "caption": {
+      "es": "Email de lanzamiento y banners",
+      "en": "Launch email and banners"
+    }
+  },
+  {
+    "file": "imagenes/solfa-lata-limon.webp",
+    "caption": {
+      "es": "Lata de SOLFA Limón",
+      "en": "SOLFA Lemon can"
+    }
+  },
+  {
+    "file": "imagenes/solfa-lata-pomelo.webp",
+    "caption": {
+      "es": "Lata de SOLFA Pomelo",
+      "en": "SOLFA Grapefruit can"
+    }
+  },
+  {
+    "file": "imagenes/solfa-lata-mandarina.webp",
+    "caption": {
+      "es": "Lata de SOLFA Mandarina",
+      "en": "SOLFA Tangerine can"
+    }
+  },
+  {
+    "file": "imagenes/solfa-fotograma-spot.webp",
+    "caption": {
+      "es": "Fotograma del spot",
+      "en": "Still from the spot"
+    }
+  }
 ]

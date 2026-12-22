@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const PROJECTS_DIR = fileURLToPath(new URL('../content/projects/', import.meta.url));
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
+const SCENES = ['cover', 'text', 'statement', 'image', 'row', 'split', 'routes', 'voice', 'system', 'spots', 'piece', 'palette'];
 const CATEGORIES = ['Visual identity', 'Visual design'];
 const optionalJson = async (file) => {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); }
@@ -79,12 +80,31 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
     // Optional: an image shown only on the Spanish or English page (e.g. a board with text in that language).
     if (image.lang !== undefined && !['es', 'en'].includes(image.lang)) fail(`${image.file}: lang debe ser "es" o "en"`);
   }
+  // Case study scenes (see content/projects/COMO-ANADIR-PROYECTOS.md): every image they use must be in the gallery.
+  if (data.scenes !== undefined) {
+    if (!Array.isArray(data.scenes) || !data.scenes.length) fail('scenes debe ser una lista de escenas');
+    const known = new Set(images.map((image) => image.file));
+    const check = (ref) => {
+      for (const file of typeof ref === 'string' ? [ref] : [ref?.es, ref?.en]) if (!known.has(file)) fail(`scenes: ${file} no está en galeria.json`);
+    };
+    const bilingualText = (value) => ['en', 'es'].every((lang) => typeof value?.[lang] === 'string' && value[lang]);
+    for (const scene of data.scenes) {
+      if (!SCENES.includes(scene?.type)) fail(`scenes: tipo desconocido ${scene?.type}`);
+      if (scene.file) check(scene.file);
+      (scene.files ?? []).forEach(check);
+      if (scene.type === 'routes') scene.items.forEach((item) => { check(item.file); if (!['name', 'text', 'why'].every((key) => bilingualText(item[key]))) fail('scenes: cada ruta necesita name, text y why en español e inglés'); });
+      for (const key of ['title', 'text']) if (scene[key] !== undefined && !bilingualText(scene[key])) fail(`scenes: ${key} debe estar en español e inglés`);
+    }
+    (data.systemFiles ?? []).forEach(check);
+    if (!bilingualText(data.line)) fail('falta line (frase del proyecto) en español e inglés');
+    for (const key of ['field', 'onField', 'ground', 'ink']) if (!/^#[0-9a-f]{6}$/i.test(data.theme?.[key] ?? '')) fail(`theme.${key} debe ser un color #RRGGBB`);
+  }
   if (data.hover !== undefined && !images.some((image) => image.file === data.hover)) fail('hover debe ser una de las imágenes de la galería');
   // Optional crop of the cover on portfolio cards (CSS object-position, e.g. "50% 85%").
   if (data.coverPosition !== undefined && !/^\d{1,3}% \d{1,3}%$/.test(data.coverPosition)) fail('coverPosition debe tener el formato "50% 85%"');
   // Optional spot: an MP4 in public/video/ (served from sirtraver.com) with a gallery image as poster.
   // One spot (object) or several (list), e.g. a vertical and a horizontal cut.
-  for (const video of data.video === undefined ? [] : [data.video].flat()) {
+  for (const video of [...(data.video === undefined ? [] : [data.video].flat()), ...(data.film ? [data.film] : [])]) {
     if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(video?.src ?? '')) fail('video.src debe ser una ruta como /video/proyecto/spot.mp4');
     if (!images.some((image) => image.file === video.poster)) fail('video.poster debe ser una de las imágenes de la galería');
     if (!['en', 'es'].every(lang => typeof video.caption?.[lang] === 'string')) fail('video.caption debe contener texto en español e inglés');

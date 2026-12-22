@@ -34,7 +34,7 @@ Una imagen con texto en un idioma (por ejemplo una lámina de estrategia) puede 
 
 ## Selección y explicación del proyecto
 
-Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada muestra un número par de tarjetas; los proyectos anteriores (`archived: true`) y cualquier tarjeta que quede fuera pasan a «Ver más proyectos», conservando sus páginas propias.
+Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada los muestra en ese orden, con su color y su logotipo; los proyectos anteriores (`archived: true`) pasan al Archivo y conservan sus páginas propias.
 
 Puedes añadir `caseStudy` con secciones bilingües para explicar el concepto y sus aplicaciones. Se muestra en la página propia:
 
@@ -55,34 +55,60 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 ## Composición de la página del proyecto
 
-**Plantilla v2 (sintética y horizontal).** Las reglas completas están en `_MASTER/PROCESO-MASTER.md` §5.1. Resumen:
-- La portada va en **horizontal 3:2** (2400 × 1600). Es la cabecera del caso y la tarjeta de la home.
-- La intro es una frase. El relato tiene tres bloques de una o dos frases.
-- Solo se muestra la paleta: no hay `designDetails`.
-- La galería tiene entre 10 y 13 imágenes con pies de 1–3 palabras.
+**Plantilla v60 (escenas).** Cada caso ocupa la página con su propio color y se monta con una lista de escenas en `project.json`. Si un proyecto no tiene `scenes`, la web usa la galería y el relato (`caseStudy`) como hasta ahora.
 
-**Filas de galería.** En `galeria.json`, las imágenes **consecutivas** con el mismo `"row"` comparten fila a la misma altura en escritorio; en el móvil se apilan. Así una pieza vertical nunca ocupa una pantalla entera:
+- `"line"`: una frase bilingüe. Es el titular del caso y el texto del muestrario de la portada.
+- `"theme"`: los colores de la página. `field` y `onField` para la apertura; `ground` e `ink` para el cuerpo; `logo`, los colores que admite el logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo. `coverPosition` (opcional) encuadra la portada, p. ej. `"50% 30%"`.
+- El logotipo es una máscara WebP con transparencia en `public/assets/logos/<proyecto>.webp`. Si no existe, la apertura usa el nombre en texto.
 
 ```json
-{ "file": "imagenes/marca-mesa.webp", "row": "redes", "caption": { "es": "En la mesa.", "en": "At the table." } },
-{ "file": "imagenes/marca-post.webp", "row": "redes", "caption": { "es": "Post.", "en": "Post." } },
-{ "file": "imagenes/marca-story.webp", "row": "redes", "caption": { "es": "Story.", "en": "Story." } }
+"scenes": [
+  { "type": "cover" },
+  { "type": "statement", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
+  { "type": "system" },
+  { "type": "split", "file": "imagenes/01.webp", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
+  { "type": "row", "files": ["imagenes/02.webp", "imagenes/03.webp"] },
+  { "type": "image", "file": "imagenes/04.webp", "bleed": true },
+  { "type": "spots" },
+  { "type": "palette" }
+]
 ```
 
-El nombre de la fila es libre (a-z, 0-9, guiones). Lo normal son dos o tres imágenes por fila. Si un proyecto tiene dos spots, se colocan solos en una misma fila. Los valores antiguos `"layout"` no cambian la presentación. Los pies bilingües de `caption` también sirven como texto alternativo.
+| Escena | Para qué sirve |
+| --- | --- |
+| `cover` | Portada a todo el ancho. Detrás se coloca la película del caso, si la hay. |
+| `text`, `statement` | Texto en columna o idea principal en grande. |
+| `image` | Una imagen. `bleed`: a sangre. `keep`: lámina completa, sin recortar. |
+| `row` | De dos a cinco imágenes en fila, a la misma altura. |
+| `split` | Texto e imagen. `stack`: la imagen debajo, a todo el ancho. |
+| `routes` | Rutas exploradas: la elegida y las descartadas, con su porqué. |
+| `voice` | Tono de voz: «Así sí» y «Así no». |
+| `system` | Pieza de marca en vivo del proyecto (`src/views/systems.js`). |
+| `spots`, `piece`, `palette` | Vídeos, pieza interactiva y colores. |
 
-No incluyas las láminas de portada, de texto o de «Gracias» de la presentación en PDF: el título, el relato y los créditos ya están en HTML. Los recortes de detalle se guardan en `imagenes/` como cualquier otra imagen.
+Una imagen que cambia con el idioma se escribe `{ "es": "imagenes/a.webp", "en": "imagenes/a-en.webp" }`. Todas las imágenes de las escenas tienen que estar en `galeria.json`, con su pie bilingüe, que también es el texto alternativo.
 
-En `project.json`:
+**Película del caso.** Para añadir el vídeo que acompaña a un proyecto, guarda el MP4 en `public/video/<proyecto>/` y el póster en `imagenes/`, y añade a `project.json`:
 
-- `"designDetails"` (opcional; en la plantilla v2 va vacío): secciones bilingües con `title` y `text`, igual que `caseStudy`, para desarrollar el diseño formal. Explica qué función cumplen la tipografía, la composición, los recursos gráficos, la imagen o la forma del producto. Nombra fuentes solo cuando estén documentadas. No es necesario usar los mismos apartados en una identidad y en una serie fotográfica.
-- `"paletteNote"` (opcional; en la plantilla v2 va vacío): un texto `{ "es": "...", "en": "..." }` que explica cómo funciona el color; acompaña a las muestras de la paleta.
-- `"palette"`: los colores de la marca como muestras en HTML. `share` (opcional) es el porcentaje de uso y ajusta el ancho de cada muestra:
+```json
+"film": {
+  "src": "/video/remilgo/pelicula.mp4",
+  "poster": "imagenes/remilgo-pelicula.webp",
+  "aspect": "16:9",
+  "date": "2027-01-15",
+  "caption": { "es": "La marca en 30 segundos.", "en": "The brand in 30 seconds." }
+}
+```
+
+Aparece justo después de la portada, a todo el ancho y con controles. `date` es el día de publicación y el póster también tiene que figurar en `galeria.json`.
+
+Otros campos de `project.json`:
+
+- `"palette"`: los colores de la marca. `share` (opcional) es el porcentaje de uso y ajusta el ancho de cada muestra:
   ```json
   "palette": [{ "name": { "es": "Carmín", "en": "Carmine" }, "hex": "#C61F2E", "share": 15 }]
   ```
-- `"hover"`: una imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada, p. ej. `"imagenes/11.webp"`.
-- `"result"`: cierre del caso. En los proyectos conceptuales empieza por «Proyecto conceptual.» / «Concept project.» y explica qué demuestra, sin clientes, cifras ni resultados inventados.
+- `"result"`: cierre del caso. Explica qué demuestra, sin clientes, cifras ni resultados inventados. La etiqueta «Proyecto conceptual» sale sola con `"conceptual": true`.
 
 **Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) puede mostrarse al principio de la galería. Carga al acercarse y solo arranca cuando se pulsa:
 

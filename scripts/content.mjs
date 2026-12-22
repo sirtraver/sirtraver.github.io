@@ -24,6 +24,16 @@ const list = (value) => ({ en: Array.isArray(value?.en) ? value.en.map(String) :
 
 async function readProject(slug, media, projectsDir) {
   const data = await readProjectDefinition(slug, projectsDir);
+  const readVideo = async (video) => ({
+    src: video.src,
+    date: video.date,
+    duration: Math.round(await videoDuration(path.join(ROOT, 'public', video.src))),
+    aspect: video.aspect,
+    row: video.row ?? '',
+    caption: bilingual(video.caption),
+    title: video.title ? bilingual(video.title) : null,
+    poster: media.images[data.images.findIndex(image => image.file === video.poster)],
+  });
 
   return {
     slug,
@@ -51,23 +61,20 @@ async function readProject(slug, media, projectsDir) {
     // Second image that fades in when hovering the portfolio card (a gallery file).
     hover: data.hover ? media.images[data.images.findIndex(image => image.file === data.hover)] ?? null : null,
     // Optional spot shown before the gallery (MP4 from public/video/, poster from the gallery).
-    videos: await Promise.all((data.video === undefined ? [] : [data.video].flat()).map(async (video) => ({
-      src: video.src,
-      date: video.date,
-      duration: Math.round(await videoDuration(path.join(ROOT, 'public', video.src))),
-      aspect: video.aspect,
-      row: video.row ?? '',
-      caption: bilingual(video.caption),
-      title: video.title ? bilingual(video.title) : null,
-      poster: media.images[data.images.findIndex(image => image.file === video.poster)],
-    }))),
+    videos: await Promise.all((data.video === undefined ? [] : [data.video].flat()).map(readVideo)),
+    // The project film (a showreel of the whole case): shown right after the cover.
+    film: data.film ? await readVideo(data.film) : null,
+    line: bilingual(data.line),
+    theme: data.theme ?? null,
+    scenes: data.scenes ?? [],
+    systemFiles: data.systemFiles ?? [],
     // Optional interactive piece, shown before the spots and the gallery.
     piece: data.piece ? { src: data.piece.src, date: data.piece.date, title: bilingual(data.piece.title), caption: bilingual(data.piece.caption) } : null,
     coverPosition: data.coverPosition ? String(data.coverPosition) : '',
     featured: data.featured === true,
     archived: data.archived === true,
     cover: media.cover,
-    images: data.images.map((image, index) => ({ ...media.images[index], caption: bilingual(image.caption), layout: image.layout ?? '', lang: image.lang ?? '', row: image.row ?? '' })),
+    images: data.images.map((image, index) => ({ ...media.images[index], file: image.file, caption: bilingual(image.caption), layout: image.layout ?? '', lang: image.lang ?? '', row: image.row ?? '' })),
   };
 }
 

@@ -63,9 +63,8 @@
 @media (max-width: 900px) { .index-body { grid-template-columns: minmax(0, 1fr); } .index-shots { display: none; } }
 @media (max-width: 700px) {
   .home-main { --gut: 16px; }
-  .gallery-track { --w: calc(100cqw - 48px); gap: 10px; }
+  .gallery-track { --w: calc(100cqw - 40px); gap: 10px; }
   .slide-media, .home-main .project-grid .project-card[data-project] .card-media, .home-closing { border-radius: 16px; }
-  .slide-media { aspect-ratio: 4 / 5; }
   .slide h2 { margin-top: 16px; }
   .slide p { min-height: 2.8em; }
   .home-main .project-grid { grid-template-columns: minmax(0, 1fr); }

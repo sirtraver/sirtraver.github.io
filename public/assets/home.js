@@ -22,9 +22,9 @@
 
   const films = slides.map((slide) => {
     const film = slide.querySelector('video');
-    const source = film && (phone ? film.dataset.upright : window.devicePixelRatio > 1 ? film.dataset.src : film.dataset.light);
+    const source = film && (phone || window.devicePixelRatio <= 1 ? film.dataset.light : film.dataset.src);
     if (!source || saving) return null;
-    const whole = film.dataset.whole === 'all' || (film.dataset.whole === 'wide' && !phone);
+    const whole = film.hasAttribute('data-whole');
     film.loop = !whole;
     film.addEventListener('playing', () => film.classList.add('is-playing'));
     return { film, source, whole };
@@ -77,7 +77,7 @@
   pause.addEventListener('click', () => set(!playing));
   track.addEventListener('pointerdown', () => { held = true; });
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { held = false; });
-  track.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) { go(slides.indexOf(event.target.closest('[data-slide]'))); set(false); } });
+  track.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible') && !event.target.hasAttribute('data-returned')) { go(slides.indexOf(event.target.closest('[data-slide]'))); set(false); } });
   // A slide at the edge comes to the middle first; the one in the middle opens its project.
   slides.forEach((slide, i) => slide.addEventListener('click', (event) => { if (i !== at) { event.preventDefault(); go(i); } }));
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.3 }).observe(gallery);

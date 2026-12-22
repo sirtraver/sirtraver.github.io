@@ -69,7 +69,6 @@ async function readProject(slug, media, projectsDir) {
     film: data.film ? {
       src: data.film.src,
       small: data.film.small ?? '',
-      vertical: data.film.vertical ?? '',
       poster: data.film.poster,
       date: data.film.date,
       duration: Math.round(await videoDuration(path.join(ROOT, 'public', data.film.src))),

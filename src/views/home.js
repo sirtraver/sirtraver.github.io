@@ -40,7 +40,7 @@ const LOOPS = new Set(['oye', 'brasa', 'colorsplash', 'solfa', 'kudake']);
 export function projectCard(project, lang, { priority = false } = {}) {
   const name = projectName(project, lang);
   const sizes = CARD_SIZES;
-  const hover = project.hover ? html`<div class="card-hover" aria-hidden="true">${picture(project.hover, { alt: '', sizes })}${LOOPS.has(project.slug) ? html`<video class="card-loop" muted loop playsinline preload="none" tabindex="-1" data-src="${assetUrl(`/video/loops/${project.slug}.mp4`)}"></video>` : ''}</div>` : '';
+  const hover = project.hover ? html`<div class="card-hover" aria-hidden="true">${picture(project.hover, { alt: '', sizes })}${LOOPS.has(project.slug) ? html`<video class="card-loop" muted loop playsinline preload="none" data-src="${assetUrl(`/video/loops/${project.slug}.mp4`)}"></video>` : ''}</div>` : '';
   return html`<a class="project-card" href="${projectPath(project, lang)}" data-project="${project.slug}"${accentStyle(project) ? html` style="${accentStyle(project)}"` : ''}><div class="card-media" style="${coverTransition(project)}${project.coverPosition ? `;--cover-position:${project.coverPosition}` : ''}">${picture(project.cover, { alt: name, sizes, priority })}${hover}</div><div class="card-caption"><h3>${name}</h3><span class="card-year">${project.year}</span></div><p class="card-line">${project.line?.[lang] || project.intro[lang]}</p><p class="card-kind">${cardKind(project, lang)}</p></a>`;
 }
 
@@ -89,25 +89,20 @@ function schema(lang, projects) {
 }
 
 // The opening gallery: one project at a time, large, with the next one showing at the edge.
-const SPOTS = new Set(['brasa', 'oye']); // short silent loops, for a project (or a phone) without its film
+const SPOTS = new Set(['oye']); // short silent loops, for a project without its film yet (public/video/loops/, -m on phones)
 
-/**
- * The film of a slide. A project with a showreel (project.json → film) plays it whole; otherwise, its short loop.
- * On phones the slide is upright and would cut the titles of a horizontal film: they get the vertical cut or the loop.
- */
+/** The film of a slide: the project's showreel (project.json → film), whole; otherwise, its short loop. */
 function slideVideo({ slug, film }) {
-  const loop = (cut = '') => (SPOTS.has(slug) ? assetUrl(`/video/loops/${slug}${cut}.mp4`) : '');
-  const wide = film ? assetUrl(film.src) : loop();
-  const light = film?.small ? assetUrl(film.small) : wide;
-  const upright = film?.vertical ? assetUrl(film.vertical) : loop('-m');
-  if (!wide && !upright) return '';
-  return html`<video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="${wide}" data-light="${light}" data-upright="${upright}"${film ? html` data-whole="${film.vertical ? 'all' : 'wide'}"` : ''}></video>`;
+  if (!film && !SPOTS.has(slug)) return '';
+  const full = film ? film.src : `/video/loops/${slug}.mp4`;
+  const light = film ? film.small || film.src : `/video/loops/${slug}-m.mp4`;
+  return html`<video muted playsinline preload="none" aria-hidden="true" data-src="${assetUrl(full)}" data-light="${assetUrl(light)}"${film ? ' data-whole' : ''}></video>`;
 }
 
 function gallery(projects, lang, t) {
   const slide = (p, i) => {
     const name = projectName(p, lang);
-    return html`<li class="slide" data-slide><a href="${projectPath(p, lang)}"><div class="slide-media"${p.coverPosition ? html` style="--cover-position:${p.coverPosition}"` : ''}>${picture(p.cover, { alt: name, sizes: '(max-width: 700px) 88vw, 1180px', priority: i === 0 })}${slideVideo(p)}</div><h2>${name}</h2><p>${p.line[lang] || p.intro[lang]}</p></a></li>`;
+    return html`<li class="slide" data-slide><a href="${projectPath(p, lang)}"><div class="slide-media"${p.coverPosition ? html` style="--cover-position:${p.coverPosition}"` : ''}>${picture(p.cover, { alt: name, sizes: '(max-width: 700px) 92vw, 1180px', priority: i === 0 })}${slideVideo(p)}</div><h2>${name}</h2><p>${p.line[lang] || p.intro[lang]}</p></a></li>`;
   };
   return html`<section class="gallery" aria-label="${t.galleryLabel}" data-gallery>
 <ul class="gallery-track">${projects.map(slide)}</ul>

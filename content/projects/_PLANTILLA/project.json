@@ -76,7 +76,6 @@
   "film": {
     "src": "/video/NOMBRE/proyecto.mp4",
     "small": "/video/NOMBRE/proyecto-720.mp4",
-    "vertical": "/video/NOMBRE/proyecto-vertical.mp4",
     "poster": "/video/NOMBRE/proyecto-poster.jpg",
     "date": "",
     "caption": {

@@ -63,7 +63,6 @@ Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, camp
 "film": {
   "src": "/video/remilgo/proyecto.mp4",
   "small": "/video/remilgo/proyecto-720.mp4",
-  "vertical": "/video/remilgo/proyecto-vertical.mp4",
   "poster": "/video/remilgo/proyecto-poster.jpg",
   "date": "2027-01-15",
   "caption": { "es": "Vídeo de proyecto · 36 s", "en": "Project film · 36 s" },
@@ -73,7 +72,6 @@ Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, camp
 
 - `src`: MP4 horizontal 16:9. Ocupa la cabecera de la ficha y, si el proyecto está en el carrusel de la portada (`FEATURED`, en `src/projects.js`), también su diapositiva. No hay que tocar nada más.
 - `small` (opcional): la misma pieza a 720p, para móvil y pantallas normales.
-- `vertical` (opcional): versión 9:16. En el móvil, el carrusel es vertical (4:5) y recorta un vídeo horizontal; sin esta versión enseña la portada del proyecto (o su bucle, si está en `SPOTS`). Se ve la franja central: deja libre un 15 % arriba y abajo.
 - Arranca solo y sin sonido. En la ficha tiene botones para pausar y para oírlo. En el carrusel va siempre en silencio y, al terminar, pasa al siguiente proyecto.
 - Mientras no haya vídeo, la portada ocupa ese espacio en la ficha.
 

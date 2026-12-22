@@ -16,9 +16,9 @@ Una serie fotográfica (Gigantes) lleva solo reel o portada, «La serie» con to
 
 ### 1. Reel
 - [ ] **Vídeo horizontal** 1920×1080, H.264, 30-40 s, con sonido. Versión web de unos 10 MB y otra a 720p.
-- [ ] **Vídeo vertical** 1080×1920, con lo importante lejos del 15 % superior e inferior. Se usa en el carrusel del móvil.
+- [ ] Opcional: versión vertical 1080×1920 para redes. La web no la usa: el carrusel también es horizontal en el móvil.
 - [ ] **Póster** del vídeo, 1920×1080, JPG.
-- [ ] **Portada** 3072×2048 (3:2): la pieza que mejor resume el proyecto. Se recorta a 16:9, 4:3 y 4:5, así que el motivo va centrado y con aire.
+- [ ] **Portada** 3072×2048 (3:2): la pieza que mejor resume el proyecto. Se recorta a 16:9 y 4:3, así que el motivo va centrado y con aire.
 - [ ] **Una frase** de 12 palabras como máximo: qué es y qué la hace distinta.
 
 ### 2. Identidad

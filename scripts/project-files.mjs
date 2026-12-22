@@ -113,10 +113,10 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
     if (video.row !== undefined && !/^[a-z0-9-]{1,30}$/.test(video.row)) fail('video.row debe ser un nombre corto (a-z, 0-9, -) que comparta fila con imágenes de la galería');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(video.date ?? '')) fail('video.date debe ser la fecha de publicación del spot (AAAA-MM-DD)');
   }
-  // Optional project film in the hero: horizontal 16:9 MP4 (plus a light one and a vertical one for phones) in public/video/.
+  // Optional project film in the hero: horizontal 16:9 MP4 (and a light one for phones) in public/video/.
   if (data.film !== undefined) {
     const film = data.film ?? {};
-    for (const field of ['src', 'small', 'vertical'].filter((key) => key === 'src' || film[key] !== undefined)) if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(film[field] ?? '')) fail(`film.${field} debe ser una ruta como /video/proyecto/proyecto.mp4`);
+    for (const field of ['src', 'small'].filter((key) => key === 'src' || film[key] !== undefined)) if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(film[field] ?? '')) fail(`film.${field} debe ser una ruta como /video/proyecto/proyecto.mp4`);
     if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(film.poster ?? '')) fail('film.poster debe ser una ruta como /video/proyecto/proyecto-poster.jpg');
     if (!['caption', 'alt'].every(field => ['en', 'es'].every(lang => typeof film[field]?.[lang] === 'string' && film[field][lang]))) fail('film debe contener caption y alt en español e inglés');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(film.date ?? '')) fail('film.date debe tener el formato AAAA-MM-DD');

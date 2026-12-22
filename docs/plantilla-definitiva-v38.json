@@ -1,12 +1,12 @@
 {
-  "version": "v66 — REMILGO sale del portfolio y tipografias de KUDAKE y Flamenco Urbano, a peticion de Javier",
+  "version": "v67 — Carrusel horizontal en movil y sin reborde al cerrar, a peticion de Javier",
   "commit": "see git log",
   "visualFiles": {
     "public/assets/site.css": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
     "public/assets/site.js": "e02d8ac20c7f77a7645505b4714784c4c6853c8a19ec6571bd75d06c1e7104d5",
-    "public/assets/home.css": "ec59d957952ae0f1691433332986c0d99fb36f852de0f06e3a86d7ee46ff53e8",
-    "public/assets/home.js": "a2d6c58bad750f9c25f7bd69caf6e7cd0987b0766572e51c02fb43ef956c04d4"
+    "public/assets/home.css": "d8037ab600229c3ef316be2fc551ce638369f131922bd76e7829eb29d173e55b",
+    "public/assets/home.js": "3dcbeb649f9903358083f4ee46c538377352ff5bc4e8b18602c401e8fa471d10"
   }
 }

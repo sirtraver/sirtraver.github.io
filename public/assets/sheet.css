@@ -10,6 +10,7 @@
 .sheet-close { position: absolute; top: calc(var(--edge) + 16px); right: calc(var(--edge) + 16px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.72); color: #fff; cursor: pointer; transition: background-color 0.2s; }
 .sheet-close:hover { background: #000; }
 .sheet-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
+[data-returned="pointer"]:focus-visible { outline: none !important; }
 .sheet-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (max-width: 700px) { .sheet { --edge: 0px; } }
 

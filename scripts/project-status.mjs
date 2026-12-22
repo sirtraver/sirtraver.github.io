@@ -8,8 +8,7 @@ const live = readFileSync(new URL('../src/views/systems.js', import.meta.url), '
 const pictures = (rows = []) => rows.flat().length;
 
 export const PIECES = [
-  ['vídeo horizontal', (p) => p.film || p.piece], // an interactive piece takes its place
-  ['vídeo vertical', (p) => p.film?.vertical],
+  ['vídeo de proyecto', (p) => p.film || p.piece], // an interactive piece takes its place
   ['logotipo recortado', (p, slug) => hasLogo(slug)],
   ['2 versiones de logotipo', (p) => p.template.logo?.length >= 3],
   ['3 colores o más', (p) => p.palette?.length >= 3],

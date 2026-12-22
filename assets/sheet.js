@@ -57,6 +57,7 @@
   document.body.append(dialog);
 
   let opener; // the link that was pressed
+  let byKeyboard = false; // how it was opened: only then the card shows its focus ring on closing
   let home; // title of the page underneath
   let busy = false;
   const announce = (open) => document.dispatchEvent(new CustomEvent('sirtraver:sheet', { detail: open }));
@@ -92,8 +93,9 @@
     dialog.setAttribute('aria-label', copy.querySelector('h1')?.textContent ?? title);
     return copy;
   };
-  async function open(link) {
+  async function open(link, keyboard) {
     if (busy) return;
+    byKeyboard = keyboard;
     busy = true;
     const href = link.getAttribute('href');
     try {
@@ -130,6 +132,13 @@
     if (!dialog.open || busy) return;
     busy = true;
     scroller.querySelectorAll('video').forEach((video) => video.pause());
+    // Focus goes back to the card (the browser does it as the sheet closes). The gallery ignores that focus, and the card
+    // draws no ring if it was opened with a mouse or a finger.
+    const card = opener;
+    if (card) {
+      card.dataset.returned = byKeyboard ? 'keyboard' : 'pointer';
+      card.addEventListener('blur', () => delete card.dataset.returned, { once: true });
+    }
     await morph(mediaOf(opener), () => {
       document.documentElement.classList.remove('has-sheet');
       dialog.close();
@@ -152,7 +161,7 @@
     const link = target(event);
     if (!link) return;
     if (dialog.contains(link)) { event.preventDefault(); next(link.getAttribute('href')); }
-    else if (main.contains(link)) { event.preventDefault(); open(link); }
+    else if (main.contains(link)) { event.preventDefault(); open(link, event.detail === 0); }
   });
   main.addEventListener('pointerover', (event) => { const link = target(event); if (link && event.pointerType === 'mouse') load(link.getAttribute('href')).catch(() => {}); });
   closeButton.addEventListener('click', close);

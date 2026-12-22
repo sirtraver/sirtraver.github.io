@@ -33,7 +33,7 @@ body:has(.case-main) .site-header { background: color-mix(in srgb, var(--paper) 
 
 /* ---------- Panels: plain sections, one after another, with the page's normal scroll ---------- */
 
-.panel { --soft: color-mix(in srgb, var(--ink) 76%, var(--ground)); --hair: color-mix(in srgb, var(--ink) 22%, var(--ground)); position: relative; background: var(--ground); color: var(--ink); }
+.panel { --soft: color-mix(in srgb, var(--ink) 76%, var(--ground)); --hair: color-mix(in srgb, var(--ink) 22%, var(--ground)); position: relative; overflow: clip; background: var(--ground); color: var(--ink); }
 .panel--field { background: var(--field); color: var(--on-field); }
 .panel--group > .panel-in, .panel--image:not(.panel--bleed) > .panel-in, .panel--row > .panel-in, .panel--split > .panel-in, .panel--spots > .panel-in, .panel--voice > .panel-in, .panel--text > .panel-in { display: grid; gap: clamp(28px, 3vw, 48px); padding-block: var(--space); }
 

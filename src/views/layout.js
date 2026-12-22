@@ -1,5 +1,4 @@
 // Document shell shared by all pages: <head> metadata, header, footer.
-import { ARTICLES_PAGE } from '../articles.js';
 import { sirtraverLogo } from '../brand.js';
 import { CANONICAL_HOST, ORIGIN, SHARE_IMAGE, SITE_VERIFICATION } from '../config.js';
 import { CONTACT_PAGE, CONTENT, LANGUAGES, PAGES } from '../content.js';
@@ -18,8 +17,8 @@ function header(lang, page, alternates) {
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open="${menuLabel[lang].open}" data-close="${menuLabel[lang].close}">${menuLabel[lang].open}</button>
   <div class="site-menu" id="site-menu">
   <nav aria-label="${t.mainNavLabel}">
-    ${[['home', PAGES.home], ['resources', PAGES.resources], ['articles', ARTICLES_PAGE], ['about', PAGES.about]].map(
-      ([key, paths]) => html`<a href="${paths[lang]}"${key === page || (key === 'articles' && page === 'article') ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`,
+    ${[['home', PAGES.home], ['resources', PAGES.resources], ['about', PAGES.about]].map(
+      ([key, paths]) => html`<a href="${paths[lang]}"${key === page || (key === 'about' && (page === 'articles' || page === 'article')) ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`,
     )}
   </nav>
   <div class="language-links" role="group" aria-label="${t.languageLabel}">

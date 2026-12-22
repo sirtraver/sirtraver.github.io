@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { test } from 'node:test';
-import { activeProjects, allProjects, archivedProjects, findProject, homeProjects } from '../src/projects.js';
+import { FEATURED, activeProjects, allProjects, archivedProjects, findProject } from '../src/projects.js';
 import { ORIGIN, get, offline, withFetch } from './helpers.mjs';
 import { contentHash } from '../src/generated/content.js';
 
@@ -44,18 +44,18 @@ test('each gallery follows its own project folder definition', async () => {
   }
 });
 
-test('home: gallery, grid and index together show every project once in each place it belongs', async () => {
+test('home: a gallery with a selection, then every project in one grid, newest first', async () => {
   await withFetch(offline, async () => {
     for (const [path, prefix] of [['/', ''], ['/es/', '/es']]) {
       const html = await (await get(path)).text();
       const links = (part) => [...part.matchAll(/<a[^>]* href="([^"]*\/projects\/([^/"]+)\/)"/g)].map(([, href, slug]) => { assert.equal(href, `${prefix}/projects/${slug}/`); return slug; });
       const gallery = links(html.match(/<section class="gallery"[\s\S]*?<\/section>/)[0]);
       const grid = links(html.match(/<section class="project-grid"[\s\S]*?<\/section>/)[0]);
-      const index = links(html.match(/<section class="index"[\s\S]*?<\/section>/)[0]);
-      assert.deepEqual(gallery, ['brasa', 'oye', 'solfa']);
-      assert.deepEqual([...gallery, ...grid].sort(), homeProjects.map((p) => p.slug).sort(), 'no selected project is missing or repeated');
-      assert.equal(grid.length % 2, 0, 'two columns: no card left alone');
-      assert.deepEqual([...index].sort(), allProjects.map((p) => p.slug).sort(), 'the index lists everything, archive included');
+      assert.deepEqual(gallery, FEATURED);
+      assert.deepEqual(grid, allProjects.map((p) => p.slug), 'the grid shows everything');
+      const dates = grid.map((slug) => findProject(slug).date);
+      assert.deepEqual(dates, [...dates].sort().reverse(), 'newest first');
+      assert.ok(!html.includes('class="index"') && !html.includes('/blog/'), 'no second list, and nothing but portfolio');
       assert.ok(html.includes('class="gallery-pause"'), 'the moving gallery can be paused');
       assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1, 'only the first picture is high priority');
       assert.equal((html.match(/<video/g) || []).length, (html.match(/preload="none"/g) || []).length, 'videos load only when they play');
@@ -191,18 +191,29 @@ test('the three PDF projects are labelled as concepts on cards, pages and viewer
   }
 });
 
-test('earlier projects live in the archive with their own pages; the retired one redirects there', async () => {
+test('earlier projects keep their own pages; the old archive and the retired one lead home', async () => {
   assert.deepEqual(archivedProjects.map((p) => p.slug).sort(), ['gigantes', 'greens', 'more', 'wobble']);
   for (const p of archivedProjects) assert.ok(!p.tools.includes('ChatGPT') || p.year >= 2023, `${p.slug}: no anachronistic tools`);
-  for (const prefix of ['', '/es']) {
-    const response = await get(`${prefix}/archive/`);
-    assert.equal(response.status, 200);
-    const html = await response.text();
-    for (const p of archivedProjects) assert.ok(html.includes(`data-project="${p.slug}"`), p.slug);
-    const retired = await get(`${prefix}/projects/type-in-motion/`);
-    assert.equal(retired.status, 301);
-    assert.equal(retired.headers.get('Location'), `${ORIGIN}${prefix}/archive/`);
+  for (const prefix of ['', '/es']) for (const old of ['/archive/', '/projects/type-in-motion/']) {
+    const response = await get(prefix + old);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('Location'), `${ORIGIN}${prefix}/`);
   }
+});
+
+test('search: every project says what it is in its title and what its cover shows', async () => {
+  const titles = new Set();
+  for (const p of allProjects) for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
+    assert.ok(p.seo[lang] && p.coverAlt[lang].length > 30, p.slug);
+    const html = await (await get(`${prefix}/projects/${p.slug}/`)).text();
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    assert.ok(title.includes(p.seo[lang]) && title.length <= 80, title);
+    assert.ok(html.includes(`alt="${p.coverAlt[lang]}"`) || p.piece || p.template.series, `${p.slug}: cover described`);
+    titles.add(title);
+    for (const [, date] of html.matchAll(/"uploadDate":"([^"]+)"/g)) assert.match(date, /T00:00:00\+01:00$/);
+    if (p.film) for (const url of [p.film.src, p.film.poster]) assert.ok(html.includes(`"${url}"`) && html.includes(`${ORIGIN}${url}"`), 'one address per file');
+  }
+  assert.equal(titles.size, allProjects.length * 2);
 });
 
 test('Gigantes is a photo series: every picture, in colour', () => {
@@ -211,9 +222,9 @@ test('Gigantes is a photo series: every picture, in colour', () => {
   assert.equal(project.template.series.flat().length, 24);
 });
 
-test('projects open over the portfolio from the home and the archive, and stay plain links', async () => {
+test('projects open over the portfolio from the home, and stay plain links', async () => {
   await withFetch(offline, async () => {
-    for (const path of ['/', '/es/', '/archive/', '/es/archive/']) {
+    for (const path of ['/', '/es/']) {
       const html = await (await get(path)).text();
       assert.ok(html.includes('/assets/sheet.js') && html.includes('/assets/sheet.css'), path);
       assert.match(html, /<a class="project-card" href="\/(?:es\/)?projects\//, 'without JavaScript the card is a link');

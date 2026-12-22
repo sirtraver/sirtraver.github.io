@@ -20,6 +20,7 @@ Una serie fotográfica (Gigantes) lleva solo reel o portada, «La serie» con to
 - [ ] **Póster** del vídeo, 1920×1080, JPG.
 - [ ] **Portada** 3072×2048 (3:2): la pieza que mejor resume el proyecto. Se recorta a 16:9 y 4:3, así que el motivo va centrado y con aire.
 - [ ] **Una frase** de 12 palabras como máximo: qué es y qué la hace distinta.
+- [ ] **Para Google:** qué es en 3-6 palabras (`seo`) y una frase que describa la portada (`coverAlt`).
 
 ### 2. Identidad
 - [ ] **Logotipo** recortado, en vector o PNG con transparencia de 1500 px.

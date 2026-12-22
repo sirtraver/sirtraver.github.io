@@ -1,6 +1,8 @@
 {
   "name": "COLORSPLASH",
   "date": "2026-10-21",
+  "seo": {"es": "identidad y packaging de pintura", "en": "paint branding and packaging"},
+  "coverAlt": {"es": "Cuatro botes de pintura COLORSPLASH, amarillo, cian, magenta y negro, sobre bloques de piedra", "en": "Four COLORSPLASH paint tins, yellow, cyan, magenta and black, on stone blocks"},
   "order": 1,
   "intro": {
     "es": "Identidad, packaging y lanzamiento para una marca de pintura inventada en cuatro colores.",

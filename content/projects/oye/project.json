@@ -1,6 +1,8 @@
 {
   "name": "OYE",
   "date": "2026-11-12",
+  "seo": {"es": "diseño y campaña de un altavoz portátil", "en": "design and campaign for a portable speaker"},
+  "coverAlt": {"es": "Altavoces portátiles OYE con forma de piedra, en gris, negro y arena, sobre bloques de travertino", "en": "Pebble-shaped OYE portable speakers in grey, black and sand, on travertine blocks"},
   "order": 0,
   "category": "Visual design",
   "conceptual": true,

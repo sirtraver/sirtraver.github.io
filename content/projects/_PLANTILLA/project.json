@@ -3,6 +3,8 @@
   "nameEs": "",
   "category": "Visual identity",
   "date": "",
+  "seo": {"es": "qué es, en 3-6 palabras, para el título en Google (identidad y packaging de pintura)", "en": "what it is, in 3-6 words"},
+  "coverAlt": {"es": "lo que se ve en la portada, en una frase", "en": "what the cover shows, in one sentence"},
   "draft": true,
   "conceptual": false,
   "intro": {

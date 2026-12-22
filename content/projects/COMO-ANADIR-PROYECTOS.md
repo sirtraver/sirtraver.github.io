@@ -34,7 +34,9 @@ Una imagen con texto en un idioma (por ejemplo una lámina de estrategia) puede 
 
 ## Selección y explicación del proyecto
 
-Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada los muestra en ese orden, a dos columnas; los proyectos anteriores (`archived: true`) pasan al Archivo y conservan sus páginas propias.
+La portada muestra todos los proyectos en una cuadrícula, del más reciente al más antiguo según `date`. `portfolioOrder` solo desempata los del mismo día. Si el total es impar, el último ocupa todo el ancho. Los del carrusel se eligen en `FEATURED` (`src/projects.js`). `archived: true` marca los trabajos anteriores.
+
+**Para Google.** `seo` dice qué es el proyecto en 3-6 palabras: completa el título de la página («BRASA: branding y packaging de salsas picantes | Javier Traver», 80 caracteres como máximo). `coverAlt` describe en una frase lo que se ve en la portada; es el texto que lee Google Imágenes. Los dos, en español e inglés.
 
 `caseStudy` son los tres textos de la ficha técnica, al final de la página (45 palabras cada uno como máximo):
 

@@ -1,23 +1,23 @@
 {
-  "version": "v67 — Carrusel horizontal en movil y sin reborde al cerrar, a peticion de Javier",
+  "version": "v68 — Portada simplificada, contacto y blog en Sobre mi, titulos y textos para buscadores; pendiente de visto bueno",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "8c4a4d003cdfc43fe2ab4061fa013c343e5c534f6c0328556f09994c08a543bf",
-    "/es/": "762d48100cc08d3d70c9fd5208afbfa469085944b1f2567dfcb3277413ed0793",
-    "/about/": "3d3435af4795f723529686c803c13d5868341ae91398bf0e53eee0a7761f5803",
-    "/es/about/": "b9488ad5b1c9ba40dff2b0fc1ec5fd4fadbc2dab39ae002e07001189085f8b8a",
-    "/resources/": "bfdbc8d4bcb614eec43a3c9e98f9c308a99289f6d2cdb520a2ae611afaa67ec1",
-    "/es/resources/": "59de9dadec3572bb85bc1f7a18319e06be6a5a32813ee42d7cf640f696c7e192"
+    "/": "17037c47522a330b142cebc5e9b76b4e7de9dff264c1a368fc43d8a4891a0656",
+    "/es/": "eeed25da3ec1847ec5f52c9b58cb38059c5a81561aff3a2fe8a0e67f9b6d6ca3",
+    "/about/": "1e729c421ed1f60c6fcf003d5bfde7afebecbf85904fca2d88223ababa9089db",
+    "/es/about/": "d9005e81d1f376555cb75caf2a525847f2f72a416bb37d022a802702712ef55f",
+    "/resources/": "691db99e6fdadff9f6c1d532d04e0775ae02d8d33ae8b9e1ac780c4a8b7b4101",
+    "/es/resources/": "a6fc310721bb4aae5c6967c7c3f76c90e6e0574a23f2408cb051a12d2b6bfcd9"
   },
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "8c4a4d003cdfc43fe2ab4061fa013c343e5c534f6c0328556f09994c08a543bf",
-    "/es/": "762d48100cc08d3d70c9fd5208afbfa469085944b1f2567dfcb3277413ed0793"
+    "/": "17037c47522a330b142cebc5e9b76b4e7de9dff264c1a368fc43d8a4891a0656",
+    "/es/": "eeed25da3ec1847ec5f52c9b58cb38059c5a81561aff3a2fe8a0e67f9b6d6ca3"
   },
   "resourcesShellHashes": {
-    "/resources/": "a898c918c3441f347dcce1460c8bac0a023afc7a7bc76f44be48358c8911afca",
-    "/es/resources/": "8b58780fc9af0bf1dcdf1a3c47ffb8fedc98b350a679bf4c0ae92b9b79ce91fe"
+    "/resources/": "929a9c1b7cded48e1ef556f9e66ae6a94bc539b0ac5a81dc0826105e4283f7c7",
+    "/es/resources/": "1dc22b05d7b39fdc9c7097cd604efe7609fbe0718a7785f78cd9fbe05161162e"
   },
   "resourcesFormHashes": {
     "/resources/": "e19767a861744e4080de6efe0aba4f82e1013f3b6ac605bc793ffa9b02a6c273",

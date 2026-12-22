@@ -1,7 +1,6 @@
 // Cloudflare Worker entry: routing, server-rendered pages, redirects and APIs.
 import { ALIAS_HOSTS, CANONICAL_HOST } from './config.js';
-import { ARCHIVE_PAGE, CONTACT_PAGE, LEGACY_REDIRECTS, PAGES, languageOf, projectPath, resourcePath } from './content.js';
-import { buildDate } from './generated/assets.js';
+import { CONTACT_PAGE, LEGACY_REDIRECTS, PAGES, languageOf, projectPath, resourcePath } from './content.js';
 import { contentHash } from './generated/content.js';
 import { getAsset } from './lib/assets.js';
 import { configure } from './lib/runtime.js';
@@ -9,7 +8,7 @@ import { storageEnv } from './lib/storage.js';
 import { languagePreferenceResponse } from './lib/language.js';
 import { SECURITY_HEADERS, contentSecurityPolicy, emptyResponse, htmlResponse, jsonResponse, redirect } from './lib/http.js';
 import { catalogApi, getCatalog, productSlug } from './services/catalog.js';
-import { activeProjects, archivedProjects, findProject, homeProjects, moreProjects } from './projects.js';
+import { activeProjects, allProjects, findProject } from './projects.js';
 import { contact } from './services/contact.js';
 import { subscribe, waitlistAdmin } from './services/waitlist.js';
 import { aboutPage } from './views/about.js';
@@ -20,7 +19,6 @@ import { homePage } from './views/home.js';
 import { notFoundPage } from './views/not-found.js';
 import { legalPage } from './views/legal.js';
 import { LEGAL_PAGES } from './legal.js';
-import { archivePage } from './views/archive.js';
 import { projectPage } from './views/project.js';
 import { resourcesPage } from './views/resources.js';
 import { servicesPage } from './views/services.js';
@@ -31,7 +29,7 @@ import { THANKS_PAGE } from './views/journey.js';
 import { thankYouPage } from './views/thank-you.js';
 
 const PAGE_ROUTES = new Map(
-  Object.entries({ ...PAGES, ...LEGAL_PAGES, articles: ARTICLES_PAGE, archive: ARCHIVE_PAGE, contact: CONTACT_PAGE, thanks: THANKS_PAGE }).flatMap(([page, paths]) =>
+  Object.entries({ ...PAGES, ...LEGAL_PAGES, articles: ARTICLES_PAGE, contact: CONTACT_PAGE, thanks: THANKS_PAGE }).flatMap(([page, paths]) =>
     Object.entries(paths).map(([lang, path]) => [path, { page, lang }]),
   ),
 );
@@ -45,7 +43,6 @@ PAGE_ROUTES.set('/resume/', { page: 'cv', lang: 'en' });
 // Gallery data for the home page viewer, keyed by project slug.
 const GALLERIES_PATH = '/assets/galleries.json';
 const galleryVersion = `${contentHash}-v3`;
-const galleriesUrl = `${GALLERIES_PATH}?v=${galleryVersion}`;
 // (The viewer takes each project's title from its card, already in the page language.)
 const galleries = () =>
   Object.fromEntries(activeProjects.map((p) => [p.slug, { category: p.category, year: p.year, deliverables: p.deliverables, tools: p.tools, conceptual: p.conceptual, intro: p.intro, caseStudy: p.caseStudy, images: p.images }]));
@@ -59,10 +56,8 @@ async function renderPage({ page, lang, article }, request, url, env, ctx) {
     case 'home':
       return htmlResponse(
         request,
-        homePage(lang, { projects: homeProjects, galleriesUrl, archived: moreProjects }),
+        homePage(lang, { projects: allProjects }),
       );
-    case 'archive':
-      return moreProjects.length ? htmlResponse(request, archivePage(lang, moreProjects)) : redirect(new URL(PAGES.home[lang], url).href);
     case 'resources':
       return htmlResponse(request, resourcesPage(lang, await getCatalog(env), url.searchParams.get('subscription')));
     case 'articles':
@@ -149,8 +144,7 @@ async function route(request, url, env, ctx) {
     if (project) {
       const canonical = projectPath(project, lang);
       if (path !== canonical) return redirect(new URL(canonical, url).href);
-      const siblings = project.archived ? archivedProjects : activeProjects;
-      return htmlResponse(request, projectPage(project, siblings, lang));
+      return htmlResponse(request, projectPage(project, allProjects, lang));
     }
   }
   // Resource pages: /resources/<slug>/ (old /resources/product/<slug>/ URLs redirect here).
@@ -166,7 +160,7 @@ async function route(request, url, env, ctx) {
   }
 
   if (path === '/sitemap.xml' || path === '/sitemap-portadas.xml') {
-    const xml = path === '/sitemap-portadas.xml' ? coverSitemap([...activeProjects, ...archivedProjects], buildDate) : sitemap(activeProjects, archivedProjects, buildDate);
+    const xml = path === '/sitemap-portadas.xml' ? coverSitemap(allProjects) : sitemap(allProjects);
     return new Response(request.method === 'HEAD' ? null : xml, {
       headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
     });

@@ -10,7 +10,6 @@ export const PAGES = {
   about: { en: '/about/', es: '/es/about/' },
 };
 
-export const ARCHIVE_PAGE = { en: '/archive/', es: '/es/archive/' };
 export const CONTACT_PAGE = { en: '/contact/', es: '/es/contacto/' };
 
 // URLs from earlier versions of the site.
@@ -24,8 +23,11 @@ export const LEGACY_REDIRECTS = {
   '/projects/remilgo/': '/',
   '/es/projects/remilgo/': '/es/',
   // Retired in December 2026: a type study set to a song by another author.
-  '/projects/type-in-motion/': '/archive/',
-  '/es/projects/type-in-motion/': '/es/archive/',
+  '/projects/type-in-motion/': '/',
+  '/es/projects/type-in-motion/': '/es/',
+  // Every project is on the home page since v68.
+  '/archive/': '/',
+  '/es/archive/': '/es/',
   ...ARTICLES_LEGACY,
 };
 
@@ -55,26 +57,18 @@ export const CONTENT = {
     categories: { 'Visual identity': 'Visual identity', 'Visual design': 'Visual design' },
 
     home: {
-      title: `Javier Traver — ${ROLE} in Madrid | sirtraver`,
+      title: 'Javier Traver (sirtraver) · Graphic design & marketing in Madrid',
       description:
-        `Brand identity, product images and spots by Javier Traver, ${ROLE} based in Madrid. Art direction and design for product brands.`,
+        `Portfolio of Javier Traver, ${ROLE} in Madrid: brand identity, packaging, product images and spots. Available for studios and freelance work.`,
       overline: `Javier Traver · ${ROLE}`,
       heading: 'Visual design & marketing.',
       lead: 'Brand identity, product images and spots to launch and advertise your brand.',
-      workTitle: 'Selected work',
-      workOrder: 'Identity · Packaging · Communication',
       gridLabel: 'Design projects',
-      featured: 'Latest project',
-      viewProject: 'View project',
-      archive: 'See more projects',
       available: 'Available for studios, agencies and freelance projects.',
-      indexTitle: 'All projects',
       galleryLabel: 'Featured projects',
       pause: 'Pause',
       resume: 'Play',
       goTo: 'Show',
-      contactTitle: 'Room on your team, or a brand to launch?',
-      contactText: 'Tell me what you need and by when. I reply within two working days.',
       listName: 'Graphic design projects by Javier Traver',
     },
 
@@ -162,7 +156,9 @@ export const CONTENT = {
       "tools": "Tools",
       "languages": "Languages",
       "clients": "CLIENTS",
-      "testimonials": "WHAT CLIENTS SAY"
+      "testimonials": "WHAT CLIENTS SAY",
+      "blog": { "heading": "Blog", "lead": "Notes on design, marketing and what lies behind visual work.", "link": "All posts" },
+      "contact": { "title": "Room on your team, or a brand to launch?", "text": "Tell me what you need and by when. I reply within two working days." }
     },
 
     project: {
@@ -172,6 +168,7 @@ export const CONTENT = {
       zoomImage: (name, index) => `Enlarge ${name}, image ${index}`,
       conceptual: 'Concept project',
       original: 'View on Behance ↗',
+      byline: (conceptual) => `${conceptual ? 'Concept project' : 'Project'} by Javier Traver, designer in Madrid.`,
       intro: (category, year) =>
         `${category} project by Javier Traver, ${ROLE} based in Madrid, ${year}.`,
       description: (title, category, count, year) =>
@@ -208,7 +205,7 @@ export const CONTENT = {
 
 
     services: {
-      title: `Services — brand identity, packaging and campaigns | sirtraver`,
+      title: 'Freelance designer in Madrid: identity, packaging and campaigns | sirtraver',
       description: `Three ways to work with Javier Traver, ${ROLE} in Madrid: brand identity, packaging and product images, and campaigns with spots. No fixed packs: every proposal is built from your brief.`,
       heading: 'Services',
       lead: 'Three ways to work together, from the logo to the spot. Each proposal is built from your brief.',
@@ -247,11 +244,6 @@ export const CONTENT = {
       ctaNote: 'Budgets depend on scope: tell me what you need and I’ll send you a proposal.',
     },
 
-    archive: {
-      title: 'Earlier projects | sirtraver',
-      heading: 'Earlier projects',
-      description: 'Earlier visual design projects by Javier Traver.',
-    },
 
     contact: {
       title: 'Have a project in mind?',
@@ -304,26 +296,18 @@ export const CONTENT = {
     categories: { 'Visual identity': 'Identidad visual', 'Visual design': 'Diseño visual' },
 
     home: {
-      title: `Javier Traver — ${ROLE} en Madrid | sirtraver`,
+      title: 'Javier Traver (sirtraver) · Diseño gráfico y marketing en Madrid',
       description:
-        `Identidad de marca, imágenes de producto y spots de Javier Traver, ${ROLE} en Madrid. Dirección de arte y diseño para marcas de producto.`,
+        `Portfolio de Javier Traver, ${ROLE} en Madrid: identidad de marca, packaging, imágenes de producto y spots. Disponible para estudios y encargos.`,
       overline: `Javier Traver · ${ROLE}`,
       heading: 'Diseño visual y marketing.',
       lead: 'Identidad de marca, imágenes de producto y spots para lanzar y anunciar tu marca.',
-      workTitle: 'Proyectos seleccionados',
-      workOrder: 'Identidad · Packaging · Comunicación',
       gridLabel: 'Proyectos de diseño',
-      featured: 'Último proyecto',
-      viewProject: 'Ver proyecto',
-      archive: 'Ver más proyectos',
       available: 'Disponible para estudios, agencias y proyectos freelance.',
-      indexTitle: 'Todos los proyectos',
       galleryLabel: 'Proyectos destacados',
       pause: 'Pausar',
       resume: 'Reproducir',
       goTo: 'Ver',
-      contactTitle: '¿Un hueco en el equipo o una marca por lanzar?',
-      contactText: 'Cuéntame qué necesitas y para cuándo. Respondo en un máximo de dos días laborables.',
       listName: 'Proyectos de diseño gráfico de Javier Traver',
     },
 
@@ -411,7 +395,9 @@ export const CONTENT = {
       "tools": "Herramientas",
       "languages": "Idiomas",
       "clients": "CLIENTES",
-      "testimonials": "LO QUE DICEN LOS CLIENTES"
+      "testimonials": "LO QUE DICEN LOS CLIENTES",
+      "blog": { "heading": "Blog", "lead": "Notas sobre diseño, marketing y lo que hay detrás del trabajo visual.", "link": "Ver todas" },
+      "contact": { "title": "¿Un hueco en el equipo o una marca por lanzar?", "text": "Cuéntame qué necesitas y para cuándo. Respondo en un máximo de dos días laborables." }
     },
 
     project: {
@@ -421,6 +407,7 @@ export const CONTENT = {
       zoomImage: (name, index) => `Ampliar ${name}, imagen ${index}`,
       conceptual: 'Proyecto conceptual',
       original: 'Ver en Behance ↗',
+      byline: (conceptual) => `${conceptual ? 'Proyecto conceptual' : 'Proyecto'} de Javier Traver, diseñador en Madrid.`,
       intro: (category, year) =>
         `Proyecto de ${category.toLowerCase()} de Javier Traver, ${ROLE} en Madrid, ${year}.`,
       description: (title, category, count, year) =>
@@ -457,7 +444,7 @@ export const CONTENT = {
 
 
     services: {
-      title: `Servicios — identidad de marca, packaging y campañas | sirtraver`,
+      title: 'Diseñador freelance en Madrid: identidad, packaging y campañas | sirtraver',
       description: `Tres formas de trabajar con Javier Traver, ${ROLE} en Madrid: identidad de marca, packaging e imágenes de producto, y campañas con spots. Sin packs cerrados: cada propuesta parte de tu brief.`,
       heading: 'Servicios',
       lead: 'Tres formas de trabajar juntos, del logotipo al spot. Cada propuesta parte de tu brief.',
@@ -496,11 +483,6 @@ export const CONTENT = {
       ctaNote: 'El presupuesto depende del alcance: cuéntame qué necesitas y te envío una propuesta.',
     },
 
-    archive: {
-      title: 'Proyectos anteriores | sirtraver',
-      heading: 'Proyectos anteriores',
-      description: 'Proyectos de diseño visual anteriores de Javier Traver.',
-    },
 
     contact: {
       title: '¿Tienes un proyecto en mente?',

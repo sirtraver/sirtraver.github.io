@@ -2,8 +2,9 @@
 // Errors name the file and the field, so a typo in a project.json is easy to find.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { readProjectDefinition } from './project-files.mjs';
+import { PROJECTS_DIR, readProjectDefinition } from './project-files.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const CONTENT = path.join(ROOT, 'content');
@@ -21,6 +22,13 @@ export async function videoDuration(file) {
 
 const bilingual = (value) => ({ en: String(value?.en ?? ''), es: String(value?.es ?? '') });
 const list = (value) => ({ en: Array.isArray(value?.en) ? value.en.map(String) : [], es: Array.isArray(value?.es) ? value.es.map(String) : [] });
+
+/** Day of the last commit that touched a project folder; today with changes still to commit; empty outside git. */
+function lastChange(folder) {
+  const git = (...args) => execFileSync('git', ['-C', folder, ...args, '--', '.'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try { return git('status', '--porcelain') ? new Date().toISOString().slice(0, 10) : git('log', '-1', '--format=%cs'); }
+  catch { return ''; }
+}
 
 async function readProject(slug, media, projectsDir) {
   const data = await readProjectDefinition(slug, projectsDir);
@@ -76,6 +84,10 @@ async function readProject(slug, media, projectsDir) {
       alt: bilingual(data.film.alt),
     } : null,
     line: bilingual(data.line),
+    updated: lastChange(path.join(projectsDir ?? PROJECTS_DIR, slug)),
+    // Search: what the project is (page title) and what its cover shows (alt text).
+    seo: bilingual(data.seo),
+    coverAlt: bilingual(data.coverAlt),
     theme: data.theme ?? null,
     // Master template (src/views/template.js): the files of each part.
     template: data.template ?? { applications: data.images.filter(image => !image.hidden).map(image => [image.file]) },

@@ -42,7 +42,7 @@ function schema(project, lang, path, name, description) {
     contentUrl: absoluteUrl(largestUrl(project.cover)),
     url: absoluteUrl(largestUrl(project.cover)),
     name,
-    caption: `${name} — Javier Traver`,
+    caption: project.coverAlt[lang] || `${name} — Javier Traver`,
     description,
     ...largestSize(project.cover),
     ...rights,
@@ -65,7 +65,7 @@ function schema(project, lang, path, name, description) {
     description: video.caption[lang] || description,
     thumbnailUrl: absoluteUrl(largestUrl(video.poster)),
     contentUrl: absoluteUrl(video.src),
-    uploadDate: video.date,
+    uploadDate: `${video.date}T00:00:00+01:00`,
     duration: `PT${video.duration}S`,
     inLanguage: lang,
     creator: { '@id': PERSON_ID },
@@ -78,7 +78,7 @@ function schema(project, lang, path, name, description) {
     description: project.film.alt[lang],
     thumbnailUrl: absoluteUrl(project.film.poster),
     contentUrl: absoluteUrl(project.film.src),
-    uploadDate: project.film.date,
+    uploadDate: `${project.film.date}T00:00:00+01:00`,
     duration: `PT${project.film.duration}S`,
     inLanguage: lang,
     creator: { '@id': PERSON_ID },
@@ -143,7 +143,7 @@ export function projectPage(project, siblings, lang) {
   const name = projectName(project, lang);
   const category = t.categories[project.category] ?? project.category;
   const intro = project.intro[lang];
-  const description = intro || t.project.description(name, category, forLang(project.images, lang).length, project.year);
+  const description = intro ? `${intro} ${t.project.byline(project.conceptual)}` : t.project.description(name, category, forLang(project.images, lang).length, project.year);
   const path = projectPath(project, lang);
   const index = siblings.indexOf(project);
   const next = siblings.length > 1 && index >= 0 ? siblings[(index + 1) % siblings.length] : null;
@@ -171,9 +171,9 @@ export function projectPage(project, siblings, lang) {
     page: 'home',
     mainClass: 'case-main',
     alternates: { en: projectPath(project, 'en'), es: projectPath(project, 'es') },
-    title: `${name} · ${category} — Javier Traver`,
+    title: project.seo[lang] ? `${name}: ${project.seo[lang]} | Javier Traver` : `${name} · ${category} — Javier Traver`,
     description,
-    shareImage: { url: absoluteUrl(cover.og ?? largestUrl(cover)), ...(cover.og ? { width: 1200, height: 630 } : {}), alt: name },
+    shareImage: { url: absoluteUrl(cover.og ?? largestUrl(cover)), ...(cover.og ? { width: 1200, height: 630 } : {}), alt: project.coverAlt[lang] || name },
     schema: schema(project, lang, path, name, description),
     styles: ['/assets/case.css'],
     scripts: [{ src: '/assets/case.js' }],

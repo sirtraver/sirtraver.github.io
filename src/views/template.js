@@ -6,7 +6,6 @@
 //   4. Campaign      the same rows, then the spots
 //   5. Data sheet    the only long text of the page: challenge, idea, what was made, and the facts
 import { projectLogo } from '../brand.js';
-import { assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { largestUrl, picture } from '../lib/picture.js';
 import { brandSystem } from './systems.js';
@@ -24,18 +23,19 @@ export function inkOn(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : '#ffffff';
 }
 
-/** Part 1. Project film: muted loop with pause and sound. Without one, the interactive piece or the cover. */
+/** Part 1. Video files keep one plain address: search engines compare it with the metadata and the sitemap.
+ * Project film: muted loop with pause and sound. Without one, the interactive piece or the cover. */
 export function reel(project, lang, t, name) {
   const { film, piece } = project;
-  if (film) return html`<div class="reel"><video muted loop playsinline preload="metadata" poster="${assetUrl(film.poster)}" aria-label="${film.alt[lang]}" width="1920" height="1080" data-reel>${film.small ? html`<source src="${assetUrl(film.small)}" type="video/mp4" media="(max-width: 700px)">` : ''}<source src="${assetUrl(film.src)}" type="video/mp4"></video><div class="reel-controls"><button type="button" data-reel-play data-play="${t.reelPlay}" data-pause="${t.reelPause}">${t.reelPlay}</button><button type="button" data-reel-sound data-on="${t.reelMute}" data-off="${t.reelSound}">${t.reelSound}</button></div></div>`;
+  if (film) return html`<div class="reel"><video muted loop playsinline preload="metadata" poster="${film.poster}" aria-label="${film.alt[lang]}" width="1920" height="1080" data-reel>${film.small ? html`<source src="${film.small}" type="video/mp4" media="(max-width: 700px)">` : ''}<source src="${film.src}" type="video/mp4"></video><div class="reel-controls"><button type="button" data-reel-play data-play="${t.reelPlay}" data-pause="${t.reelPause}">${t.reelPlay}</button><button type="button" data-reel-sound data-on="${t.reelMute}" data-off="${t.reelSound}">${t.reelSound}</button></div></div>`;
   if (piece) return html`<div class="reel reel--piece"><iframe src="${piece.src}?lang=${lang}" title="${piece.title[lang]}" allowfullscreen></iframe></div>`;
-  return html`<div class="reel reel--cover"${project.coverPosition ? html` style="--cover:${project.coverPosition}"` : ''}>${picture(project.cover, { alt: `${name} — Javier Traver`, sizes: FULL, priority: true })}</div>`;
+  return html`<div class="reel reel--cover"${project.coverPosition ? html` style="--cover:${project.coverPosition}"` : ''}>${picture(project.cover, { alt: project.coverAlt[lang] || `${name} — Javier Traver`, sizes: FULL, priority: true })}</div>`;
 }
 
 function videoFigure(video, lang) {
   const [w, h] = video.aspect.split(':');
   const caption = video.caption[lang];
-  return html`<figure class="spot" style="--r:${(w / h).toFixed(3)}"><video controls playsinline preload="none" poster="${largestUrl(video.poster)}" aria-label="${caption}" width="${w * 80}" height="${h * 80}"><source src="${assetUrl(video.src)}" type="video/mp4"></video></figure>`;
+  return html`<figure class="spot" style="--r:${(w / h).toFixed(3)}"><video controls playsinline preload="none" poster="${largestUrl(video.poster)}" aria-label="${caption}" width="${w * 80}" height="${h * 80}"><source src="${video.src}" type="video/mp4"></video></figure>`;
 }
 
 const part = (id, title, content) => html`<section class="part part--${id}" aria-labelledby="part-${id}"><h2 id="part-${id}">${title}</h2>${content}</section>`;
@@ -63,7 +63,7 @@ export function parts(project, lang, t, name) {
   const versions = Math.max(0, (template.logo?.length ?? 0) - 1);
   const system = brandSystem(project, lang);
   const spots = project.videos.length ? html`<div class="spots">${project.videos.map((video) => videoFigure(video, lang))}</div>` : '';
-  const cover = html`<div class="row row--1"><figure>${picture(project.cover, { alt: `${name} — Javier Traver`, sizes: FULL })}</figure></div>`;
+  const cover = html`<div class="row row--1"><figure>${picture(project.cover, { alt: project.coverAlt[lang] || `${name} — Javier Traver`, sizes: FULL })}</figure></div>`;
 
   if (template.series) return part('series', t.series, rows(template.series));
   return [

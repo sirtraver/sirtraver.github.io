@@ -1,19 +1,15 @@
 // Projects come from content/projects/ (see content/README.md), processed at build time.
 import { projects } from './generated/content.js';
 
-/** All projects, newest first. */
-export const allProjects = projects;
-/** Projects shown on the home page. */
-export const activeProjects = projects.filter((p) => !p.archived).sort((a, b) => (a.portfolioOrder ?? Number.MAX_SAFE_INTEGER) - (b.portfolioOrder ?? Number.MAX_SAFE_INTEGER) || b.date.localeCompare(a.date));
-/** Older projects moved to /archive/ (their pages keep existing). */
-export const archivedProjects = projects.filter((p) => p.archived);
-/** The opening gallery of the home page, in order. The other active projects go to the grid under it. */
-export const FEATURED = ['brasa', 'oye', 'solfa'];
-const inGrid = activeProjects.filter((p) => !FEATURED.includes(p.slug)).length;
-// The grid is two columns: it shows an even number of projects so no card is left alone.
-// An odd one out moves to the "more projects" page with the archive.
-export const homeProjects = activeProjects.slice(0, activeProjects.length - (inGrid % 2));
-export const moreProjects = [...activeProjects.slice(homeProjects.length), ...archivedProjects];
+const order = (p) => p.portfolioOrder ?? Number.MAX_SAFE_INTEGER;
+/** All projects, newest first. Those of the same day follow portfolioOrder. */
+export const allProjects = [...projects].sort((a, b) => b.date.localeCompare(a.date) || order(a) - order(b));
+/** Recent work: the projects that lead the portfolio, in its own order (services, gallery data). */
+export const activeProjects = allProjects.filter((p) => !p.archived).sort((a, b) => order(a) - order(b) || b.date.localeCompare(a.date));
+/** Earlier work (archived: true). It closes the grid of the home page. */
+export const archivedProjects = allProjects.filter((p) => p.archived);
+/** The opening gallery of the home page, in order. The grid under it shows every project. */
+export const FEATURED = ['brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'flamenco-urbano'];
 
 /** Finds a project by slug, or by Behance ID for URLs of the previous site. */
 export const findProject = (key) => projects.find((p) => p.slug === key) ?? projects.find((p) => p.id !== null && String(p.id) === key);

@@ -1,6 +1,6 @@
 // Static export for GitHub Pages: renders every page through the same Worker into _site/.
 //  1. pages: sitemap URLs, contact, legal and thank-you pages, Gumroad product pages,
-//  2. redirect stubs for legacy, archive and Behance-ID URLs (static hosts have no 301),
+//  2. redirect stubs for legacy and Behance-ID URLs (static hosts have no 301),
 //  3. every public/ asset, galleries.json, sitemaps, 404.html and CNAME,
 //  4. a link check: every internal href/src/srcset (and gallery image) must exist in _site/.
 // Run after `npm run build`. Environment: WEB3FORMS_ACCESS_KEY (launch form),
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import worker from '../src/worker.js';
 import { CANONICAL_HOST, NEWSLETTER_FORM, ORIGIN } from '../src/config.js';
-import { ARCHIVE_PAGE, CONTACT_PAGE, LEGACY_REDIRECTS, projectPath } from '../src/content.js';
+import { CONTACT_PAGE, LEGACY_REDIRECTS, projectPath } from '../src/content.js';
 import { assets } from '../src/generated/assets.js';
 import { LEGAL_PAGES } from '../src/legal.js';
 import { allProjects } from '../src/projects.js';
@@ -89,11 +89,6 @@ for (const lang of ['en', 'es']) {
 
 // 2. Redirect stubs
 const redirects = { ...LEGACY_REDIRECTS };
-for (const archive of Object.values(ARCHIVE_PAGE)) {
-  const response = await get(archive, { redirect: 'manual' });
-  if (response.status === 200) await exportPage(archive);
-  else redirects[archive] = new URL(response.headers.get('Location')).pathname;
-}
 for (const project of allProjects.filter((p) => p.id !== null)) {
   for (const lang of ['en', 'es']) redirects[`${lang === 'es' ? '/es' : ''}/projects/${project.id}/`] = projectPath(project, lang);
 }

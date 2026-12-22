@@ -1,6 +1,8 @@
 {
   "name": "BRASA",
   "date": "2026-11-13",
+  "seo": {"es": "branding y packaging de salsas picantes", "en": "hot sauce branding and packaging"},
+  "coverAlt": {"es": "Tres botellas de salsa picante BRASA sobre fondos amarillo, rojo y negro: Chispa, Llama e Incendio", "en": "Three BRASA hot sauce bottles on yellow, red and black backgrounds: Chispa, Llama and Incendio"},
   "order": 0,
   "category": "Visual design",
   "conceptual": true,

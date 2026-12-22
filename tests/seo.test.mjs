@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { ORIGIN, get, offline, resetCaches, withFetch } from './helpers.mjs';
-import { activeProjects, allProjects, archivedProjects, homeProjects } from '../src/projects.js';
+import { allProjects } from '../src/projects.js';
 import { largestUrl } from '../src/lib/picture.js';
 
 beforeEach(resetCaches);
@@ -49,7 +49,7 @@ test('structured data parses, identifies the person and contains no HTML entitie
   }
   const home = JSON.parse(jsonLdBlocks(await render('/'))[0]);
   const list = home['@graph'].find((node) => node['@type'] === 'ItemList');
-  assert.equal(list.itemListElement.length, homeProjects.length);
+  assert.equal(list.itemListElement.length, allProjects.length);
 });
 
 test('descriptions do not start with the uppercase overline', async () => {
@@ -67,15 +67,15 @@ test('the sitemap lists pages and project pages with alternates and all gallery 
   for (const path of [...ROUTES.en, ...ROUTES.es]) assert.ok(xml.includes(`<loc>${ORIGIN}${path}</loc>`), path);
   assert.ok(xml.includes(`<loc>${ORIGIN}/es/servicios/</loc>`) && xml.includes(`<loc>${ORIGIN}/services/</loc>`), 'services page');
   assert.ok(xml.includes(`<loc>${ORIGIN}/es/blog/el-diseno-que-no-se-ve/</loc>`), 'articles');
-  assert.equal((xml.match(/<url>/g) || []).length, 14 + allProjects.length * 2 + (archivedProjects.length ? 2 : 0));
+  assert.equal((xml.match(/<url>/g) || []).length, 16 + allProjects.length * 2);
   assert.ok(xml.includes(`<loc>${ORIGIN}/es/projects/kudake/</loc>`));
   assert.ok(!xml.includes('behance.net'), 'the sitemap only lists images hosted on sirtraver.com');
   for (const [, loc] of xml.matchAll(/<image:loc>([^<]+)</g)) assert.ok(loc.startsWith(`${ORIGIN}/`), loc);
   assert.ok(xml.includes(`${ORIGIN}/media/kudake/`));
-  // 8 covers + 1 portrait per language on the main pages, 96 gallery images per language.
+  // Per language: every cover on the home, the portrait, the cover of the post, and each project with its own images.
   // Language-tagged images are listed only under their own language's URL.
   const perLang = (lang) => allProjects.reduce((sum, p) => sum + p.images.filter((image) => !image.lang || image.lang === lang).length, 0);
-  assert.equal((xml.match(/<image:image>/g) || []).length, 2 * (activeProjects.length + 1 + allProjects.length) + perLang('en') + perLang('es'));
+  assert.equal((xml.match(/<image:image>/g) || []).length, 2 * (allProjects.length + 1 + 1 + allProjects.length) + perLang('en') + perLang('es'));
   assert.ok(xml.includes('hreflang="x-default"'));
   assert.match(xml, /\/media\/colorsplash\/cover-2400\.[0-9a-f]+\.webp/, 'largest cover is listed');
 });

@@ -1,6 +1,8 @@
 {
   "name": "Autoescuela OASIS",
   "date": "2026-10-19",
+  "seo": {"es": "identidad visual de una autoescuela", "en": "driving school visual identity"},
+  "coverAlt": {"es": "Placa L verde de la Autoescuela OASIS sobre una mesa, junto a una taza y folletos con su logotipo", "en": "Green Autoescuela OASIS learner plate on a desk, next to a mug and leaflets with its logo"},
   "order": 2,
   "intro": {
     "es": "Identidad y campaña para una autoescuela: «Sin drama. Con carnet.»",

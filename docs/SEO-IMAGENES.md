@@ -30,3 +30,14 @@ Revisión del 26 de octubre de 2026. La plantilla visual definitiva es la versi�
 - [Prácticas para Google Imágenes](https://developers.google.com/search/docs/appearance/google-images)
 - [Sitemaps de imágenes](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps)
 - [Solicitar nuevo rastreo](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+
+## Revisión del 23 de diciembre de 2026 (v68)
+
+Search Console, propiedad `https://sirtraver.com/`, del 11 de octubre al 20 de diciembre de 2026:
+
+- Web: 9 clics, 329 impresiones, posición media 8,2. Imágenes: 1 clic, 234 impresiones, posición 22,9, en 27 páginas. Las portadas ya aparecen en Google Imágenes.
+- Casi todas las búsquedas son nombres: «javier traver», «kudake», «oye ia», «solfa». No llega nadie por el oficio.
+- 50 páginas indexadas y 45 no: 24 son direcciones antiguas con `?lang=`, 9 con noindex y 7 redirecciones (las tres, correctas), y 5 descubiertas sin rastrear: los dos archivos, `/cv/`, la entrada del blog en español y REMILGO.
+- Vídeo: 12 sin indexar, todos porque «el vídeo no está en una página de visualización». Google solo indexa vídeos en páginas dedicadas a un único vídeo. No es un error de marcado.
+
+Cambios: título de cada ficha con lo que es el proyecto (`seo`), texto alternativo que describe la portada (`coverAlt`), una sola dirección por vídeo y miniatura, fecha de subida con zona horaria, `lastmod` con la fecha real de cada proyecto, contacto en el sitemap y enlaces directos a la entrada del blog y al CV desde Sobre mí. No se renombra ninguna imagen: perderían lo ya indexado.

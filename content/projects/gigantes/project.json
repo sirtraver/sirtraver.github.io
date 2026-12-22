@@ -3,6 +3,8 @@
   "name": "Gigantes",
   "category": "Visual design",
   "date": "2019-08-03",
+  "seo": {"es": "fotografía de arquitectura", "en": "architecture photography"},
+  "coverAlt": {"es": "Fachada de un rascacielos de cristal vista desde la acera, contra un cielo azul con nubes", "en": "Glass skyscraper façade seen from the pavement, against a blue sky with clouds"},
   "behance": "https://www.behance.net/gallery/83737217/Gigantes",
   "behanceTitle": "Gigantes",
   "client": "",

@@ -14,13 +14,15 @@ test('the header contact button leads to a translated contact form with five nat
     assert.ok(header.includes(`class="enquiry-button menu-enquiry" href="${contact}"`));
     assert.ok(!html.includes('class="hero-enquiry"'));
     assert.match(html, /class="home-intro"/);
-    assert.ok(html.includes('class="home-closing"'), 'the home closes with a way to get in touch');
+    assert.ok(!html.includes('about-contact'), 'the home is only portfolio');
+    const about = await (await get(home === '/' ? '/about/' : '/es/about/')).text();
+    assert.ok(about.includes('class="about-contact"') && about.includes('class="about-post"'), 'contact and blog live in About');
     assert.ok(html.includes(`class="mobile-enquiry" href="${contact}"`));
     const page = await (await get(contact)).text();
     assert.ok(page.includes(phrase));
     assert.equal((page.match(/<details>/g) || []).length, 5);
     assert.equal((page.match(/<summary>/g) || []).length, 5);
-    assert.ok(page.includes(contact.startsWith('/es') ? 'Los nueve primeros son conceptuales' : 'The first nine are concept projects'), 'the FAQ says plainly that the work is conceptual');
+    assert.ok(page.includes(contact.startsWith('/es') ? 'Los de 2026 son conceptuales' : 'The 2026 ones are concept projects'), 'the FAQ says plainly that the work is conceptual');
     assert.ok(page.includes('class="breadcrumbs"'));
     assert.ok(!page.includes('class="mobile-enquiry"'), 'no fixed CTA over the form');
   }
@@ -76,7 +78,7 @@ test('privacy describes remote gallery requests and all rendered main-page image
     for (const path of ['/', '/es/', '/about/', '/es/about/', '/resources/', '/es/resources/', '/es/projects/colorsplash/']) {
       const html = await (await get(path)).text();
       // Hover previews are decorative (aria-hidden): an empty alt is the correct alternative there.
-      const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '').replace(/<div class="index-shots" aria-hidden="true">[\s\S]*?<\/section>/g, '');
+      const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '');
       for (const img of content.match(/<img\b[^>]*>/g) || []) assert.match(img, /\balt="[^"]+"/, path);
       for (const img of html.match(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g) || []) assert.match(img, /\balt=""/, path);
       assert.ok(!html.includes('"@type":"LocalBusiness"') && !html.includes('"@type":"AggregateRating"'));

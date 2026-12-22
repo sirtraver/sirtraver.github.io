@@ -793,14 +793,13 @@ void main() {
   var Governor = class {
     constructor(coarse2) {
       this.levels = [0.42, 0.5, 0.62, 0.75, 0.88, 1];
-      this.level = coarse2 ? 3 : 4;
+      this.start = this.level = coarse2 ? 3 : 4;
       this.ceiling = this.levels.length - 1;
-      this.reset();
-    }
-    reset() {
-      this.sum = 0;
-      this.n = 0;
+      this.times = [];
       this.calm = 0;
+      this.before = 0;
+      this.rose = false;
+      this.locked = false;
     }
     get scale() {
       return this.levels[this.level];
@@ -808,22 +807,38 @@ void main() {
     /** dt en ms entre fotogramas; devuelve true si cambia el nivel. */
     tick(dt) {
       if (dt > 250) return false;
-      this.sum += dt;
-      this.n++;
-      if (this.n < 24) return false;
-      const mean = this.sum / this.n;
-      this.sum = 0;
-      this.n = 0;
-      if (mean > 19.5 && this.level > 0) {
-        this.level -= mean > 30 && this.level > 1 ? 2 : 1;
-        this.ceiling = Math.max(this.level, 0);
+      this.times.push(dt);
+      if (this.times.length < 24) return false;
+      const median = this.times.sort((a, b2) => a - b2)[12];
+      this.times = [];
+      if (this.locked) return false;
+      if (median > 19.5) {
         this.calm = 0;
-        return true;
+        if (this.rose) {
+          this.rose = false;
+          this.level--;
+          this.ceiling = this.level;
+          return true;
+        }
+        this.before ||= median;
+        if (this.level > 0) {
+          this.level = Math.max(0, this.level - 2);
+          this.ceiling = this.level + 1;
+          return true;
+        }
+        if (median > this.before * 0.88) {
+          this.level = this.start;
+          this.locked = true;
+          return true;
+        }
+        return false;
       }
-      this.calm = mean < 17.6 ? this.calm + 1 : 0;
+      this.rose = false;
+      this.calm = median < 17.6 ? this.calm + 1 : 0;
       if (this.calm >= 4 && this.level < this.ceiling) {
         this.level++;
         this.calm = 0;
+        this.rose = true;
         return true;
       }
       return false;

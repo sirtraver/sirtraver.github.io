@@ -40,7 +40,7 @@ test('the resume pages are served as published', async () => {
     assert.ok(html.includes('<link rel="alternate" hreflang="es" href="https://sirtraver.com/cv/">'));
   }
   for (const [path, href] of [['/about/', '/resume/'], ['/es/about/', '/cv/']]) {
-    assert.ok((await (await get(path)).text()).includes(`profile-cv-link" href="${href}">`), path);
+    assert.ok((await (await get(path)).text()).includes(`<a class="profile-cv-link" href="${href}">`), path);
   }
 });
 

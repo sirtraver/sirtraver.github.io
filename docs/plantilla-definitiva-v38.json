@@ -1,10 +1,11 @@
 {
-  "version": "v60-propuesta — Rediseño general, pendiente de aprobación de Javier",
+  "version": "v61-propuesta — Plantilla de Javier con mejoras y fichas por paneles, pendiente de aprobación de Javier",
   "commit": "see git log",
   "visualFiles": {
-    "public/assets/site.css": "b42202422ce8511b24cce4f9c4b56eecacd3d50bb830f2d86fb5b4726bacb7cf",
+    "public/assets/site.css": "849824898e9f169e54009e8dc40630dfe81d5ddb4ed5efe46db9702dccb6cc30",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
-    "public/assets/site.js": "ebcfe46e87362216491346583008942655c641faba35e125992fec8749997c69"
+    "public/assets/navigation.js": "aa7dd27eed7b009a4295a1b2c1b05a0e7502f080247cfa9370216f8e50f9ecea",
+    "public/assets/site.js": "64bc19b740c32dfb6c67cc9801cd7e5a9fbc2c348cdfcf56ed10ce19a3363846"
   }
 }

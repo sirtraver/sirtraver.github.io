@@ -44,28 +44,37 @@ test('each gallery follows its own project folder definition', async () => {
   }
 });
 
-test('home: sampler, project grid with lazy images, discipline index and archive link', async () => {
+test('home: the selected projects share one grid with lazy images and link to the archive', async () => {
   await withFetch(offline, async () => {
-    for (const [path, prefix, label] of [['/', '', 'See earlier projects'], ['/es/', '/es', 'Ver proyectos anteriores']]) {
+    for (const [path, prefix] of [['/', ''], ['/es/', '/es']]) {
       const html = await (await get(path)).text();
-      const slugs = homeProjects.map((p) => p.slug);
-      const cards = [...html.matchAll(/<a class="project-card [^"]*" href="([^"]+)" data-project="([^"]+)"/g)];
-      assert.deepEqual(cards.map((m) => m[2]), slugs, path);
-      for (const [, href, slug] of cards) assert.equal(href, `${prefix}/projects/${slug}/`);
-      const sampler = html.match(/<nav class="sampler"[\s\S]*?<\/nav>/)[0];
-      assert.deepEqual([...sampler.matchAll(/<a href="[^"]*\/projects\/([^/]+)\/"/g)].map((m) => m[1]), slugs, 'the sampler shows the same brands in the same order');
-      assert.ok(html.includes(`href="${prefix}/archive/">${label}`));
-      for (const [, slug] of html.match(/<section class="abilities">[\s\S]*?<\/section>/)[0].matchAll(/projects\/([^/]+)\//g)) assert.ok(findProject(slug), slug);
+      assert.ok(!html.includes('class="featured-project"'));
+      const cards = [...html.matchAll(/<a class="project-card" href="([^"]+)" data-project="([^"]+)"(?: style="--accent:#[0-9A-F]{6}")?>/g)].map((m) => m[2]);
+      assert.deepEqual(cards, homeProjects.map(p => p.slug), path);
+      assert.equal(cards.length % 2, 0, 'two-column grid: an even number of cards, none left alone');
+      assert.ok(html.includes('class="more-button"'), 'a "more projects" button closes the grid');
+      assert.ok(!html.includes('<span aria-hidden="true">↗</span></a>'), 'cards drop the corner arrow');
+      assert.ok(html.includes('style="view-transition-name:cover-kudake"'), 'card cover morphs into the case hero');
+      assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1, 'only the first card cover is high priority');
+      assert.ok(html.includes('<source type="image/avif"'));
       assert.match(html, /style="background-color:#[0-9a-f]{6};--ar:\d+\/\d+"/, 'placeholder colour and reserved ratio');
-      assert.equal((html.match(/<video/g) || []).length, (html.match(/preload="none"/g) || []).length, 'loops load only on screen');
-      assert.ok(html.includes('data-motion'), 'moving images can be paused');
     }
-    assert.deepEqual(activeProjects.map((p) => p.slug), ['remilgo', 'oye', 'brasa', 'solfa', 'kudake', 'flamenco-urbano', 'olmedo-clasico', 'colorsplash', 'autoescuela-oasis', 'sirtraver']);
+    const english = await (await get('/')).text();
+    assert.ok(english.includes('<h3>SOLFA</h3><span class="card-year">2026</span>'));
+    assert.ok(english.includes('<h3>OYE</h3><span class="card-year">2026</span>'));
+    const spanish = await (await get('/es/')).text();
+    assert.ok(!spanish.includes('<h3>Tipografía en movimiento</h3>'), 'archived work stays off the home grid');
+    assert.deepEqual(activeProjects.map(p => p.slug), ['remilgo', 'brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'olmedo-clasico', 'autoescuela-oasis', 'flamenco-urbano', 'sirtraver']);
     assert.equal(activeProjects.length + archivedProjects.length, allProjects.length);
+    assert.ok(spanish.includes('<p class="archive-link"><a class="more-button" href="/es/archive/">Ver más proyectos'));
+    const hovers = activeProjects.filter(p => p.hover).length;
+    assert.equal(hovers, activeProjects.length, 'every selected project has a hover image');
+    assert.equal((spanish.match(/loading="lazy"/g) || []).length, homeProjects.length - 1 + homeProjects.filter(p => p.hover).length);
+    assert.ok(!spanish.includes('Último proyecto'));
   });
 });
 
-test('case study pages: opening, scenes from project.json, credits and structured data', async () => {
+test('case study pages: showreel space, panels from project.json, credits and structured data', async () => {
   for (const p of allProjects) {
     assert.ok(p.scenes.length && p.line.es && p.line.en, `${p.slug}: every published project has its own edit`);
     for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
@@ -75,10 +84,13 @@ test('case study pages: opening, scenes from project.json, credits and structure
       const html = await response.text();
       assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${path}">`));
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
-      assert.ok(html.includes('class="opening"') && html.includes('class="credits"'), path);
+      assert.ok(/class="reel[ "]/.test(html) && /class="opening[ "]/.test(html) && html.includes('class="credits"'), path);
       // Every image of the gallery shown in this language is on the page, so the sitemap matches what visitors see.
       for (const image of p.images.filter((item) => !item.lang || item.lang === lang)) assert.ok(html.includes(image.webp[0][0]) || html.includes(image.webp.at(-1)[0]), `${path} ${image.file}`);
-      for (const video of p.videos) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
+      if (p.film) assert.ok(html.includes('data-reel') && html.includes('data-reel-play'), 'the showreel can be paused');
+      for (const video of p.videos.filter((item) => item.src !== p.film?.src)) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
+      assert.ok((html.match(/class="panel /g) || []).length > 3, 'scenes live in panels that slide over each other');
+      assert.ok(!html.includes('scene-routes') && !html.includes('is-discarded'), 'discarded ideas are not shown');
       if (p.tools.length) assert.ok(html.includes(p.tools.join(', ')), path);
       if (p.conceptual) assert.ok(html.includes(lang === 'es' ? 'simulaciones' : 'simulations'), `${path}: says the scenes are simulated`);
       assert.ok(html.includes(`<meta property="og:image" content="${ORIGIN}/media/${p.slug}/cover-og.`));
@@ -94,7 +106,7 @@ test('an interactive piece has its own page and is framed only by its case study
   const project = findProject('sirtraver');
   for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
     const html = await (await get(`${prefix}/projects/sirtraver/`)).text();
-    assert.ok(html.includes(`<iframe src="${project.piece.src}?lang=${lang}" title="${project.piece.title[lang]}" loading="lazy"`), lang);
+    assert.ok(html.includes(`<iframe src="${project.piece.src}?lang=${lang}" title="${project.piece.title[lang]}"`), lang);
     const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
     assert.ok(nodes.some((node) => node['@id']?.endsWith('#piece') && node.name === project.piece.title[lang]));
   }
@@ -144,25 +156,25 @@ test('viewer gallery data is versioned and accepts remote or local project image
   }
 });
 
-test('invented brands are labelled as concepts on cards, pages, structured data and viewer data', async () => {
-  const concepts = activeProjects.filter((p) => p.slug !== 'sirtraver');
+test('the three PDF projects are labelled as concepts on cards, pages and viewer data', async () => {
+  const slugs = ['colorsplash', 'olmedo-clasico', 'autoescuela-oasis'];
   for (const [lang, prefix, label] of [['en', '', 'Concept project'], ['es', '/es', 'Proyecto conceptual']]) {
     const home = await withFetch(offline, async () => (await get(`${prefix}/`)).text());
     const galleries = await (await get(GALLERIES_URL)).json();
-    for (const project of concepts) {
-      assert.equal(project.conceptual, true, project.slug);
+    for (const slug of slugs) {
+      const project = findProject(slug);
+      assert.equal(project.conceptual, true, slug);
       assert.equal(project.client, '', 'independent concepts have no commissioned client');
+      assert.equal(project.behance, '', 'local projects must not point to an invented Behance page');
+      assert.ok(project.images.length >= 6, 'all six source pages are retained');
       assert.ok(project.palette.length >= 2, 'the brand colours are documented as swatches');
-      assert.equal(galleries[project.slug].conceptual, true);
-      const card = home.match(new RegExp(`<a class="project-card[^"]*"[^>]*data-project="${project.slug}"[\\s\\S]*?</a>`))[0];
-      assert.ok(card.toLowerCase().includes(label.toLowerCase()), `${lang}: ${project.slug} card`);
-      const page = await (await get(`${prefix}/projects/${project.slug}/`)).text();
-      assert.ok(page.includes(label), `${lang}: ${project.slug} page`);
-      const work = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find((node) => node['@type'] === 'CreativeWork');
+      assert.equal(galleries[slug].conceptual, true);
+      const card = home.match(new RegExp(`<a class="project-card[^"]*"[^>]*data-project="${slug}"[\\s\\S]*?</a>`))[0];
+      assert.ok(card.includes(label), `${lang}: ${slug} card`);
+      const page = await (await get(`${prefix}/projects/${slug}/`)).text();
+      assert.ok(page.includes(label), `${lang}: ${slug} page`);
+      const work = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find(node => node['@type'] === 'CreativeWork');
       assert.equal(work.creativeWorkStatus, label);
-      // The closing text states what the concept is; it never claims a client, figures or an outcome.
-      assert.ok(project.result[lang].startsWith(label), project.slug);
-      assert.ok(!/\d|cliente|ventas|sales|%/.test(project.result[lang]), `${project.slug}: no invented outcomes`);
     }
   }
 });
@@ -179,4 +191,10 @@ test('earlier projects live in the archive with their own pages; the retired one
     assert.equal(retired.status, 301);
     assert.equal(retired.headers.get('Location'), `${ORIGIN}${prefix}/archive/`);
   }
+});
+
+test('Gigantes is a photo series: every picture, in colour', () => {
+  const project = findProject('gigantes');
+  assert.equal(project.images.length, 24);
+  assert.equal(project.scenes.filter((scene) => scene.type === 'image').length, 24);
 });

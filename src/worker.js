@@ -59,7 +59,7 @@ async function renderPage({ page, lang, article }, request, url, env, ctx) {
     case 'home':
       return htmlResponse(
         request,
-        homePage(lang, { projects: homeProjects, galleriesUrl, archived: moreProjects }),
+        homePage(lang, { projects: homeProjects, galleriesUrl, archived: moreProjects.length }),
       );
     case 'archive':
       return moreProjects.length ? htmlResponse(request, archivePage(lang, moreProjects)) : redirect(new URL(PAGES.home[lang], url).href);

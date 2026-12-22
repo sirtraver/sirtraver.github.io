@@ -9,15 +9,19 @@ beforeEach(resetCaches);
 test('the header contact button leads to a translated contact form with five native FAQs and a real response commitment', async () => {
   for (const [home, contact, phrase] of [['/', '/contact/', '2 business days'], ['/es/', '/es/contacto/', '2 días laborables']]) {
     const html = await (await get(home)).text();
+    // v51: the page CTAs were removed at the owner's request; the header button and the phone shortcut remain.
     const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
-    assert.ok(header.includes(`class="header-contact" href="${contact}"`));
-    assert.ok(html.includes(`class="button" href="${contact}"`), 'the home page closes with a contact link');
+    assert.ok(header.includes(`class="enquiry-button menu-enquiry" href="${contact}"`));
+    assert.ok(!html.includes('class="hero-enquiry"'));
+    assert.match(html, /class="hero-copy"/);
+    assert.ok(html.includes(`class="mobile-enquiry" href="${contact}"`));
     const page = await (await get(contact)).text();
     assert.ok(page.includes(phrase));
     assert.equal((page.match(/<details>/g) || []).length, 5);
     assert.equal((page.match(/<summary>/g) || []).length, 5);
     assert.ok(page.includes(contact.startsWith('/es') ? 'Los nueve primeros son conceptuales' : 'The first nine are concept projects'), 'the FAQ says plainly that the work is conceptual');
     assert.ok(page.includes('class="breadcrumbs"'));
+    assert.ok(!page.includes('class="mobile-enquiry"'), 'no fixed CTA over the form');
   }
 });
 
@@ -56,8 +60,9 @@ test('project breadcrumbs and study content remain readable on directly shared p
     assert.ok(html.includes('<nav class="breadcrumbs"'));
     assert.ok(html.includes('aria-current="page">COLORSPLASH'));
     assert.ok(html.includes('scene-text'), 'the idea is explained in text');
+    assert.ok(!html.includes('class="project-enquiry"'), 'the header carries the contact button');
     assert.ok(html.includes('scene-palette'), 'brand colours are rendered as HTML swatches');
-    assert.ok(html.includes('class="opening"') && html.includes('scene-cover'), 'the brand opens the case study');
+    assert.ok(html.includes('reel--logo') && html.includes('scene-cover'), 'the showreel space opens the case study, then the cover');
   }
 });
 
@@ -69,10 +74,10 @@ test('privacy describes remote gallery requests and all rendered main-page image
   await withFetch(offline, async () => {
     for (const path of ['/', '/es/', '/about/', '/es/about/', '/resources/', '/es/resources/', '/es/projects/colorsplash/']) {
       const html = await (await get(path)).text();
-      // Sampler previews are decorative (the link has its own name): an empty alt is correct there.
-      const content = html.replace(/<nav class="sampler"[\s\S]*?<\/nav>/g, '');
+      // Hover previews are decorative (aria-hidden): an empty alt is the correct alternative there.
+      const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '');
       for (const img of content.match(/<img\b[^>]*>/g) || []) assert.match(img, /\balt="[^"]+"/, path);
-      for (const link of (html.match(/<nav class="sampler"[\s\S]*?<\/nav>/)?.[0].match(/<a\b[^>]*>/g)) || []) assert.match(link, /aria-label="[^"]+"/, path);
+      for (const img of html.match(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g) || []) assert.match(img, /\balt=""/, path);
       assert.ok(!html.includes('"@type":"LocalBusiness"') && !html.includes('"@type":"AggregateRating"'));
     }
   });

@@ -39,7 +39,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 3,
+  "portfolioOrder": 1,
   "video": [
     {
       "src": "/video/brasa/spot-vertical.mp4",
@@ -132,61 +132,6 @@
       "type": "system"
     },
     {
-      "type": "routes",
-      "title": {
-        "es": "Tres caminos. Uno se entiende sin leer.",
-        "en": "Three routes. One you understand without reading."
-      },
-      "items": [
-        {
-          "file": "imagenes/brasa-ruta-escala.webp",
-          "name": {
-            "es": "Escala",
-            "en": "Scale"
-          },
-          "text": {
-            "es": "Franca y gráfica. Nombre, color y puntos suben juntos.",
-            "en": "Frank and graphic. Name, colour and dots climb together."
-          },
-          "why": {
-            "es": "Es la única que responde a «¿cuánto pica?» sin leer, y funciona a una tinta.",
-            "en": "It is the only one that answers “how hot?” without reading, and it works in one ink."
-          },
-          "chosen": true
-        },
-        {
-          "file": "imagenes/brasa-ruta-rescoldo.webp",
-          "name": {
-            "es": "Rescoldo",
-            "en": "Ember"
-          },
-          "text": {
-            "es": "Nocturna y ahumada. La textura del carbón encendido.",
-            "en": "Nocturnal and smoky. The texture of glowing coal."
-          },
-          "why": {
-            "es": "Bonita, pero el negro la acerca a las extremas y el brillo no se lee como escala. Encarece la impresión.",
-            "en": "Handsome, but the black pulls it towards the extreme sauces and the glow doesn’t read as a scale. Costlier to print."
-          }
-        },
-        {
-          "file": "imagenes/brasa-ruta-recetario.webp",
-          "name": {
-            "es": "Recetario",
-            "en": "Recipe book"
-          },
-          "text": {
-            "es": "Cálida, de cocina. Serif clásica y escala de guindillas.",
-            "en": "Warm, from the kitchen. Classic serif and a chilli scale."
-          },
-          "why": {
-            "es": "Artesana y cercana, pero el nivel vuelve a quedar pequeño y las tres etiquetas se confunden.",
-            "en": "Crafted and friendly, but the level goes small again and the three labels get mixed up."
-          }
-        }
-      ]
-    },
-    {
       "type": "image",
       "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
       "bleed": true
@@ -248,10 +193,6 @@
           {
             "es": "Pica. Punto.",
             "en": "Hot. Full stop."
-          },
-          {
-            "es": "¡¡El infierno en una botella!!",
-            "en": "Hell in a bottle!!"
           }
         ],
         [
@@ -262,10 +203,6 @@
           {
             "es": "Mira los puntos. Tres es mucho.",
             "en": "Look at the dots. Three is a lot."
-          },
-          {
-            "es": "Depende de tu tolerancia, ¡atrévete!",
-            "en": "Depends on your tolerance, dare you!"
           }
         ],
         [
@@ -276,10 +213,6 @@
           {
             "es": "Ya va. Ten un vaso de leche cerca.",
             "en": "On its way. Keep a glass of milk nearby."
-          },
-          {
-            "es": "Tu pedido ha sido procesado con éxito",
-            "en": "Your order has been successfully processed"
           }
         ],
         [
@@ -290,10 +223,6 @@
           {
             "es": "Se nos acabó. Vuelve el jueves.",
             "en": "We ran out. Back on Thursday."
-          },
-          {
-            "es": "Producto no disponible temporalmente",
-            "en": "Product temporarily unavailable"
           }
         ]
       ]
@@ -313,5 +242,17 @@
     "imagenes/brasa-nivel-chispa.webp",
     "imagenes/brasa-nivel-llama.webp",
     "imagenes/brasa-nivel-incendio.webp"
-  ]
+  ],
+  "hover": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
+  "coverPosition": "50% 90%",
+  "film": {
+    "src": "/video/brasa/spot-horizontal.mp4",
+    "poster": "imagenes/brasa-fotograma-spot-horizontal.webp",
+    "aspect": "16:9",
+    "date": "2026-11-13",
+    "caption": {
+      "es": "Spot horizontal · 10 s",
+      "en": "Horizontal spot · 10 s"
+    }
+  }
 }

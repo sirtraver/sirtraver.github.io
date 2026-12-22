@@ -36,7 +36,7 @@
   "archived": true,
   "order": 1,
   "draft": false,
-  "portfolioOrder": 12,
+  "portfolioOrder": 8,
   "tools": [],
   "palette": [
     {
@@ -117,5 +117,6 @@
       "file": "imagenes/more-detalle-impresion-cartel.webp",
       "bleed": true
     }
-  ]
+  ],
+  "hover": "imagenes/more-detalle-impresion-cartel.webp"
 }

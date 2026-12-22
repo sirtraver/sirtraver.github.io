@@ -1,26 +1,5 @@
 [
   {
-    "file": "imagenes/brasa-ruta-escala.webp",
-    "caption": {
-      "es": "Ruta creativa «Escala», la elegida",
-      "en": "“Scale” creative route, the chosen one"
-    }
-  },
-  {
-    "file": "imagenes/brasa-ruta-rescoldo.webp",
-    "caption": {
-      "es": "Ruta creativa «Rescoldo», descartada",
-      "en": "“Ember” creative route, discarded"
-    }
-  },
-  {
-    "file": "imagenes/brasa-ruta-recetario.webp",
-    "caption": {
-      "es": "Ruta creativa «Recetario», descartada",
-      "en": "“Recipe book” creative route, discarded"
-    }
-  },
-  {
     "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
     "caption": {
       "es": "La gama BRASA: Chispa, Llama e Incendio",

@@ -37,7 +37,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 8,
+  "portfolioOrder": 4,
   "tools": [
     "Affinity",
     "ChatGPT",
@@ -169,5 +169,6 @@
     "imagenes/colorsplash-estancia-magenta.webp",
     "imagenes/colorsplash-estancia-amarillo.webp",
     "imagenes/colorsplash-estancia-negro.webp"
-  ]
+  ],
+  "hover": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp"
 }

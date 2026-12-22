@@ -5,7 +5,7 @@ import { get } from './helpers.mjs';
 test('About pages link to the curriculum in their own language', async () => {
   for (const [path, target, label] of [['/es/about/', '/cv/', 'Ver CV'], ['/about/', '/resume/', 'View Resume']]) {
     const html = await (await get(path)).text();
-    assert.ok(html.includes(`profile-cv-link" href="${target}">${label}`));
+    assert.ok(html.includes(`class="profile-cv-link" href="${target}">${label}`));
   }
 });
 

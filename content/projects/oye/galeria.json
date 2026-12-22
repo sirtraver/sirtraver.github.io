@@ -1,26 +1,5 @@
 [
   {
-    "file": "imagenes/oye-ruta-canto.webp",
-    "caption": {
-      "es": "Ruta de identidad «Canto», la elegida",
-      "en": "“Pebble” identity route, the chosen one"
-    }
-  },
-  {
-    "file": "imagenes/oye-ruta-onda.webp",
-    "caption": {
-      "es": "Ruta de identidad «Onda», descartada",
-      "en": "“Wave” identity route, discarded"
-    }
-  },
-  {
-    "file": "imagenes/oye-ruta-ceramica.webp",
-    "caption": {
-      "es": "Ruta de identidad «Cerámica», descartada",
-      "en": "“Ceramic” identity route, discarded"
-    }
-  },
-  {
     "file": "imagenes/oye-identidad-construccion-logotipo-colores-tipografia.webp",
     "caption": {
       "es": "Identidad de OYE: logotipo de trazo único, color y tipografía",

@@ -137,14 +137,14 @@ test('the bundled worker behaves like the source', async () => {
   });
 });
 
-test('social and email links live in the footer and About, never in the header', async () => {
+test('social and email links live in About instead of the header or duplicated calls to action', async () => {
   for (const path of ['/', '/es/projects/kudake/', '/es/about/']) {
     const html = await (await get(path)).text();
     const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
     assert.ok(!header.includes('social-'), path);
     assert.ok(!header.includes('mailto:'), path);
     assert.ok(!html.includes('class="contact-block"'), path);
-    assert.ok(html.match(/<footer[\s\S]*<\/footer>/)[0].includes('mailto:javier.traver.v@me.com'), path);
+    assert.equal(html.includes('mailto:javier.traver.v@me.com'), path.endsWith('/about/'));
   }
 });
 
@@ -165,11 +165,13 @@ test('the launch page lists the upcoming resource types', async () => {
 });
 
 
-test('header: work, services, about, contact and languages; blog and resources live in the footer', async () => {
+test('header keeps the four pages (with Blog) and languages with no Social button', async () => {
   const html = await (await get('/es/')).text();
   const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
-  assert.deepEqual([...header.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/es/', '/es/servicios/', '/es/about/']);
-  assert.ok(header.includes('href="/es/contacto/"') && header.includes('language-links'));
-  const footer = html.match(/<footer[\s\S]*<\/footer>/)[0];
-  for (const href of ['/es/blog/', '/es/resources/', '/es/privacidad/']) assert.ok(footer.includes(`href="${href}"`), href);
+  const nav = header.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.equal((nav.match(/<a /g) || []).length, 4);
+  assert.ok(!header.includes('header-actions'));
+  assert.ok(!header.includes('social-menu'));
+  assert.ok(header.includes('language-links'));
+  assert.ok(nav.includes('/es/resources/'));
 });

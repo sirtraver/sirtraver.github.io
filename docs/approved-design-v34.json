@@ -1,23 +1,23 @@
 {
-  "version": "v60-propuesta — Rediseño general, pendiente de aprobación de Javier",
+  "version": "v61-propuesta — Plantilla de Javier con mejoras y fichas por paneles, pendiente de aprobación de Javier",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "4ee561af33a67b0725b60fa9bebf3ff46750da3d44cc5d76abae8a15e6a28818",
-    "/es/": "462be4f38c731a8bb711214040d0439bdf7de22bea5424e23a545a74e04da1bf",
-    "/about/": "182b98e37a8d453d0baed7c15ab66d0344610fbd35ce425db7f159267fe280dc",
-    "/es/about/": "66eeb98b94df496c2704b103e6c5c17bdcca702b4381e8eb796ee19b3779d18f",
-    "/resources/": "a1a507d04acb67c8203cb9ed4fd10e5f878bd7b60bc88e75cac42000618cb4f9",
-    "/es/resources/": "5a9bea23285cda5008999cfef3caf61327a1eed948ef51b4d9826d179413984f"
+    "/": "93223e56cb5a0c2c95851aa720ae6d8bc5d417b7c3bcb89248172e5a5b14d528",
+    "/es/": "3990879e8b3c62a59153101f9f05852e675558439ba98fb4e04c8fd346d03868",
+    "/about/": "a45af2c5ca946db40c1ce091a13d2aeca6e3eecbb90f2df33e41921129d9e544",
+    "/es/about/": "98214f85223694dd12c823a13ecd8051a21e605b3da79ddcc47df2905fc58677",
+    "/resources/": "79d8db344401fa11c3a60e64cad0d01466183c757ebd317dea09a8052e83971e",
+    "/es/resources/": "ffdcfc9d76113624696596d674d0dfc8159d2d800d624dd68c5595301ce656ba"
   },
-  "cssPrefixBytes": 46270,
-  "cssPrefixHash": "b42202422ce8511b24cce4f9c4b56eecacd3d50bb830f2d86fb5b4726bacb7cf",
+  "cssPrefixBytes": 105070,
+  "cssPrefixHash": "849824898e9f169e54009e8dc40630dfe81d5ddb4ed5efe46db9702dccb6cc30",
   "homeShellHashes": {
-    "/": "4ee561af33a67b0725b60fa9bebf3ff46750da3d44cc5d76abae8a15e6a28818",
-    "/es/": "462be4f38c731a8bb711214040d0439bdf7de22bea5424e23a545a74e04da1bf"
+    "/": "8ece206bbe6f370b17ce6f05d3ab2ea68764e7c0776f1032bd68f9a2bd1a7838",
+    "/es/": "060ebe3603978856b855acc7a65bec7b861ef6ebb4ca13da5c5296bb88199af0"
   },
   "resourcesShellHashes": {
-    "/resources/": "46dd1a6ac1ced8a5de8f000874eb945ddd393cc7ca0adb5e3cca6d05993cb840",
-    "/es/resources/": "6714f176e9796ad4b5118b69d8c783c706b12a6fc7a42f1021d5f34063e5be40"
+    "/resources/": "3f55b540920b0a8868ed2b040bf6fb303dd905433807e76983c7992c98051fba",
+    "/es/resources/": "55738863fe116a372ad87afb127ab90e4324d88f45ea4d61b1a341a2c3e2cf69"
   },
   "resourcesFormHashes": {
     "/resources/": "e19767a861744e4080de6efe0aba4f82e1013f3b6ac605bc793ffa9b02a6c273",

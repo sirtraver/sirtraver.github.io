@@ -39,7 +39,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 4,
+  "portfolioOrder": 2,
   "video": {
     "src": "/video/solfa/spot.mp4",
     "poster": "imagenes/solfa-fotograma-spot.webp",
@@ -137,61 +137,6 @@
       "type": "system"
     },
     {
-      "type": "routes",
-      "title": {
-        "es": "Tres maneras de servir un limón.",
-        "en": "Three ways to serve a lemon."
-      },
-      "items": [
-        {
-          "file": "imagenes/solfa-ruta-sol.webp",
-          "name": {
-            "es": "Sol",
-            "en": "Sun"
-          },
-          "text": {
-            "es": "Esencial y luminosa. Un color, un sol y el nombre en pie.",
-            "en": "Essential and bright. One colour, one sun and the name standing up."
-          },
-          "why": {
-            "es": "Se reconoce a dos metros y sostiene la idea de campaña.",
-            "en": "You recognise it from two metres away and it carries the campaign idea."
-          },
-          "chosen": true
-        },
-        {
-          "file": "imagenes/solfa-ruta-limonar.webp",
-          "name": {
-            "es": "Limonar",
-            "en": "Lemon grove"
-          },
-          "text": {
-            "es": "Retro y artesana. Limones ilustrados y verde botella.",
-            "en": "Retro and crafted. Illustrated lemons and bottle green."
-          },
-          "why": {
-            "es": "Es exactamente el código de la categoría.",
-            "en": "It is exactly the category’s code."
-          }
-        },
-        {
-          "file": "imagenes/solfa-ruta-partitura.webp",
-          "name": {
-            "es": "Partitura",
-            "en": "Score"
-          },
-          "text": {
-            "es": "Musical y gráfica. Pentagrama y notas en blanco y negro.",
-            "en": "Musical and graphic. Staves and notes in black and white."
-          },
-          "why": {
-            "es": "Elegante pero fría: se pierden el sol y el sabor.",
-            "en": "Elegant but cold: the sun and the flavour are gone."
-          }
-        }
-      ]
-    },
-    {
       "type": "image",
       "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp"
     },
@@ -263,10 +208,6 @@
           {
             "es": "Sube el sol.",
             "en": "Turn up the sun."
-          },
-          {
-            "es": "¡La explosión más refrescante del verano!",
-            "en": "The most refreshing explosion of the summer!"
           }
         ],
         [
@@ -277,10 +218,6 @@
           {
             "es": "Limón. Gas. Poco azúcar.",
             "en": "Lemon. Fizz. Little sugar."
-          },
-          {
-            "es": "100 % natural con extracto de limón",
-            "en": "100% natural with lemon extract"
           }
         ],
         [
@@ -291,10 +228,6 @@
           {
             "es": "Do, re, mi.",
             "en": "Do, re, mi."
-          },
-          {
-            "es": "¡Descubre nuestros nuevos sabores!",
-            "en": "Discover our new flavours!"
           }
         ],
         [
@@ -305,10 +238,6 @@
           {
             "es": "Frío. Luego, sube el sol.",
             "en": "Cold. Then turn up the sun."
-          },
-          {
-            "es": "Sírvase muy frío",
-            "en": "Serve well chilled"
           }
         ]
       ]
@@ -328,5 +257,7 @@
     "imagenes/solfa-lata-limon.webp",
     "imagenes/solfa-lata-pomelo.webp",
     "imagenes/solfa-lata-mandarina.webp"
-  ]
+  ],
+  "hover": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
+  "coverPosition": "50% 88%"
 }

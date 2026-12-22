@@ -1,26 +1,5 @@
 [
   {
-    "file": "imagenes/solfa-ruta-sol.webp",
-    "caption": {
-      "es": "Ruta de identidad «Sol», la elegida",
-      "en": "“Sun” identity route, the chosen one"
-    }
-  },
-  {
-    "file": "imagenes/solfa-ruta-limonar.webp",
-    "caption": {
-      "es": "Ruta de identidad «Limonar», descartada",
-      "en": "“Lemon grove” identity route, discarded"
-    }
-  },
-  {
-    "file": "imagenes/solfa-ruta-partitura.webp",
-    "caption": {
-      "es": "Ruta de identidad «Partitura», descartada",
-      "en": "“Score” identity route, discarded"
-    }
-  },
-  {
     "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp",
     "caption": {
       "es": "Identidad de SOLFA: logotipo con sol, color y tipografía",

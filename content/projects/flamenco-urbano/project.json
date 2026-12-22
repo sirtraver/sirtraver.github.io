@@ -39,7 +39,7 @@
   "archived": false,
   "order": 2,
   "draft": false,
-  "portfolioOrder": 6,
+  "portfolioOrder": 7,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -147,5 +147,6 @@
     {
       "type": "palette"
     }
-  ]
+  ],
+  "hover": "imagenes/flamenco-urbano-identidad-visual-11.webp"
 }

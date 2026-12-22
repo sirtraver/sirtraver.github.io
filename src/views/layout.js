@@ -1,36 +1,41 @@
 // Document shell shared by all pages: <head> metadata, header, footer.
 import { ARTICLES_PAGE } from '../articles.js';
-import { CANONICAL_HOST, ORIGIN, SHARE_IMAGE, SITE_VERIFICATION, SOCIAL } from '../config.js';
+import { CANONICAL_HOST, ORIGIN, SHARE_IMAGE, SITE_VERIFICATION } from '../config.js';
 import { CONTACT_PAGE, CONTENT, LANGUAGES, PAGES } from '../content.js';
 import { assetUrl } from '../lib/assets.js';
 import { html, jsonLd } from '../lib/html.js';
 import { LEGAL_CONTENT, LEGAL_PAGES } from '../legal.js';
 import { runtime } from '../lib/runtime.js';
-import { sirtraverLogo } from '../brand.js';
+// Keep this small label local to avoid a layout/journey module cycle.
+const mobileCta = { es: 'Cuéntame tu proyecto', en: 'Tell me about your project' };
 const menuLabel = { es: { open: 'Menú', close: 'Cerrar' }, en: { open: 'Menu', close: 'Close' } };
 
 function header(lang, page, alternates) {
   const t = CONTENT[lang];
-  const links = [['home', PAGES.home], ['services', PAGES.services], ['about', PAGES.about]];
   return html`<header class="site-header">
-  <a class="brand" href="${PAGES.home[lang]}" aria-label="${t.brandLabel}">${sirtraverLogo()}</a>
+  <a class="brand" href="${PAGES.home[lang]}" aria-label="${t.brandLabel}"><span class="wordmark">sirtraver</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open="${menuLabel[lang].open}" data-close="${menuLabel[lang].close}">${menuLabel[lang].open}</button>
   <div class="site-menu" id="site-menu">
-  <nav aria-label="${t.mainNavLabel}">${links.map(([key, paths]) => html`<a href="${paths[lang]}"${key === page ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`)}</nav>
-  <a class="header-contact" href="${CONTACT_PAGE[lang]}">${t.nav.contact}</a>
-  <div class="language-links" role="group" aria-label="${t.languageLabel}">${[...LANGUAGES].reverse().map((code) => html`<a href="${alternates[code]}" lang="${code}" hreflang="${code}" aria-label="${code.toUpperCase()} · ${CONTENT[code].switchToThisLanguage}"${code === lang ? html` aria-current="true"` : ''}>${code.toUpperCase()}</a>`)}</div>
+  <nav aria-label="${t.mainNavLabel}">
+    ${[['home', PAGES.home], ['resources', PAGES.resources], ['articles', ARTICLES_PAGE], ['about', PAGES.about]].map(
+      ([key, paths]) => html`<a href="${paths[lang]}"${key === page || (key === 'articles' && page === 'article') ? html` aria-current="page"` : ''}>${t.nav[key]}</a>`,
+    )}
+  </nav>
+  <div class="language-links" role="group" aria-label="${t.languageLabel}">
+    ${[...LANGUAGES].reverse().map((code) => html`<a href="${alternates[code]}" lang="${code}" hreflang="${code}" aria-label="${code.toUpperCase()} · ${CONTENT[code].switchToThisLanguage}"${code === lang ? html` aria-current="true"` : ''}>${code.toUpperCase()}</a>`)}
+  </div>
+  <a class="enquiry-button menu-enquiry" href="${CONTACT_PAGE[lang]}">${mobileCta[lang]} <span aria-hidden="true">→</span></a>
   </div>
 </header>`;
 }
 
 function footer(lang, page) {
   const t = CONTENT[lang];
-  const current = (key) => (page === key ? html` aria-current="page"` : '');
   return html`<footer class="site-footer">
-  <p class="footer-who">${t.footerRole}<br>${t.about.location}</p>
-  <nav aria-label="${t.footerNavLabel}"><a href="${ARTICLES_PAGE[lang]}"${current('articles')}>${t.nav.articles}</a><a href="${PAGES.resources[lang]}"${current('resources')}>${t.nav.resources}</a><a href="${LEGAL_PAGES.legal[lang]}">${LEGAL_CONTENT[lang].footer.legal}</a><a href="${LEGAL_PAGES.privacy[lang]}">${LEGAL_CONTENT[lang].footer.privacy}</a></nav>
-  <nav aria-label="${t.socialLabel}">${[['LinkedIn', SOCIAL.linkedin], ['Behance', SOCIAL.behance], ['Instagram', SOCIAL.instagram]].map(([name, url]) => html`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`)}<a href="${SOCIAL.email}">${SOCIAL.email.replace('mailto:', '')}</a></nav>
-  <p class="footer-year">© ${new Date().getUTCFullYear()} sirtraver</p>
+  <div class="footer-legal">
+    <span>© ${new Date().getUTCFullYear()} sirtraver</span><a href="${PAGES.services[lang]}"${page === 'services' ? html` aria-current="page"` : ''}>${t.nav.services}</a><a href="${PAGES.resources[lang]}"${page === 'resources' ? html` aria-current="page"` : ''}>${t.nav.resources}</a><a href="${LEGAL_PAGES.legal[lang]}">${LEGAL_CONTENT[lang].footer.legal}</a><a href="${LEGAL_PAGES.privacy[lang]}">${LEGAL_CONTENT[lang].footer.privacy}</a>
+  </div>
+  <span>${t.footerRole}</span>
 </footer>`;
 }
 
@@ -47,11 +52,10 @@ function footer(lang, page) {
  * @param {Array<{src: string, data?: object}>} [options.scripts]
  * @param {boolean} [options.noindex]
  * @param {string} [options.mainClass]
- * @param {string} [options.bodyClass]
- * @param {string} [options.bodyStyle]  Theme colours of a case study.
+ * @param {boolean} [options.enquiry]  Fixed contact shortcut on phones (default: section pages).
  * @param {*} options.body
  */
-export function layout({ lang, page, alternates, title, description, shareImage, schema, scripts = [], styles = [], noindex = false, mainClass, bodyClass = '', bodyStyle = '', body }) {
+export function layout({ lang, page, alternates, title, description, shareImage, schema, scripts = [], styles = [], noindex = false, mainClass, enquiry, body }) {
   const t = CONTENT[lang];
   const paths = alternates ?? (page ? PAGES[page] : null);
   const canonical = paths && !noindex ? ORIGIN + paths[lang] : null;
@@ -62,7 +66,8 @@ export function layout({ lang, page, alternates, title, description, shareImage,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="${/--field:(#\w+)/.exec(bodyStyle)?.[1] ?? '#ffffff'}">
+<meta name="theme-color" content="#f8f8f8">
+<meta name="view-transition" content="same-origin">
 <title>${title}</title>
 ${description ? html`<meta name="description" content="${description}">` : ''}
 <meta name="robots" content="${noindex ? 'noindex' : 'index,follow,max-image-preview:large'}">
@@ -77,7 +82,6 @@ ${LANGUAGES.map((code) => html`<link rel="alternate" hreflang="${code}" href="${
 <link rel="apple-touch-icon" sizes="180x180" href="${assetUrl('/assets/apple-touch-icon.png')}">
 <link rel="manifest" href="${assetUrl('/site.webmanifest')}">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-display-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${assetUrl('/assets/site.css')}">
 ${styles.map(src => html`<link rel="stylesheet" href="${assetUrl(src)}">`)}
 ${canonical
@@ -105,17 +109,18 @@ ${schema ? jsonLd(schema) : ''}
 ${runtime().analytics ? html`<script defer src="${runtime().analytics.src}" data-website-id="${runtime().analytics.websiteId}" data-domains="${CANONICAL_HOST}"></script>
 <script defer src="${assetUrl('/assets/track.js')}"></script>` : ''}
 <script src="${assetUrl('/assets/language.js')}"></script>
-${[{ src: '/assets/site.js' }, ...scripts].map(
+${[{ src: '/assets/site.js' }, { src: '/assets/navigation.js' }, ...scripts].map(
   ({ src, data = {} }) =>
     html`<script defer src="${assetUrl(src)}"${Object.entries(data).map(([key, value]) => html` data-${key}="${value}"`)}></script>\n`,
 )}</head>
-<body${bodyClass ? html` class="${bodyClass}"` : ''}${bodyStyle ? html` style="${bodyStyle}"` : ''}>
+<body>
 <a class="skip" href="#main">${t.skip}</a>
 ${header(lang, page, paths ?? PAGES.home)}
 <main id="main"${mainClass ? html` class="${mainClass}"` : ''}>
 ${body}
 </main>
 ${footer(lang, page)}
+${enquiry ?? (page && !alternates) ? html`<!-- journey:mobile --><a class="mobile-enquiry" href="${CONTACT_PAGE[lang]}">${mobileCta[lang]} <span aria-hidden="true">→</span></a><!-- /journey:mobile -->` : ''}
 </body>
 </html>
 `;

@@ -37,7 +37,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 9,
+  "portfolioOrder": 6,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -130,5 +130,6 @@
     {
       "type": "palette"
     }
-  ]
+  ],
+  "hover": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp"
 }

@@ -1,6 +1,8 @@
-# Propuesta en revisión — versión 60 (22 de diciembre de 2026)
+# Propuesta en revisión — versión 61 (22 de diciembre de 2026)
 
-Javier pide un rediseño general que mantenga la estructura y eleve las fichas de proyecto. La propuesta está en la rama `rediseno`. **No está aprobada ni publicada:** hasta que Javier la confirme, la referencia aprobada sigue siendo la de abajo.
+Javier descartó el rediseño completo de la v60: quiere su web de siempre (portada, cabecera, estructura) mejorada, no rehecha. De la v60 se quedan solo las fichas de proyecto, con estos cambios suyos: el espacio superior reservado al showreel, sin ideas descartadas, Gigantes con todas sus fotos y en color, y superposición vertical al hacer scroll.
+
+**No está aprobada ni publicada:** hasta que Javier la confirme, la referencia aprobada sigue siendo la de abajo.
 
 # Plantilla definitiva — versión 38
 

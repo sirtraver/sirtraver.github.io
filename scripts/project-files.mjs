@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const PROJECTS_DIR = fileURLToPath(new URL('../content/projects/', import.meta.url));
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
-const SCENES = ['cover', 'text', 'statement', 'image', 'row', 'split', 'routes', 'voice', 'system', 'spots', 'piece', 'palette'];
+const SCENES = ['cover', 'text', 'statement', 'image', 'row', 'split', 'voice', 'system', 'spots', 'piece', 'palette'];
 const CATEGORIES = ['Visual identity', 'Visual design'];
 const optionalJson = async (file) => {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); }
@@ -92,7 +92,6 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
       if (!SCENES.includes(scene?.type)) fail(`scenes: tipo desconocido ${scene?.type}`);
       if (scene.file) check(scene.file);
       (scene.files ?? []).forEach(check);
-      if (scene.type === 'routes') scene.items.forEach((item) => { check(item.file); if (!['name', 'text', 'why'].every((key) => bilingualText(item[key]))) fail('scenes: cada ruta necesita name, text y why en español e inglés'); });
       for (const key of ['title', 'text']) if (scene[key] !== undefined && !bilingualText(scene[key])) fail(`scenes: ${key} debe estar en español e inglés`);
     }
     (data.systemFiles ?? []).forEach(check);

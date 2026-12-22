@@ -35,7 +35,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 7,
+  "portfolioOrder": 5,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -124,5 +124,6 @@
     "imagenes/olmedo-clasico-cartel-la-vengadora-de-las-mujeres.webp",
     "imagenes/olmedo-clasico-cartel-timon-de-atenas.webp",
     "imagenes/olmedo-clasico-cartel-el-retablo-de-las-maravillas.webp"
-  ]
+  ],
+  "hover": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp"
 }

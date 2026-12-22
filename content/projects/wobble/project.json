@@ -26,7 +26,7 @@
   "archived": true,
   "order": 2,
   "draft": false,
-  "portfolioOrder": 11,
+  "portfolioOrder": 9,
   "tools": [],
   "palette": [
     {
@@ -91,5 +91,6 @@
         "imagenes/wobble-diseno-visual-08.webp"
       ]
     }
-  ]
+  ],
+  "hover": "imagenes/wobble-diseno-visual-07.webp"
 }

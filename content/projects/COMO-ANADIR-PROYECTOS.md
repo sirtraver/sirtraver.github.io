@@ -34,7 +34,7 @@ Una imagen con texto en un idioma (por ejemplo una lámina de estrategia) puede 
 
 ## Selección y explicación del proyecto
 
-Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada los muestra en ese orden, con su color y su logotipo; los proyectos anteriores (`archived: true`) pasan al Archivo y conservan sus páginas propias.
+Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada los muestra en ese orden, a dos columnas; los proyectos anteriores (`archived: true`) pasan al Archivo y conservan sus páginas propias.
 
 Puedes añadir `caseStudy` con secciones bilingües para explicar el concepto y sus aplicaciones. Se muestra en la página propia:
 
@@ -55,16 +55,30 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 ## Composición de la página del proyecto
 
-**Plantilla v60 (escenas).** Cada caso ocupa la página con su propio color y se monta con una lista de escenas en `project.json`. Si un proyecto no tiene `scenes`, la web usa la galería y el relato (`caseStudy`) como hasta ahora.
+**Fichas por paneles (v61).** Arriba, el espacio del showreel. Debajo, las escenas del caso: cada una es un panel que se queda fijo mientras el siguiente sube y lo cubre. Se montan con una lista en `project.json`. Si un proyecto no tiene `scenes`, la web enseña todas sus imágenes en paneles.
 
-- `"line"`: una frase bilingüe. Es el titular del caso y el texto del muestrario de la portada.
-- `"theme"`: los colores de la página. `field` y `onField` para la apertura; `ground` e `ink` para el cuerpo; `logo`, los colores que admite el logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo. `coverPosition` (opcional) encuadra la portada, p. ej. `"50% 30%"`.
-- El logotipo es una máscara WebP con transparencia en `public/assets/logos/<proyecto>.webp`. Si no existe, la apertura usa el nombre en texto.
+**Showreel.** Guarda el MP4 en `public/video/<proyecto>/` y añade a `project.json`:
+
+```json
+"film": {
+  "src": "/video/remilgo/showreel.mp4",
+  "poster": "imagenes/remilgo-showreel.webp",
+  "aspect": "16:9",
+  "date": "2027-01-15",
+  "caption": { "es": "La marca en 30 segundos.", "en": "The brand in 30 seconds." }
+}
+```
+
+Ocupa todo el ancho, arranca solo y sin sonido, y tiene botones para pausar y para oírlo. El póster tiene que figurar en `galeria.json`; `date` es el día de publicación. Mientras no haya showreel, el logotipo (o la portada, si el proyecto no tiene logotipo) ocupa ese mismo espacio.
+
+- `"line"`: una frase bilingüe. Es el titular del caso.
+- `"theme"`: los colores de la página. `field` y `onField`, para la apertura y las frases grandes; `ground` e `ink`, para el resto; `logo`, los colores del logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo.
+- El logotipo es una máscara WebP con transparencia en `public/assets/logos/<proyecto>.webp`, dada de alta en `src/brand.js`.
 
 ```json
 "scenes": [
   { "type": "cover" },
-  { "type": "statement", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
+  { "type": "text", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
   { "type": "system" },
   { "type": "split", "file": "imagenes/01.webp", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
   { "type": "row", "files": ["imagenes/02.webp", "imagenes/03.webp"] },
@@ -76,31 +90,16 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 | Escena | Para qué sirve |
 | --- | --- |
-| `cover` | Portada a todo el ancho. Detrás se coloca la película del caso, si la hay. |
-| `text`, `statement` | Texto en columna o idea principal en grande. |
-| `image` | Una imagen. `bleed`: a sangre. `keep`: lámina completa, sin recortar. |
+| `cover` | Portada a todo el ancho. |
+| `text`, `statement` | Texto de apertura o frase en grande sobre el color de la marca. |
+| `image` | Una imagen. `bleed`: a sangre, en su propio panel. `keep`: lámina completa, sin recortar. |
 | `row` | De dos a cinco imágenes en fila, a la misma altura. |
 | `split` | Texto e imagen. `stack`: la imagen debajo, a todo el ancho. |
-| `routes` | Rutas exploradas: la elegida y las descartadas, con su porqué. |
-| `voice` | Tono de voz: «Así sí» y «Así no». |
+| `voice` | Tono de voz: situación y frase. |
 | `system` | Pieza de marca en vivo del proyecto (`src/views/systems.js`). |
-| `spots`, `piece`, `palette` | Vídeos, pieza interactiva y colores. |
+| `spots`, `palette` | Spots con controles y colores. |
 
-Una imagen que cambia con el idioma se escribe `{ "es": "imagenes/a.webp", "en": "imagenes/a-en.webp" }`. Todas las imágenes de las escenas tienen que estar en `galeria.json`, con su pie bilingüe, que también es el texto alternativo.
-
-**Película del caso.** Para añadir el vídeo que acompaña a un proyecto, guarda el MP4 en `public/video/<proyecto>/` y el póster en `imagenes/`, y añade a `project.json`:
-
-```json
-"film": {
-  "src": "/video/remilgo/pelicula.mp4",
-  "poster": "imagenes/remilgo-pelicula.webp",
-  "aspect": "16:9",
-  "date": "2027-01-15",
-  "caption": { "es": "La marca en 30 segundos.", "en": "The brand in 30 seconds." }
-}
-```
-
-Aparece justo después de la portada, a todo el ancho y con controles. `date` es el día de publicación y el póster también tiene que figurar en `galeria.json`.
+Las filas e imágenes sueltas seguidas comparten panel. Una imagen que cambia con el idioma se escribe `{ "es": "imagenes/a.webp", "en": "imagenes/a-en.webp" }`. Todas las imágenes tienen que estar en `galeria.json`, con su pie bilingüe, que también es el texto alternativo. En series de fotos, añade `"wide": true` para publicarlas a 2400 px.
 
 Otros campos de `project.json`:
 
@@ -108,9 +107,10 @@ Otros campos de `project.json`:
   ```json
   "palette": [{ "name": { "es": "Carmín", "en": "Carmine" }, "hex": "#C61F2E", "share": 15 }]
   ```
+- `"hover"`: imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada.
 - `"result"`: cierre del caso. Explica qué demuestra, sin clientes, cifras ni resultados inventados. La etiqueta «Proyecto conceptual» sale sola con `"conceptual": true`.
 
-**Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) puede mostrarse al principio de la galería. Carga al acercarse y solo arranca cuando se pulsa:
+**Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) ocupa el espacio del showreel y solo arranca cuando se pulsa:
 
 ```json
 "piece": {

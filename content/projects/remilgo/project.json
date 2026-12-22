@@ -203,5 +203,7 @@
     {
       "type": "palette"
     }
-  ]
+  ],
+  "hover": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
+  "coverPosition": "65% 45%"
 }

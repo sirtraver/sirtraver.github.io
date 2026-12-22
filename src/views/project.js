@@ -1,5 +1,6 @@
-// Case study page: an opening in the brand's own colour with its logo, a sequence of scenes (scenes.js)
-// edited per project in project.json, credits, and the next brand as the way out.
+// Case study page. The top is reserved for the project's showreel (project.json → film); until it exists the logo
+// holds the same space. Below, scenes edited per project (scenes.js) as panels that slide over each other (case.js),
+// then credits and the next brand.
 import { hasLogo, themedLogo } from '../brand.js';
 import { ORIGIN, PERSON_ID } from '../config.js';
 import { CONTACT_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
@@ -10,7 +11,7 @@ import { largestUrl } from '../lib/picture.js';
 import { layout } from './layout.js';
 import { breadcrumbs, graph, person, website } from './schema.js';
 import { visibleBreadcrumbs } from './journey.js';
-import { galleryAlt, renderScenes } from './scenes.js';
+import { galleryAlt, panel, renderScenes, showreel } from './scenes.js';
 
 export const themeStyle = (project) => {
   const theme = project.theme ?? { field: '#111111', onField: '#ffffff', ground: '#ffffff', ink: '#111111' };
@@ -70,7 +71,7 @@ function schema(project, lang, path, name, description) {
     caption: galleryAlt(image, index, forLang(project.images, lang).length, name, lang, t.project.imageAlt),
     ...rights,
   }));
-  const videoNodes = project.videos.map((video, index) => ({
+  const videoNodes = [...(project.film && !project.videos.some((video) => video.src === project.film.src) ? [project.film] : []), ...project.videos].map((video, index) => ({
     '@type': 'VideoObject',
     '@id': `${pageUrl}#video-${index + 1}`,
     name: `${name} · ${video.title?.[lang] || `Spot ${video.aspect}`}`,
@@ -148,30 +149,34 @@ export function projectPage(project, siblings, lang) {
   const next = siblings.length > 1 && index >= 0 ? siblings[(index + 1) % siblings.length] : null;
   const cover = project.cover;
 
+  const theme = themeStyle(project);
+  const body = html`<article class="case case--${project.slug}" style="${theme}">
+  ${visibleBreadcrumbs(lang, name)}
+  ${panel(html`<header class="opening${project.film ? ' has-film' : ''}">
+    ${showreel(project, lang, t.project, name)}
+    <div class="opening-text">
+      <h1>${name}</h1>
+      <p class="opening-line">${project.line[lang] || intro}</p>
+      <p class="opening-facts">${category}, ${project.year}${project.conceptual ? html`<br>${t.project.conceptual}` : ''}</p>
+    </div>
+  </header>`, 'panel--field')}
+  ${renderScenes(project, lang, t.project, name)}
+  ${panel(credits(project, lang, t.project))}
+  ${next ? panel(html`<nav class="next-project" aria-label="${t.project.pagerLabel}"><a href="${projectPath(next, lang)}" rel="next"><span class="next-label">${t.project.next}: ${projectName(next, lang)}</span>${hasLogo(next.slug) ? themedLogo(next) : html`<span class="next-name" aria-hidden="true">${projectName(next, lang)}</span>`}</a></nav>`, 'panel--field', themeStyle(next)) : ''}
+</article>
+`;
+
   return layout({
     lang,
     page: 'home',
-    bodyClass: `case case--${project.slug}${project.theme?.mono ? ' case--mono' : ''}`,
-    bodyStyle: themeStyle(project),
+    mainClass: 'case-main',
     alternates: { en: projectPath(project, 'en'), es: projectPath(project, 'es') },
     title: `${name} · ${category} — Javier Traver`,
     description,
     shareImage: { url: absoluteUrl(cover.og ?? largestUrl(cover)), ...(cover.og ? { width: 1200, height: 630 } : {}), alt: name },
     schema: schema(project, lang, path, name, description),
-    body: html`<article class="project-page">
-  <header class="opening">
-    ${visibleBreadcrumbs(lang, name)}
-    ${hasLogo(project.slug) ? themedLogo(project, 'opening-logo') : ''}
-    <div class="opening-text${hasLogo(project.slug) ? '' : ' opening-text--name'}">
-      <h1>${name}</h1>
-      <p class="opening-line">${project.line[lang] || intro}</p>
-      <p class="opening-facts">${category}, ${project.year}${project.conceptual ? html`<br>${t.project.conceptual}` : ''}</p>
-    </div>
-  </header>
-  ${renderScenes(project, lang, t.project, name)}
-  ${credits(project, lang, t.project)}
-  ${next ? html`<nav class="next-project" aria-label="${t.project.pagerLabel}" style="${themeStyle(next)}"><a href="${projectPath(next, lang)}" rel="next"><span class="next-label">${t.project.next}: ${projectName(next, lang)}</span>${hasLogo(next.slug) ? themedLogo(next) : html`<span class="next-name" aria-hidden="true">${projectName(next, lang)}</span>`}</a></nav>` : ''}
-</article>
-`,
+    styles: ['/assets/case.css'],
+    scripts: [{ src: '/assets/case.js' }],
+    body,
   });
 }

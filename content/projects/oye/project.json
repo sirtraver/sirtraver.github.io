@@ -39,7 +39,7 @@
   "behance": "",
   "featured": false,
   "archived": false,
-  "portfolioOrder": 2,
+  "portfolioOrder": 1,
   "video": [
     {
       "src": "/video/oye/spot-vertical.mp4",
@@ -132,61 +132,6 @@
       "type": "system"
     },
     {
-      "type": "routes",
-      "title": {
-        "es": "Tres maneras de sonar. Se quedó la que no parecía un aparato.",
-        "en": "Three ways to sound. The one that didn’t look like a gadget stayed."
-      },
-      "items": [
-        {
-          "file": "imagenes/oye-ruta-canto.webp",
-          "name": {
-            "es": "Canto",
-            "en": "Pebble"
-          },
-          "text": {
-            "es": "Tranquila y táctil. Un trazo único, como el relieve sobre el tejido.",
-            "en": "Calm and tactile. A single stroke, like the relief on the fabric."
-          },
-          "why": {
-            "es": "Es la única que hace del objeto y de la marca la misma cosa.",
-            "en": "It is the only one that makes the object and the brand the same thing."
-          },
-          "chosen": true
-        },
-        {
-          "file": "imagenes/oye-ruta-onda.webp",
-          "name": {
-            "es": "Onda",
-            "en": "Wave"
-          },
-          "text": {
-            "es": "Técnica y nocturna. Ondas de sonido, negro y lima eléctrico.",
-            "en": "Technical and nocturnal. Sound waves, black and electric lime."
-          },
-          "why": {
-            "es": "Vuelve a parecer un aparato, justo el código que había que evitar.",
-            "en": "It looks like a gadget again, exactly the code to avoid."
-          }
-        },
-        {
-          "file": "imagenes/oye-ruta-ceramica.webp",
-          "name": {
-            "es": "Cerámica",
-            "en": "Ceramic"
-          },
-          "text": {
-            "es": "Cálida y doméstica. Serif clásica y terracota, objeto de decoración.",
-            "en": "Warm and domestic. Classic serif and terracotta, a decorative object."
-          },
-          "why": {
-            "es": "Funciona en casa, pero pierde lo portátil: se confunde con un jarrón.",
-            "en": "It works at home but loses the portable side: it could be a vase."
-          }
-        }
-      ]
-    },
-    {
       "type": "image",
       "file": "imagenes/oye-identidad-construccion-logotipo-colores-tipografia.webp"
     },
@@ -259,10 +204,6 @@
           {
             "es": "Pasa desapercibido. Hasta que suena.",
             "en": "It goes unnoticed. Until it plays."
-          },
-          {
-            "es": "¡Sonido 360° brutal con graves potentes!",
-            "en": "Brutal 360° sound with powerful bass!"
           }
         ],
         [
@@ -273,10 +214,6 @@
           {
             "es": "Para todo el día.",
             "en": "All day long."
-          },
-          {
-            "es": "20 h de autonomía extrema",
-            "en": "20 h of extreme battery life"
           }
         ],
         [
@@ -287,10 +224,6 @@
           {
             "es": "Un botón. Y todo lo demás, oye.",
             "en": "One button. And everything else, listen."
-          },
-          {
-            "es": "Control intuitivo multifunción",
-            "en": "Intuitive multifunction control"
           }
         ],
         [
@@ -301,10 +234,6 @@
           {
             "es": "Este color se ha escondido. Vuelve pronto.",
             "en": "This colour is hiding. Back soon."
-          },
-          {
-            "es": "Sin stock",
-            "en": "Out of stock"
           }
         ]
       ]
@@ -324,5 +253,7 @@
     "imagenes/oye-color-piedra.webp",
     "imagenes/oye-color-carbon.webp",
     "imagenes/oye-color-arena.webp"
-  ]
+  ],
+  "hover": "imagenes/oye-altavoz-escritorio-estudio.webp",
+  "coverPosition": "50% 70%"
 }

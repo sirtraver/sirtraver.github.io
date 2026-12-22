@@ -35,7 +35,7 @@
   "featured": false,
   "archived": false,
   "draft": false,
-  "portfolioOrder": 10,
+  "portfolioOrder": 8,
   "tools": [
     "Affinity",
     "ChatGPT",
@@ -112,5 +112,6 @@
       "file": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
       "bleed": true
     }
-  ]
+  ],
+  "hover": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp"
 }

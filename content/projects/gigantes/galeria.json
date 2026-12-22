@@ -4,14 +4,40 @@
     "caption": {
       "es": "Contrapicado de una torre de bandas oscuras y claras bajo un cielo con nubes.",
       "en": "Low-angle view of a tower with dark and light bands beneath a cloudy sky."
-    }
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-02.webp",
+    "caption": {
+      "es": "Fachada de vidrio azul con líneas convergentes y reflejos del cielo.",
+      "en": "Blue glass façade with converging lines and sky reflections."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-03.webp",
+    "caption": {
+      "es": "Torre de vidrio de contorno curvo recortada contra el cielo azul.",
+      "en": "Curved glass tower set against a blue sky."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-04.webp",
     "caption": {
       "es": "Vista ascendente de una torre curva con módulos horizontales repetidos.",
       "en": "Upward view of a curved tower with repeated horizontal modules."
-    }
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-05.webp",
+    "caption": {
+      "es": "Fachada con estructura diagonal vista desde la base.",
+      "en": "Façade with a diagonal structure viewed from its base."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-06.webp",
@@ -22,32 +48,108 @@
     "wide": true
   },
   {
-    "file": "imagenes/gigantes-diseno-visual-05.webp",
+    "file": "imagenes/gigantes-diseno-visual-07.webp",
     "caption": {
-      "es": "Fachada con estructura diagonal vista desde la base.",
-      "en": "Façade with a diagonal structure viewed from its base."
-    }
+      "es": "Líneas verticales de una fachada clara dirigen la mirada hacia las nubes.",
+      "en": "Vertical lines on a light façade lead the eye towards the clouds."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-08.webp",
     "caption": {
       "es": "Edificio oscuro de geometría curva y superficies de vidrio.",
       "en": "Dark building with curved geometry and glass surfaces."
-    }
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-09.webp",
+    "caption": {
+      "es": "Vista de esquina de un edificio oscuro bajo un cielo nuboso.",
+      "en": "Corner view of a dark building beneath a cloudy sky."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-10.webp",
+    "caption": {
+      "es": "Encuadre ascendente de fachadas claras y rojizas con ventanas repetidas.",
+      "en": "Upward framing of light and reddish façades with repeated windows."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-11.webp",
+    "caption": {
+      "es": "Fachada clara de balcones y ornamentación bajo el cielo azul.",
+      "en": "Light façade with balconies and ornament beneath a blue sky."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-12.webp",
+    "caption": {
+      "es": "Edificio de fachada clara y rojiza recortado contra las nubes.",
+      "en": "Building with a light and reddish façade set against clouds."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-13.webp",
+    "caption": {
+      "es": "Encuentro de dos fachadas de ventanas y balcones vistas desde abajo.",
+      "en": "Meeting of two windowed and balconied façades viewed from below."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-14.webp",
+    "caption": {
+      "es": "Perspectiva ascendente de una fachada clara con balcones y relieves.",
+      "en": "Upward perspective of a light façade with balconies and reliefs."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-15.webp",
+    "caption": {
+      "es": "Edificio de esquina visto desde abajo con líneas verticales convergentes.",
+      "en": "Corner building viewed from below with converging vertical lines."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-16.webp",
     "caption": {
       "es": "Fachada ornamental con balcones y volumen curvo en la esquina.",
       "en": "Ornamental façade with balconies and a curved corner volume."
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-17.webp",
     "caption": {
       "es": "Vista ascendente de una esquina curva con bandas horizontales.",
       "en": "Upward view of a curved corner with horizontal bands."
-    }
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-18.webp",
+    "caption": {
+      "es": "Fachada clara con ornamentación superior frente a un cielo con nubes.",
+      "en": "Light façade with upper ornament against a cloudy sky."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-19.webp",
+    "caption": {
+      "es": "Edificio de vidrio con estructura vertical oscura y remate superior.",
+      "en": "Glass building with a dark vertical structure and upper crown."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-20.webp",
@@ -58,17 +160,35 @@
     "wide": true
   },
   {
-    "file": "imagenes/gigantes-diseno-visual-19.webp",
+    "file": "imagenes/gigantes-diseno-visual-21.webp",
     "caption": {
-      "es": "Edificio de vidrio con estructura vertical oscura y remate superior.",
-      "en": "Glass building with a dark vertical structure and upper crown."
-    }
+      "es": "Torre oscura de ventanas repetidas vista desde un lateral.",
+      "en": "Dark tower with repeated windows viewed from one side."
+    },
+    "wide": true
   },
   {
     "file": "imagenes/gigantes-diseno-visual-22.webp",
     "caption": {
       "es": "Fachada de vidrio curvo que refleja el cielo y las nubes.",
       "en": "Curved glass façade reflecting sky and clouds."
-    }
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-23.webp",
+    "caption": {
+      "es": "Encuadre diagonal de planos de vidrio y estructura de fachada.",
+      "en": "Diagonal framing of glass planes and façade structure."
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/gigantes-diseno-visual-24.webp",
+    "caption": {
+      "es": "Contrapicado de fachada acristalada con líneas verticales y cielo azul.",
+      "en": "Low-angle view of a glazed façade with vertical lines and blue sky."
+    },
+    "wide": true
   }
 ]

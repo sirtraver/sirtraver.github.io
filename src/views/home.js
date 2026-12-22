@@ -1,39 +1,48 @@
 import { ORIGIN, PERSON_ID } from '../config.js';
-import { hasLogo, themedLogo } from '../brand.js';
 import { ARCHIVE_PAGE, CONTACT_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
 import { absoluteUrl, assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { largestUrl, picture } from '../lib/picture.js';
 import { layout } from './layout.js';
 import { breadcrumbs, graph, itemList, person, portraitImage, webPage, website } from './schema.js';
-import { themeStyle } from './project.js';
+import { sectionIntro } from './section-intro.js';
+import { JOURNEY } from './journey.js';
 
 const imageId = (project) => `${absoluteUrl('/')}#project-image-${project.slug}`;
 
-const kind = (project, lang) => `${CONTENT[lang].categories[project.category] ?? project.category}${project.conceptual ? `, ${CONTENT[lang].project.conceptual.toLowerCase()}` : ''}`;
+// Two equal columns on every screen wider than a phone.
+const CARD_SIZES = '(max-width: 700px) calc(100vw - 32px), (max-width: 1360px) calc(50vw - 60px), 620px';
 
-// Silent loops cut from the published spots; they play only while on screen (site.js).
-const LOOPS = { oye: '16 / 9', brasa: '16 / 9', colorsplash: '16 / 9', solfa: '4 / 5', kudake: '4 / 5' };
+export const categoryLine = (project, lang) => `${CONTENT[lang].categories[project.category] ?? project.category} · ${project.year}${project.conceptual ? ` · ${CONTENT[lang].project.conceptual}` : ''}`;
+const cardKind = (project, lang) => `${CONTENT[lang].categories[project.category] ?? project.category}${project.conceptual ? ` · ${CONTENT[lang].project.conceptual}` : ''}`;
 
-export function projectCard(project, lang, { span = '', sizes = '(max-width: 700px) calc(100vw - 32px), 50vw', loop = false } = {}) {
+// Most saturated colour of the project's own palette; tints its card and case study. Empty without a palette.
+export function projectAccent(project) {
+  let best = '';
+  let bestChroma = 0.18;
+  for (const { hex } of project.palette ?? []) {
+    const match = /^#([0-9A-F]{6})$/i.exec(hex);
+    if (!match) continue;
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(match[1].slice(i, i + 2), 16) / 255);
+    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+    if (chroma > bestChroma) [best, bestChroma] = [hex, chroma];
+  }
+  return best;
+}
+export const accentStyle = (project) => (projectAccent(project) ? `--accent:${projectAccent(project)}` : '');
+
+// Shared by the card cover and the case-study hero so the View Transition can morph one into the other.
+export const coverTransition = (project) => `view-transition-name:cover-${project.slug}`;
+
+// Silent loops cut from the published spots: they play over the hover image while the pointer is on the card (site.js).
+const LOOPS = new Set(['oye', 'brasa', 'colorsplash', 'solfa', 'kudake']);
+
+export function projectCard(project, lang, { priority = false } = {}) {
   const name = projectName(project, lang);
-  const film = loop && LOOPS[project.slug] ? html`<video class="card-loop" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="${assetUrl(`/video/loops/${project.slug}.mp4`)}"></video>` : '';
-  return html`<a class="project-card ${span}${project.theme?.mono ? ' project-card--mono' : ''}" href="${projectPath(project, lang)}" data-project="${project.slug}" style="${themeStyle(project)}"><div class="card-media">${picture(project.cover, { alt: `${name} — Javier Traver`, sizes })}${film}</div><h3>${name}</h3><p>${project.line[lang] || project.intro[lang]}</p><p class="card-kind">${kind(project, lang)}</p></a>`;
+  const sizes = CARD_SIZES;
+  const hover = project.hover ? html`<div class="card-hover" aria-hidden="true">${picture(project.hover, { alt: '', sizes })}${LOOPS.has(project.slug) ? html`<video class="card-loop" muted loop playsinline preload="none" tabindex="-1" data-src="${assetUrl(`/video/loops/${project.slug}.mp4`)}"></video>` : ''}</div>` : '';
+  return html`<a class="project-card" href="${projectPath(project, lang)}" data-project="${project.slug}"${accentStyle(project) ? html` style="${accentStyle(project)}"` : ''}><div class="card-media" style="${coverTransition(project)}${project.coverPosition ? `;--cover-position:${project.coverPosition}` : ''}">${picture(project.cover, { alt: name, sizes, priority })}${hover}</div><div class="card-caption"><h3>${name}</h3><span class="card-year">${project.year}</span></div><p>${cardKind(project, lang)}</p></a>`;
 }
-
-// The sampler: every brand as a strip of its own colour with its logo. It doubles as an index.
-function sampler(projects, lang, label) {
-  return html`<nav class="sampler" aria-label="${label}">${projects.map((project, i) => html`<a href="${projectPath(project, lang)}" style="${themeStyle(project)};--i:${i}" aria-label="${projectName(project, lang)}">${project.cover ? html`<span class="sampler-photo">${picture(project.cover, { alt: '', sizes: '(max-width: 900px) 50vw, 34vw' })}</span>` : ''}${hasLogo(project.slug) ? themedLogo(project) : html`<strong>${projectName(project, lang)}</strong>`}</a>`)}</nav>`;
-}
-
-function abilities(projects, lang, t) {
-  const bySlug = new Map(projects.map((p) => [p.slug, p]));
-  return html`<section class="abilities"><h2>${t.abilitiesTitle}</h2><dl>${t.abilities.map(([name, slugs]) => html`<div><dt>${name}</dt><dd>${slugs.map((slug) => bySlug.get(slug)).filter(Boolean).map((p) => html`<a href="${projectPath(p, lang)}">${projectName(p, lang)}</a> `)}</dd></div>`)}</dl></section>`;
-}
-
-// Editorial edit of the grid: full rows and uneven pairs, in portfolio order.
-const SPANS = ['span-full', 'span-7', 'span-5', 'span-5', 'span-7', 'span-full', 'span-5', 'span-7', 'span-7', 'span-5'];
-const WIDTH = { full: '100vw', 7: '58vw', 5: '42vw' };
 
 function schema(lang, projects) {
   const t = CONTENT[lang].home;
@@ -82,30 +91,23 @@ function schema(lang, projects) {
 /**
  * @param {'en'|'es'} lang
  * @param {object} data
- * @param {object[]} data.projects  Active projects, in portfolio order.
- * @param {object[]} [data.archived]  Earlier projects, linked from the discipline index.
+ * @param {object[]} data.projects  Active projects, newest first.
+ * @param {number} [data.archived]  How many earlier projects live in the archive.
  */
-export function homePage(lang, { projects, archived = [] }) {
+export function homePage(lang, { projects, archived = 0 }) {
   const t = CONTENT[lang].home;
   return layout({
     lang,
     page: 'home',
-    bodyClass: 'page-home',
     title: t.title,
     description: t.description,
     schema: schema(lang, projects),
-    body: html`<section class="home-hero"><h1>${t.heading}</h1><div><p>${t.lead}</p><p class="home-available">${t.available}</p></div></section>
-${sampler(projects, lang, t.samplerLabel)}
-<section class="home-work" aria-labelledby="work-title">
-<header><h2 id="work-title">${t.workTitle}</h2><p>${t.workNote}</p><button type="button" class="motion-toggle" data-motion hidden data-pause="${t.pause}" data-resume="${t.resume}">${t.pause}</button></header>
-<div class="project-grid">${projects.map((p, i) => {
-      const span = SPANS[i % SPANS.length];
-      return projectCard(p, lang, { span, loop: span !== 'span-full', sizes: `(max-width: 700px) calc(100vw - 32px), ${WIDTH[span.slice(5)]}` });
-    })}</div>
-${archived.length ? html`<p class="archive-link"><a class="text-link" href="${ARCHIVE_PAGE[lang]}">${t.archive}</a></p>` : ''}
-</section>
-${abilities([...projects, ...archived], lang, t)}
-<section class="home-contact"><h2>${t.contactTitle}</h2><p>${t.contactText}</p><p class="contact-links"><a class="button" href="${CONTACT_PAGE[lang]}">${t.contactCta}</a><a class="text-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${CONTENT[lang].about.cvLink}</a></p></section>
+    // Cards are plain links to the case studies; the transition between them is a View Transition (site.css).
+    body: html`${sectionIntro(lang, t.heading, html`${t.lead} <strong>${t.available}</strong>`)}
+<div class="work-heading"><h2>${t.workTitle}<span class="work-count" data-count="${String(projects.length).padStart(2, '0')}" aria-hidden="true"></span></h2><span>${t.workOrder}</span></div>
+<section class="project-grid project-grid--editorial" aria-label="${t.gridLabel}" data-cursor-label="${t.viewProject}">${projects.map((p, i) => projectCard(p, lang, { priority: i === 0 }))}</section>
+${archived ? html`<p class="archive-link"><a class="more-button" href="${ARCHIVE_PAGE[lang]}">${t.archive} <span aria-hidden="true">→</span></a></p>` : ''}
+<section class="home-closing" aria-labelledby="closing-title"><h2 id="closing-title">${t.contactTitle}</h2><div><p>${t.contactText}</p><p class="home-closing-links"><a class="enquiry-button" href="${CONTACT_PAGE[lang]}">${JOURNEY[lang].shortCta} <span aria-hidden="true">→</span></a><a href="${lang === 'es' ? '/cv/' : '/resume/'}">${CONTENT[lang].about.cvLink}</a></p></div></section>
 `,
   });
 }

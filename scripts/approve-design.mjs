@@ -9,7 +9,7 @@ import { get, offline, withFetch } from '../tests/helpers.mjs';
 const [version = 'unversioned', note = ''] = process.argv.slice(2);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 // Same normalisation as tests/approved-design.test.mjs.
-const normalize = (html) => html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1].replace(/<!-- journey:(hero|mobile) -->[\s\S]*?<!-- \/journey:\1 -->\n?/g, '').replace(/^[ \t]*<!-- curriculum:access -->[\s\S]*?<!-- \/curriculum:access -->\n?/gm, '').replace(/(<form class="launch-form"[^>]*?) data-redirect="[^"]*"/, '$1').replace(/(<a href="[^"?]*)(" lang="(en|es)" hreflang="\3")/g, '$1?lang=$3$2').replace(/\?v=[a-zA-Z0-9-]+/g, '?v=VERSION').replace(/© \d{4}/g, '© YEAR');
+const normalize = (html) => html.match(/<body>([\s\S]*?)<\/body>/)[1].replace(/<!-- journey:(hero|mobile) -->[\s\S]*?<!-- \/journey:\1 -->\n?/g, '').replace(/^[ \t]*<!-- curriculum:access -->[\s\S]*?<!-- \/curriculum:access -->\n?/gm, '').replace(/(<form class="launch-form"[^>]*?) data-redirect="[^"]*"/, '$1').replace(/(<a href="[^"?]*)(" lang="(en|es)" hreflang="\3")/g, '$1?lang=$3$2').replace(/\?v=[a-zA-Z0-9-]+/g, '?v=VERSION').replace(/© \d{4}/g, '© YEAR');
 
 const baselineFile = new URL('../docs/approved-design-v34.json', import.meta.url);
 const templateFile = new URL('../docs/plantilla-definitiva-v38.json', import.meta.url);

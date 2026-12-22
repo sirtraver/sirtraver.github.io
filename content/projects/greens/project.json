@@ -37,7 +37,7 @@
   "featured": false,
   "archived": true,
   "draft": false,
-  "portfolioOrder": 14,
+  "portfolioOrder": 7,
   "tools": [
     "Affinity",
     "ChatGPT"
@@ -110,5 +110,6 @@
       "file": "imagenes/greens-identidad-visual-15.webp",
       "bleed": true
     }
-  ]
+  ],
+  "hover": "imagenes/greens-identidad-visual-08.webp"
 }

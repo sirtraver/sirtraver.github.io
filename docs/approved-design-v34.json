@@ -2,8 +2,8 @@
   "version": "v67 — Carrusel horizontal en movil y sin reborde al cerrar, a peticion de Javier",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "4bf01e0ec5f4cb8fa29f899ff52f36cb611f3384010ed14a1a0778c3b7106f30",
-    "/es/": "2a8cc0749d3606d411e8d9cb2de2da634817ed27f1bd859ec22e156a38481f9b",
+    "/": "8c4a4d003cdfc43fe2ab4061fa013c343e5c534f6c0328556f09994c08a543bf",
+    "/es/": "762d48100cc08d3d70c9fd5208afbfa469085944b1f2567dfcb3277413ed0793",
     "/about/": "3d3435af4795f723529686c803c13d5868341ae91398bf0e53eee0a7761f5803",
     "/es/about/": "b9488ad5b1c9ba40dff2b0fc1ec5fd4fadbc2dab39ae002e07001189085f8b8a",
     "/resources/": "bfdbc8d4bcb614eec43a3c9e98f9c308a99289f6d2cdb520a2ae611afaa67ec1",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "4bf01e0ec5f4cb8fa29f899ff52f36cb611f3384010ed14a1a0778c3b7106f30",
-    "/es/": "2a8cc0749d3606d411e8d9cb2de2da634817ed27f1bd859ec22e156a38481f9b"
+    "/": "8c4a4d003cdfc43fe2ab4061fa013c343e5c534f6c0328556f09994c08a543bf",
+    "/es/": "762d48100cc08d3d70c9fd5208afbfa469085944b1f2567dfcb3277413ed0793"
   },
   "resourcesShellHashes": {
     "/resources/": "a898c918c3441f347dcce1460c8bac0a023afc7a7bc76f44be48358c8911afca",

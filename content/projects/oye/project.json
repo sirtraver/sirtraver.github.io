@@ -40,6 +40,20 @@
   "featured": false,
   "archived": false,
   "portfolioOrder": 1,
+  "film": {
+    "src": "/video/oye/proyecto.mp4",
+    "small": "/video/oye/proyecto-720.mp4",
+    "poster": "/video/oye/proyecto-poster.jpg",
+    "date": "2026-12-22",
+    "caption": {
+      "es": "Vídeo de proyecto · 36 s",
+      "en": "Project film · 36 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de OYE: en una playa gris, una de las piedras es un altavoz. Al pulsar su botón azul, cada onda descubre una escena, del logotipo y los tres colores a la caja, la casa, los mupis, las redes y la web, hasta que se apaga y vuelve a ser una piedra.",
+      "en": "OYE project film: on a grey beach, one of the stones is a speaker. Press its blue button and each wave uncovers a scene, from the logo and three colourways to the box, the home, the street panels, social media and the website, until it switches off and becomes a stone again."
+    }
+  },
   "video": [
     {
       "src": "/video/oye/spot-vertical.mp4",

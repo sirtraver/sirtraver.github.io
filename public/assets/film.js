@@ -44,10 +44,15 @@
   });
   // Another video of the page starts: the film goes quiet.
   document.addEventListener('play', (event) => { if (event.target !== video) video.muted = true; }, true);
-  new IntersectionObserver(([entry]) => {
+  const watch = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) video.pause(); else if (wanted && video.paused) play();
-  }, { threshold: 0.2 }).observe(hero);
+  }, { threshold: 0.2 });
+  // On the first page of a visit the brand entrance covers the screen (language.js): the film loads
+  // behind it and starts as it lifts.
+  const covered = document.documentElement.classList.contains('intro');
+  if (covered && wanted) video.preload = 'auto';
+  setTimeout(() => watch.observe(hero), covered ? 1800 : 0);
   // While the buttons float over the film they keep a margin from its edges.
   const row = bar.parentElement;
   const edge = () => row.classList.toggle('is-over', hero.getBoundingClientRect().bottom > innerHeight - 70);

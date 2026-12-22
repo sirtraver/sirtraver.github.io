@@ -1,8 +1,8 @@
-# Propuesta en revisión — versión 65 (22 de diciembre de 2026)
+# Diseño aprobado — versión 65 (22 de diciembre de 2026)
 
 Javier descartó el rediseño completo de la v60: quiere su web de siempre (portada, cabecera, estructura) mejorada, no rehecha. De la v60 se quedan solo las fichas de proyecto, con estos cambios suyos: el espacio superior reservado al showreel, sin ideas descartadas, Gigantes con todas sus fotos y en color, y un efecto vertical al hacer scroll. Lo probó en la v61 y no le convenció: las fichas usan ahora el desplazamiento normal. La portada v63 mezcla, a petición suya, tres cosas: un proyecto en grande, el índice de nombres y su cuadrícula de siempre. Referencias que ha dado: Apple y OpenAI. A Javier le gusta esa línea. En la v65 ha pedido dos cosas más: que las tarjetas vuelvan a abrirse para desplegar el proyecto, sin salto de página, y una plantilla maestra que iguale la forma de todos los proyectos (reel, parte formal, mockups y una ficha técnica breve al final con los textos): `content/projects/PLANTILLA-MAESTRA.md`.
 
-**No está aprobada ni publicada:** hasta que Javier la confirme, la referencia aprobada sigue siendo la de abajo.
+Javier la revisa («lo veo súper bien») y pide publicarla el 22 de diciembre de 2026. Sustituye a la plantilla v38, que queda abajo como historial.
 
 # Plantilla definitiva — versión 38
 

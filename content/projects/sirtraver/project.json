@@ -89,29 +89,70 @@
       "#FFFFFF"
     ]
   },
-  "scenes": [
+  "hover": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
+  "caseStudy": [
     {
-      "type": "piece"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "Nueve letras, tres sílabas, un bloque.",
-        "en": "Nine letters, three syllables, one block."
+        "es": "El proyecto",
+        "en": "The project"
       },
       "text": {
-        "es": "SIR · TRA · VER: el nombre se parte en tres sílabas y cabe en una caja que sirve de logotipo, sello y firma. Va en blanco y negro para convivir con proyectos de mucho color sin competir con ellos. La pieza de arriba sale de ahí: nueve letras en tres por tres son la figura del problema de los nueve puntos.",
-        "en": "SIR · TRA · VER: the name splits into three syllables and fits a box that works as logo, stamp and signature. It is black and white so it can sit next to very colourful projects without competing. The piece above comes from there: nine letters in a three-by-three grid are the figure of the nine dots problem."
+        "es": "Una marca para firmar mi trabajo, que convive con proyectos de mucho color sin competir con ellos.",
+        "en": "A brand to sign my work, sitting next to very colourful projects without competing with them."
       }
     },
     {
-      "type": "system"
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "SIR · TRA · VER: el nombre en tres sílabas apiladas dentro de un bloque redondeado que sirve de logotipo, sello y avatar.",
+        "en": "SIR · TRA · VER: the name in three stacked syllables inside a rounded block that works as logo, stamp and avatar."
+      }
     },
     {
-      "type": "image",
-      "file": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp",
-      "bleed": true
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Logotipo y versiones, tipografía Cubano, paleta en blanco, negro y gris, tarjetas, papelería y Nueve puntos, una pieza interactiva que construye el logotipo en directo.",
+        "en": "Logo and versions, the Cubano typeface, a black, white and grey palette, cards, stationery and Nine dots, an interactive piece that builds the logo live."
+      }
     }
   ],
-  "hover": "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp"
+  "template": {
+    "logo": [
+      {
+        "background": "#FFFFFF",
+        "colors": [
+          "#000000",
+          "#FFFFFF"
+        ]
+      },
+      {
+        "background": "#000000",
+        "colors": [
+          "#FFFFFF",
+          "#000000"
+        ]
+      },
+      {
+        "background": "#777777",
+        "colors": [
+          "#FFFFFF",
+          "#777777"
+        ]
+      }
+    ],
+    "typography": [
+      "Cubano"
+    ],
+    "applications": [
+      [
+        "imagenes/sirtraver-papeleria-carta-sobre-tarjetas.webp"
+      ]
+    ]
+  }
 }

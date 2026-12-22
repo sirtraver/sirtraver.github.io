@@ -27,7 +27,7 @@
       "es": "Versiones del sello de KUDAKE!",
       "en": "Versions of the KUDAKE! stamp"
     },
-    "wide": true
+    "hidden": true
   },
   {
     "file": "imagenes/kudake-japan-burgers-campana-05.webp",

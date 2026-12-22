@@ -60,10 +60,10 @@ test('project breadcrumbs and study content remain readable on directly shared p
     const html = await (await get(`${prefix}/projects/colorsplash/`)).text();
     assert.ok(html.includes('<nav class="breadcrumbs"'));
     assert.ok(html.includes('aria-current="page">COLORSPLASH'));
-    assert.ok(html.includes('scene-text'), 'the idea is explained in text');
+    assert.ok(html.includes('part--sheet'), 'the idea is explained in text');
     assert.ok(!html.includes('class="project-enquiry"'), 'the header carries the contact button');
-    assert.ok(html.includes('scene-palette'), 'brand colours are rendered as HTML swatches');
-    assert.ok(html.includes('reel--logo') && html.includes('scene-cover'), 'the showreel space opens the case study, then the cover');
+    assert.ok(html.includes('board-palette'), 'brand colours are rendered as HTML swatches');
+    assert.ok(html.includes('reel--cover'), 'until there is a film, the cover opens the case study');
   }
 });
 

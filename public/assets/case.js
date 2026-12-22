@@ -1,6 +1,8 @@
-// Case studies: the page scrolls as usual. Videos stop when they leave the screen.
+// Behaviour of a case study. It runs on the project page and on each project that opens over the portfolio (sheet.js).
+window.sirtraverCase = (root) => {
+// Videos stop when they leave the screen.
 (() => {
-  const videos = document.querySelectorAll('.case video');
+  const videos = root.querySelectorAll('video');
   if (!videos.length || typeof IntersectionObserver !== 'function') return;
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -13,10 +15,10 @@
 
 // Showreel at the top of the case: a muted loop that starts by itself, unless the visitor asks for less motion or data.
 (() => {
-  const video = document.querySelector('[data-reel]');
+  const video = root.querySelector('[data-reel]');
   if (!video) return;
-  const play = document.querySelector('[data-reel-play]');
-  const sound = document.querySelector('[data-reel-sound]');
+  const play = root.querySelector('[data-reel-play]');
+  const sound = root.querySelector('[data-reel-sound]');
   const paint = () => {
     play.textContent = video.paused ? play.dataset.play : play.dataset.pause;
     sound.textContent = video.muted ? sound.dataset.off : sound.dataset.on;
@@ -52,7 +54,7 @@
     } catch { /* sound is optional */ }
   };
 
-  for (const system of document.querySelectorAll('[data-system]')) {
+  for (const system of root.querySelectorAll('[data-system]')) {
     const setters = [...system.querySelectorAll('[data-set]')];
     const set = (value) => {
       system.dataset.state = value;
@@ -73,10 +75,10 @@
   }
 
   // solfa: do, re, mi
-  [261.63, 293.66, 329.63].forEach((frequency, i) => document.querySelector(`[data-play="solfa-${i}"]`)?.addEventListener('click', () => { tone(frequency, { length: 1.4, type: 'triangle' }); tone(frequency * 2, { length: 0.8, level: 0.05 }); }));
+  [261.63, 293.66, 329.63].forEach((frequency, i) => root.querySelector(`[data-play="solfa-${i}"]`)?.addEventListener('click', () => { tone(frequency, { length: 1.4, type: 'triangle' }); tone(frequency * 2, { length: 0.8, level: 0.05 }); }));
 
   // oye: the button sends rings out of the stone
-  document.querySelector('[data-play="oye"]')?.addEventListener('click', (event) => {
+  root.querySelector('[data-play="oye"]')?.addEventListener('click', (event) => {
     tone(174.61, { length: 1.6, level: 0.2 });
     tone(261.63, { length: 1.2, level: 0.09 });
     for (let i = 0; i < 4; i++) setTimeout(() => {
@@ -88,7 +90,7 @@
   });
 
   // kudake: stamps on paper
-  const paper = document.querySelector('.paper');
+  const paper = root.querySelector('.paper');
   if (paper) {
     let count = 0;
     const stamp = (x, y) => {
@@ -105,12 +107,12 @@
       stamp(((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100);
       tone(82, { length: 0.16, type: 'triangle', level: 0.3 });
     });
-    document.querySelector('[data-stamp-one]').addEventListener('click', () => stamp(8 + Math.random() * 84, 10 + Math.random() * 80));
-    document.querySelector('[data-stamp-clear]').addEventListener('click', () => { paper.replaceChildren(); count = 0; });
+    root.querySelector('[data-stamp-one]').addEventListener('click', () => stamp(8 + Math.random() * 84, 10 + Math.random() * 80));
+    root.querySelector('[data-stamp-clear]').addEventListener('click', () => { paper.replaceChildren(); count = 0; });
   }
 
   // remilgo: what is left on the plate decides the next box
-  const mishi = document.querySelector('.mishi');
+  const mishi = root.querySelector('.mishi');
   if (mishi) {
     const names = JSON.parse(mishi.dataset.states);
     const rows = [...mishi.querySelectorAll('.mishi-row')].map((row) => [...row.querySelectorAll('.plate')]);
@@ -141,3 +143,5 @@
     update();
   }
 })();
+};
+if (document.querySelector('main .case')) window.sirtraverCase(document);

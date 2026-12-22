@@ -88,4 +88,5 @@ function sirtraver(project, lang) {
 }
 
 const SYSTEMS = { remilgo, oye, brasa, solfa, kudake, 'flamenco-urbano': flamenco, 'olmedo-clasico': olmedo, colorsplash, 'autoescuela-oasis': oasis, sirtraver };
-export const brandSystem = (project, lang) => (SYSTEMS[project.slug] ? SYSTEMS[project.slug](project, lang) : '');
+// sirtraver's versions already are its board, so it needs no second demonstration.
+export const brandSystem = (project, lang) => (project.slug !== 'sirtraver' && SYSTEMS[project.slug] ? SYSTEMS[project.slug](project, lang) : '');

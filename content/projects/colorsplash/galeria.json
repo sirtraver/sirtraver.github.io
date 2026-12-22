@@ -34,7 +34,8 @@
       "es": "Monograma CS, color y tipografía",
       "en": "CS monogram, colour and type"
     },
-    "wide": true
+    "wide": true,
+    "hidden": true
   },
   {
     "file": "imagenes/colorsplash-caja-presentacion-botes-pintura-piezas.webp",
@@ -92,5 +93,13 @@
       "es": "Fotograma del spot",
       "en": "Still from the spot"
     }
+  },
+  {
+    "file": "imagenes/colorsplash-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Alien Block y Arial Rounded",
+      "en": "Typefaces: Alien Block and Arial Rounded"
+    },
+    "hidden": true
   }
 ]

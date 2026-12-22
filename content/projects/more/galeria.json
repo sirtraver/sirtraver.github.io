@@ -25,7 +25,8 @@
     "caption": {
       "es": "Los tres modelos tridimensionales",
       "en": "The three 3D models"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/more-movil-realidad-aumentada-cartel.webp",

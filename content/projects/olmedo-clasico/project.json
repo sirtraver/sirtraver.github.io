@@ -69,61 +69,76 @@
       "#F2E8D8"
     ]
   },
-  "scenes": [
-    {
-      "type": "cover"
-    },
-    {
-      "type": "text",
-      "title": {
-        "es": "El grabado mira atrás. La letra, adelante.",
-        "en": "The engraving looks back. The type looks forward."
-      },
-      "text": {
-        "es": "Un festival necesita que cada obra tenga su cartel y que todas se lean como una misma programación. La identidad junta dos tiempos: ilustración de grabado y una letra altísima y estrecha, siempre a dos tintas.",
-        "en": "A festival needs each play to have its own poster and all of them to read as one programme. The identity joins two eras: engraving-style illustration and very tall, narrow lettering, always in two inks."
-      }
-    },
-    {
-      "type": "system"
-    },
-    {
-      "type": "image",
-      "file": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
-      "bleed": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/olmedo-clasico-logotipo-tipografico-marfil-burdeos.webp",
-        "imagenes/olmedo-clasico-variantes-logotipo-monograma-oc-colores.webp"
-      ]
-    },
-    {
-      "type": "statement",
-      "title": {
-        "es": "Dos tintas bastan.",
-        "en": "Two inks are enough."
-      },
-      "text": {
-        "es": "Burdeos y marfil se turnan como fondo y figura. Con solo invertirlos, cuatro carteles forman una serie.",
-        "en": "Burgundy and ivory take turns as ground and figure. Simply swapping them makes four posters a series."
-      }
-    },
-    {
-      "type": "image",
-      "file": "imagenes/olmedo-clasico-simulacion-identidad-festival-carteles-escenario.webp",
-      "bleed": true
-    },
-    {
-      "type": "palette"
-    }
-  ],
   "systemFiles": [
     "imagenes/olmedo-clasico-cartel-el-caballero-de-olmedo.webp",
     "imagenes/olmedo-clasico-cartel-la-vengadora-de-las-mujeres.webp",
     "imagenes/olmedo-clasico-cartel-timon-de-atenas.webp",
     "imagenes/olmedo-clasico-cartel-el-retablo-de-las-maravillas.webp"
   ],
-  "hover": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp"
+  "hover": "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp",
+  "caseStudy": [
+    {
+      "title": {
+        "es": "El reto",
+        "en": "The challenge"
+      },
+      "text": {
+        "es": "Un festival de teatro clásico necesita que cada obra tenga protagonismo y que todas se reconozcan como una misma programación.",
+        "en": "A classical theatre festival needs each play to stand out while all of them read as one programme."
+      }
+    },
+    {
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "Dos tiempos: ilustraciones de grabado y una tipografía alta y estrecha. Dos colores, burdeos y marfil, y el monograma OC.",
+        "en": "Two eras: engraving-style illustrations and a tall, narrow typeface. Two colours, burgundy and ivory, and the OC monogram."
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Logotipo y monograma, cuatro carteles, entradas, programa de mano y la simulación del festival en el espacio.",
+        "en": "Wordmark and monogram, four posters, tickets, a programme and a simulation of the festival on site."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#722F43",
+        "colors": [
+          "#F2E8D8"
+        ]
+      },
+      {
+        "background": "#F2E8D8",
+        "colors": [
+          "#722F43"
+        ]
+      },
+      {
+        "image": "imagenes/olmedo-clasico-monograma-oc.webp"
+      }
+    ],
+    "typography": [
+      "Big Shoulders Extra Thin"
+    ],
+    "typographyImage": "imagenes/olmedo-clasico-tipografia.webp",
+    "applications": [
+      [
+        "imagenes/olmedo-clasico-simulacion-identidad-festival-carteles-escenario.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        "imagenes/olmedo-clasico-carteles-calle-muro-piedra.webp"
+      ]
+    ]
+  }
 }

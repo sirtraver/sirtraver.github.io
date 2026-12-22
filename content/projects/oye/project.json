@@ -113,42 +113,94 @@
       "#FFFFFF"
     ]
   },
-  "scenes": [
+  "systemFiles": [
+    "imagenes/oye-color-piedra.webp",
+    "imagenes/oye-color-carbon.webp",
+    "imagenes/oye-color-arena.webp"
+  ],
+  "hover": "imagenes/oye-altavoz-escritorio-estudio.webp",
+  "coverPosition": "50% 70%",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "Pasa desapercibido. Hasta que suena.",
-        "en": "It goes unnoticed. Until it plays."
+        "es": "El reto",
+        "en": "The challenge"
       },
       "text": {
-        "es": "Un altavoz está mucho más tiempo a la vista que sonando, y casi todos parecen aparatos. OYE parte de ahí: tejido gris, forma de canto rodado y el color concentrado en el botón y en la base.",
-        "en": "A speaker spends far more time on show than playing, and most look like gadgets. OYE starts there: grey fabric, a pebble shape and the colour kept to the button and the base."
+        "es": "Un altavoz pasa más tiempo apagado a la vista que sonando, y casi todos parecen aparatos.",
+        "en": "A speaker spends more time switched off in plain sight than playing, and most look like gadgets."
       }
     },
     {
-      "type": "system"
-    },
-    {
-      "type": "image",
-      "file": "imagenes/oye-identidad-construccion-logotipo-colores-tipografia.webp"
-    },
-    {
-      "type": "statement",
       "title": {
-        "es": "Una de estas piedras suena.",
-        "en": "One of these stones plays music."
+        "es": "La idea",
+        "en": "The idea"
       },
       "text": {
-        "es": "La campaña no enseña el altavoz: lo esconde y te pide que lo encuentres.",
-        "en": "The campaign doesn’t show the speaker: it hides it and asks you to find it."
+        "es": "Un altavoz que se confunde con una piedra: tejido gris y un solo botón de color. La campaña juega a encontrarlo: «Una de estas piedras suena».",
+        "en": "A speaker that passes for a stone: grey fabric and a single coloured button. The campaign makes a game of finding it: “One of these stones plays music”."
       }
     },
     {
-      "type": "row",
-      "files": [
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "El objeto en tres colores, naming, identidad, caja, mupis, redes, web, email, banners y dos spots.",
+        "en": "The object in three colourways, naming, identity, box, street panels, social, web, email, banners and two spots."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#F3F1EC",
+        "colors": [
+          "#1D1D1D"
+        ]
+      },
+      {
+        "background": "#2B3FC4",
+        "colors": [
+          "#FFFFFF"
+        ]
+      },
+      {
+        "background": "#1D1D1D",
+        "colors": [
+          "#F3F1EC"
+        ]
+      }
+    ],
+    "typography": [
+      "Avenir Next Bold",
+      "Avenir Next Regular"
+    ],
+    "typographyImage": "imagenes/oye-tipografia.webp",
+    "applications": [
+      [
+        "imagenes/oye-altavoz-escritorio-estudio.webp"
+      ],
+      [
+        "imagenes/oye-caja-altavoz-faja-ultramar.webp",
+        "imagenes/oye-altavoz-estanteria-roble-salon-nordico.webp"
+      ],
+      [
+        "imagenes/oye-desempaquetado-caja-altavoz-cable-guia.webp"
+      ],
+      [
+        "imagenes/oye-pagina-producto-web-elige-tu-piedra.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        {
+          "es": "imagenes/oye-mupis-metro-una-de-estas-piedras-suena.webp",
+          "en": "imagenes/oye-mupis-metro-one-of-these-stones-plays-music.webp"
+        }
+      ],
+      [
         {
           "es": "imagenes/oye-key-visual-oye-esto-ondas.webp",
           "en": "imagenes/oye-key-visual-hear-this-ondas.webp"
@@ -161,99 +213,10 @@
           "es": "imagenes/oye-story-oye-esto-altavoz-roca-lago.webp",
           "en": "imagenes/oye-story-hear-this-lake.webp"
         }
-      ]
-    },
-    {
-      "type": "image",
-      "file": {
-        "es": "imagenes/oye-mupis-metro-una-de-estas-piedras-suena.webp",
-        "en": "imagenes/oye-mupis-metro-one-of-these-stones-plays-music.webp"
-      },
-      "bleed": true,
-      "keep": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/oye-altavoz-estanteria-roble-salon-nordico.webp",
-        "imagenes/oye-altavoz-escritorio-estudio.webp"
-      ]
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/oye-caja-altavoz-faja-ultramar.webp",
-        "imagenes/oye-desempaquetado-caja-altavoz-cable-guia.webp"
-      ]
-    },
-    {
-      "type": "spots"
-    },
-    {
-      "type": "voice",
-      "title": {
-        "es": "Dice lo justo.",
-        "en": "It says just enough."
-      },
-      "rows": [
-        [
-          {
-            "es": "Producto",
-            "en": "Product"
-          },
-          {
-            "es": "Pasa desapercibido. Hasta que suena.",
-            "en": "It goes unnoticed. Until it plays."
-          }
-        ],
-        [
-          {
-            "es": "Batería",
-            "en": "Battery"
-          },
-          {
-            "es": "Para todo el día.",
-            "en": "All day long."
-          }
-        ],
-        [
-          {
-            "es": "Botón",
-            "en": "Button"
-          },
-          {
-            "es": "Un botón. Y todo lo demás, oye.",
-            "en": "One button. And everything else, listen."
-          }
-        ],
-        [
-          {
-            "es": "Agotado",
-            "en": "Sold out"
-          },
-          {
-            "es": "Este color se ha escondido. Vuelve pronto.",
-            "en": "This colour is hiding. Back soon."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/oye-pagina-producto-web-elige-tu-piedra.webp",
+      ],
+      [
         "imagenes/oye-email-lanzamiento-banners-display.webp"
       ]
-    },
-    {
-      "type": "palette"
-    }
-  ],
-  "systemFiles": [
-    "imagenes/oye-color-piedra.webp",
-    "imagenes/oye-color-carbon.webp",
-    "imagenes/oye-color-arena.webp"
-  ],
-  "hover": "imagenes/oye-altavoz-escritorio-estudio.webp",
-  "coverPosition": "50% 70%"
+    ]
+  }
 }

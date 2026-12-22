@@ -75,41 +75,55 @@
     "ground": "#E4D4B4",
     "ink": "#263409"
   },
-  "scenes": [
+  "hover": "imagenes/greens-identidad-visual-08.webp",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "Un nombre amable y un vaso que no lo es tanto.",
-        "en": "A friendly name and a cup that isn’t quite."
+        "es": "El proyecto",
+        "en": "The project"
       },
       "text": {
-        "es": "Una hoja completa el nombre y un vaso con cara hace de mascota. Los dos comparten las mismas curvas: uno firma y el otro habla.",
-        "en": "A leaf completes the name and a cup with a face becomes the mascot. Both share the same curves: one signs, the other talks."
+        "es": "Identidad para una marca de café que pasa del envase al menú y de la comunicación a la cafetería.",
+        "en": "An identity for a coffee brand that moves from packaging to menu and from communication to the coffee shop."
       }
     },
     {
-      "type": "row",
-      "files": [
-        "imagenes/greens-identidad-visual-01.webp",
-        "imagenes/greens-identidad-visual-08.webp"
-      ]
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "Una hoja completa el nombre y un vaso con cara hace de mascota: dos registros, sobrio y cercano, con las mismas curvas.",
+        "en": "A leaf completes the name and a cup with a face becomes the mascot: two registers, restrained and friendly, sharing the same curves."
+      }
     },
     {
-      "type": "row",
-      "files": [
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Logotipo y versiones de color, mascota, menú, bolsa de café, vaso, camiseta, bolsa de papel, cartel y tarjetas.",
+        "en": "Wordmark and colour versions, mascot, menu, coffee bag, cup, T-shirt, paper bag, poster and cards."
+      }
+    }
+  ],
+  "template": {
+    "logoImage": "imagenes/greens-identidad-visual-01.webp",
+    "identity": [
+      [
+        "imagenes/greens-identidad-visual-08.webp"
+      ]
+    ],
+    "applications": [
+      [
+        "imagenes/greens-identidad-visual-15.webp"
+      ],
+      [
         "imagenes/greens-identidad-visual-10.webp",
         "imagenes/greens-identidad-visual-11.webp",
         "imagenes/greens-identidad-visual-14.webp"
       ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/greens-identidad-visual-15.webp",
-      "bleed": true
-    }
-  ],
-  "hover": "imagenes/greens-identidad-visual-08.webp"
+    ]
+  }
 }

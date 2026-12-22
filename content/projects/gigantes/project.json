@@ -61,141 +61,97 @@
     "ground": "#FFFFFF",
     "ink": "#0F1D33"
   },
-  "scenes": [
+  "hover": "imagenes/gigantes-diseno-visual-04.webp",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "Siempre desde abajo.",
-        "en": "Always from below."
+        "es": "El proyecto",
+        "en": "The project"
       },
       "text": {
-        "es": "Una serie fotográfica con una sola regla: el nivel de la calle. Sin la acera ni el tráfico, las fachadas se leen como planos que convergen, se curvan o se recortan contra el cielo.",
-        "en": "A photo series with a single rule: street level. Without the pavement or the traffic, façades read as planes that converge, curve or cut against the sky."
+        "es": "Una serie fotográfica sobre la arquitectura de la ciudad, siempre mirada desde abajo, desde el nivel de la calle.",
+        "en": "A photo series on the city’s architecture, always seen from below, from street level."
       }
     },
     {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-01.webp",
-      "bleed": true
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "Sin el contexto de la calle, las fachadas se leen como planos que convergen, se curvan o se recortan contra el cielo.",
+        "en": "Without the street around them, façades read as planes that converge, curve or cut against the sky."
+      }
     },
     {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-02.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-03.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-04.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-05.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-06.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-07.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-08.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-09.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-10.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-11.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-12.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-13.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-14.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-15.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-16.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-17.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-18.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-19.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-20.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-21.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-22.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-23.webp",
-      "bleed": true
-    },
-    {
-      "type": "image",
-      "file": "imagenes/gigantes-diseno-visual-24.webp",
-      "bleed": true
+      "title": {
+        "es": "La serie",
+        "en": "The series"
+      },
+      "text": {
+        "es": "Vidrio, piedra, superficies lisas y ornamento. El mismo punto de vista une edificios de épocas y estilos distintos.",
+        "en": "Glass, stone, smooth surfaces and ornament. One point of view connects buildings from different periods and styles."
+      }
     }
   ],
-  "hover": "imagenes/gigantes-diseno-visual-04.webp"
+  "template": {
+    "series": [
+      [
+        "imagenes/gigantes-diseno-visual-01.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-02.webp",
+        "imagenes/gigantes-diseno-visual-03.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-04.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-05.webp",
+        "imagenes/gigantes-diseno-visual-06.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-07.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-08.webp",
+        "imagenes/gigantes-diseno-visual-09.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-10.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-11.webp",
+        "imagenes/gigantes-diseno-visual-12.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-13.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-14.webp",
+        "imagenes/gigantes-diseno-visual-15.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-16.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-17.webp",
+        "imagenes/gigantes-diseno-visual-18.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-19.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-20.webp",
+        "imagenes/gigantes-diseno-visual-21.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-22.webp"
+      ],
+      [
+        "imagenes/gigantes-diseno-visual-23.webp",
+        "imagenes/gigantes-diseno-visual-24.webp"
+      ]
+    ]
+  }
 }

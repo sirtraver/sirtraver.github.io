@@ -12,14 +12,16 @@
     "caption": {
       "es": "Logotipo de Olmedo Clásico en marfil sobre burdeos",
       "en": "Olmedo Clásico logo in ivory on burgundy"
-    }
+    },
+    "hidden": true
   },
   {
     "file": "imagenes/olmedo-clasico-variantes-logotipo-monograma-oc-colores.webp",
     "caption": {
       "es": "Variantes, monograma OC, color y tipografía",
       "en": "Variants, OC monogram, colour and type"
-    }
+    },
+    "hidden": true
   },
   {
     "file": "imagenes/olmedo-clasico-simulacion-identidad-festival-carteles-escenario.webp",
@@ -56,5 +58,21 @@
       "es": "Cartel de El retablo de las maravillas",
       "en": "Poster for El retablo de las maravillas"
     }
+  },
+  {
+    "file": "imagenes/olmedo-clasico-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Big Shoulders Extra Thin",
+      "en": "Typefaces: Big Shoulders Extra Thin"
+    },
+    "hidden": true
+  },
+  {
+    "file": "imagenes/olmedo-clasico-monograma-oc.webp",
+    "caption": {
+      "es": "Monograma OC en sus dos tintas",
+      "en": "OC monogram in its two inks"
+    },
+    "hidden": true
   }
 ]

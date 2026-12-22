@@ -1,6 +1,4 @@
-// Case study page. The top is reserved for the project's showreel (project.json → film); until it exists the logo
-// holds the same space. Below, scenes edited per project (scenes.js) as full-width panels (case.css),
-// then credits and the next brand.
+// Case study page: the master template (template.js) with the project's own material and colours.
 import { hasLogo, themedLogo } from '../brand.js';
 import { ORIGIN, PERSON_ID } from '../config.js';
 import { CONTACT_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
@@ -11,23 +9,12 @@ import { largestUrl } from '../lib/picture.js';
 import { layout } from './layout.js';
 import { breadcrumbs, graph, person, website } from './schema.js';
 import { visibleBreadcrumbs } from './journey.js';
-import { galleryAlt, panel, renderScenes, showreel } from './scenes.js';
+import { dataSheet, galleryAlt, parts, reel } from './template.js';
 
 export const themeStyle = (project) => {
   const theme = project.theme ?? { field: '#111111', onField: '#ffffff', ground: '#ffffff', ink: '#111111' };
   return `--field:${theme.field};--on-field:${theme.onField};--ground:${theme.ground};--ink:${theme.ink}`;
 };
-
-function credits(project, lang, t) {
-  const rows = [
-    [t.client, project.client],
-    [t.role, project.role[lang]],
-    [t.deliverables, project.deliverables[lang].join(', ')],
-    [t.tools, project.tools.join(', ')],
-    [t.year, String(project.year)],
-  ].filter(([, value]) => value);
-  return html`<section class="credits" aria-label="${t.credits}"><dl>${rows.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>${project.conceptual ? html`<p>${project.result[lang]} ${t.simulated}</p>` : ''}</section>`;
-}
 
 // Images marked with a language (lang: 'es' | 'en') only appear on that language's page.
 export const forLang = (images, lang) => images.filter((image) => !image.lang || image.lang === lang);
@@ -165,17 +152,17 @@ export function projectPage(project, siblings, lang) {
   const theme = themeStyle(project);
   const body = html`<article class="case case--${project.slug}" style="${theme}">
   ${visibleBreadcrumbs(lang, name)}
-  ${panel(html`<header class="opening${project.film ? ' has-film' : ''}">
-    ${showreel(project, lang, t.project, name)}
+  <header class="opening">
+    ${reel(project, lang, t.project, name)}
     <div class="opening-text">
       <h1>${name}</h1>
       <p class="opening-line">${project.line[lang] || intro}</p>
       <p class="opening-facts">${category}, ${project.year}${project.conceptual ? html`<br>${t.project.conceptual}` : ''}</p>
     </div>
-  </header>`, 'panel--field')}
-  ${renderScenes(project, lang, t.project, name)}
-  ${panel(credits(project, lang, t.project))}
-  ${next ? panel(html`<nav class="next-project" aria-label="${t.project.pagerLabel}"><a href="${projectPath(next, lang)}" rel="next"><span class="next-label">${t.project.next}: ${projectName(next, lang)}</span>${hasLogo(next.slug) ? themedLogo(next) : html`<span class="next-name" aria-hidden="true">${projectName(next, lang)}</span>`}</a></nav>`, 'panel--field', themeStyle(next)) : ''}
+  </header>
+  ${parts(project, lang, t.project, name)}
+  ${dataSheet(project, category, lang, t.project)}
+  ${next ? html`<nav class="next-project" style="${themeStyle(next)}" aria-label="${t.project.pagerLabel}"><a href="${projectPath(next, lang)}" rel="next"><span class="next-label">${t.project.next}: ${projectName(next, lang)}</span>${hasLogo(next.slug) ? themedLogo(next) : html`<span class="next-name" aria-hidden="true">${projectName(next, lang)}</span>`}</a></nav>` : ''}
 </article>
 `;
 

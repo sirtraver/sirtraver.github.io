@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 
 export const PROJECTS_DIR = fileURLToPath(new URL('../content/projects/', import.meta.url));
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
-const SCENES = ['cover', 'text', 'statement', 'image', 'row', 'split', 'voice', 'system', 'spots', 'piece', 'palette'];
 const CATEGORIES = ['Visual identity', 'Visual design'];
 const optionalJson = async (file) => {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); }
@@ -80,20 +79,23 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
     // Optional: an image shown only on the Spanish or English page (e.g. a board with text in that language).
     if (image.lang !== undefined && !['es', 'en'].includes(image.lang)) fail(`${image.file}: lang debe ser "es" o "en"`);
   }
-  // Case study scenes (see content/projects/COMO-ANADIR-PROYECTOS.md): every image they use must be in the gallery.
-  if (data.scenes !== undefined) {
-    if (!Array.isArray(data.scenes) || !data.scenes.length) fail('scenes debe ser una lista de escenas');
+  // Master template (content/projects/PLANTILLA-MAESTRA.md): every picture it lists must be in the gallery.
+  if (data.template !== undefined) {
     const known = new Set(images.map((image) => image.file));
     const check = (ref) => {
-      for (const file of typeof ref === 'string' ? [ref] : [ref?.es, ref?.en]) if (!known.has(file)) fail(`scenes: ${file} no está en galeria.json`);
+      for (const file of typeof ref === 'string' ? [ref] : [ref?.es, ref?.en]) if (!known.has(file)) fail(`template: ${file} no está en galeria.json`);
     };
     const bilingualText = (value) => ['en', 'es'].every((lang) => typeof value?.[lang] === 'string' && value[lang]);
-    for (const scene of data.scenes) {
-      if (!SCENES.includes(scene?.type)) fail(`scenes: tipo desconocido ${scene?.type}`);
-      if (scene.file) check(scene.file);
-      (scene.files ?? []).forEach(check);
-      for (const key of ['title', 'text']) if (scene[key] !== undefined && !bilingualText(scene[key])) fail(`scenes: ${key} debe estar en español e inglés`);
+    for (const key of ['identity', 'applications', 'campaign', 'series']) {
+      for (const row of data.template[key] ?? []) {
+        if (!Array.isArray(row) || row.length < 1 || row.length > 3) fail(`template.${key}: cada fila lleva una, dos o tres imágenes`);
+        row.forEach(check);
+      }
     }
+    if (!data.template.applications && !data.template.series) fail('template: faltan las aplicaciones (o series, en un proyecto fotográfico)');
+    for (const logo of data.template.logo ?? []) if (logo.image) check(logo.image); else if (![logo.background, ...(logo.colors ?? [])].every((hex) => /^#[0-9a-f]{6}$/i.test(hex ?? ''))) fail('template.logo: background y colors deben ser colores #RRGGBB');
+    for (const key of ['logoImage', 'typographyImage']) if (data.template[key]) check(data.template[key]);
+    for (const section of data.caseStudy ?? []) if (!bilingualText(section.title) || !bilingualText(section.text)) fail('caseStudy debe estar en español e inglés');
     (data.systemFiles ?? []).forEach(check);
     if (!bilingualText(data.line)) fail('falta line (frase del proyecto) en español e inglés');
     for (const key of ['field', 'onField', 'ground', 'ink']) if (!/^#[0-9a-f]{6}$/i.test(data.theme?.[key] ?? '')) fail(`theme.${key} debe ser un color #RRGGBB`);

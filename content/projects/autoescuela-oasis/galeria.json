@@ -12,14 +12,16 @@
     "caption": {
       "es": "Logotipo de Autoescuela OASIS",
       "en": "Autoescuela OASIS logo"
-    }
+    },
+    "hidden": true
   },
   {
     "file": "imagenes/autoescuela-oasis-versiones-logotipo-paleta-verde-menta.webp",
     "caption": {
       "es": "Versiones, color y tipografía",
       "en": "Versions, colour and type"
-    }
+    },
+    "hidden": true
   },
   {
     "file": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
@@ -57,5 +59,13 @@
       "en": "Homepage proposal"
     },
     "wide": true
+  },
+  {
+    "file": "imagenes/autoescuela-oasis-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Tilt Warp y Atkinson Hyperlegible",
+      "en": "Typefaces: Tilt Warp and Atkinson Hyperlegible"
+    },
+    "hidden": true
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "version": "v64-propuesta — Carrusel con los videos de proyecto; pendiente de visto bueno",
+  "version": "v65-propuesta — Plantilla maestra y proyectos que se abren sobre la portada; pendiente de visto bueno",
   "commit": "see git log",
   "visualFiles": {
     "public/assets/site.css": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
@@ -7,6 +7,6 @@
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
     "public/assets/site.js": "e02d8ac20c7f77a7645505b4714784c4c6853c8a19ec6571bd75d06c1e7104d5",
     "public/assets/home.css": "ec59d957952ae0f1691433332986c0d99fb36f852de0f06e3a86d7ee46ff53e8",
-    "public/assets/home.js": "301f79ef2c14e26bd60094792169dbd37f181232df7987f52103403683467def"
+    "public/assets/home.js": "a2d6c58bad750f9c25f7bd69caf6e7cd0987b0766572e51c02fb43ef956c04d4"
   }
 }

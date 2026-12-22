@@ -100,75 +100,89 @@
       "#FFFFFF"
     ]
   },
-  "scenes": [
-    {
-      "type": "cover"
-    },
-    {
-      "type": "text",
-      "title": {
-        "es": "Quien duda, pinta de blanco.",
-        "en": "When in doubt, people paint it white."
-      },
-      "text": {
-        "es": "El lineal de pintura es un muro de latas iguales, y elegir color da más miedo que pintar. COLORSPLASH reduce la decisión a cuatro botes, los de imprenta: cian, magenta, amarillo y negro. Y cambia la pregunta por una orden: «Paint it.»",
-        "en": "The paint aisle is a wall of identical tins, and choosing a colour is scarier than painting. COLORSPLASH cuts the decision to four tins, the printer’s own: cyan, magenta, yellow and black. And it swaps the question for an order: “Paint it.”"
-      }
-    },
-    {
-      "type": "system"
-    },
-    {
-      "type": "image",
-      "file": "imagenes/colorsplash-banner-paint-it-botes-salpicaduras.webp",
-      "bleed": true,
-      "keep": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/colorsplash-post-paint-it-cyan-gota.webp",
-        "imagenes/colorsplash-pieza-paint-it-magenta-pared.webp",
-        "imagenes/colorsplash-pieza-paint-it-black-trazo.webp"
-      ]
-    },
-    {
-      "type": "spots"
-    },
-    {
-      "type": "split",
-      "file": "imagenes/colorsplash-versiones-monograma-cs-paleta-colores.webp",
-      "title": {
-        "es": "Una letra que ya parece un brochazo.",
-        "en": "A letter that already looks like a brushstroke."
-      },
-      "text": {
-        "es": "La C y la S se funden en un solo volumen, sin contornos ni degradados. Aguanta en la tapa del bote, en la caja y a tres metros en la tienda.",
-        "en": "The C and the S merge into one shape, with no outlines or gradients. It holds on the tin lid, on the box and three metres high in the shop."
-      },
-      "stack": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/colorsplash-caja-presentacion-botes-pintura-piezas.webp",
-        "imagenes/colorsplash-packshot-bote-amarillo-sol.webp"
-      ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp",
-      "bleed": true
-    },
-    {
-      "type": "palette"
-    }
-  ],
   "systemFiles": [
     "imagenes/colorsplash-estancia-cian.webp",
     "imagenes/colorsplash-estancia-magenta.webp",
     "imagenes/colorsplash-estancia-amarillo.webp",
     "imagenes/colorsplash-estancia-negro.webp"
   ],
-  "hover": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp"
+  "hover": "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp",
+  "caseStudy": [
+    {
+      "title": {
+        "es": "El reto",
+        "en": "The challenge"
+      },
+      "text": {
+        "es": "El lineal de pintura es un muro de latas iguales, y quien pinta por primera vez acaba eligiendo blanco.",
+        "en": "The paint aisle is a wall of identical tins, and first-time painters end up choosing white."
+      }
+    },
+    {
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "Un monograma CS y cuatro colores, CMYK, ordenan toda la gama. La campaña convierte la duda en una orden: «Paint it.»",
+        "en": "A CS monogram and four colours, CMYK, organise the whole range. The campaign turns hesitation into a command: “Paint it.”"
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Identidad, botes y caja, expositor de tienda, packshot, banner y posts «Paint it» y un spot de 10 segundos.",
+        "en": "Identity, tins and box, retail display, packshot, “Paint it” banner and posts, and a 10-second spot."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#E51658",
+        "colors": [
+          "#FFFFFF"
+        ]
+      },
+      {
+        "background": "#FFC21F",
+        "colors": [
+          "#FFFFFF"
+        ]
+      },
+      {
+        "background": "#009FC5",
+        "colors": [
+          "#FFFFFF"
+        ]
+      }
+    ],
+    "typography": [
+      "Alien Block",
+      "Arial Rounded"
+    ],
+    "typographyImage": "imagenes/colorsplash-tipografia.webp",
+    "applications": [
+      [
+        "imagenes/colorsplash-expositor-tienda-botes-organizados-color.webp"
+      ],
+      [
+        "imagenes/colorsplash-caja-presentacion-botes-pintura-piezas.webp",
+        "imagenes/colorsplash-packshot-bote-amarillo-sol.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        "imagenes/colorsplash-banner-paint-it-botes-salpicaduras.webp"
+      ],
+      [
+        "imagenes/colorsplash-post-paint-it-cyan-gota.webp",
+        "imagenes/colorsplash-pieza-paint-it-magenta-pared.webp",
+        "imagenes/colorsplash-pieza-paint-it-black-trazo.webp"
+      ]
+    ]
+  }
 }

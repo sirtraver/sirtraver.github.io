@@ -5,7 +5,8 @@
       "es": "Identidad de SOLFA: logotipo con sol, color y tipografía",
       "en": "SOLFA identity: logo with its sun, colour and type"
     },
-    "wide": true
+    "wide": true,
+    "hidden": true
   },
   {
     "file": "imagenes/solfa-banner-do-re-mi-gama.webp",
@@ -62,7 +63,8 @@
     "caption": {
       "es": "SOLFA Pomelo en la terraza, con su posavasos",
       "en": "SOLFA Grapefruit on the terrace, with its coaster"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
@@ -87,14 +89,16 @@
     "caption": {
       "es": "Página de producto: elige tu nota",
       "en": "Product page: pick your note"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/solfa-email-banners-display.webp",
     "caption": {
       "es": "Email de lanzamiento y banners",
       "en": "Launch email and banners"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/solfa-lata-limon.webp",
@@ -123,5 +127,13 @@
       "es": "Fotograma del spot",
       "en": "Still from the spot"
     }
+  },
+  {
+    "file": "imagenes/solfa-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Helvetica Neue Bold y Helvetica Neue Medium",
+      "en": "Typefaces: Helvetica Neue Bold and Helvetica Neue Medium"
+    },
+    "hidden": true
   }
 ]

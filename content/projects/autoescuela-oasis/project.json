@@ -79,57 +79,82 @@
     ],
     "coverPosition": "50% 8%"
   },
-  "scenes": [
+  "hover": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "Las autoescuelas hablan con señales. Esta habla bajo.",
-        "en": "Driving schools talk in road signs. This one speaks softly."
+        "es": "El reto",
+        "en": "The challenge"
       },
       "text": {
-        "es": "Aprender a conducir da nervios, y casi toda la categoría los alimenta con triángulos y prohibiciones. OASIS baja el tono: verde menta en lugar de rojo, una frase corta y un coche que se reconoce desde la otra acera.",
-        "en": "Learning to drive is nerve-racking, and most of the category feeds those nerves with triangles and prohibitions. OASIS lowers the volume: mint green instead of red, one short line and a car you recognise from across the street."
+        "es": "Aprender a conducir da nervios, y casi todas las autoescuelas hablan con señales de tráfico.",
+        "en": "Learning to drive is stressful, and most driving schools speak in traffic signs."
       }
     },
     {
-      "type": "system"
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "Una marca que quita tensión: OASIS, verde menta y una frase corta. «Sin drama. Con carnet.»",
+        "en": "A brand that takes the tension out: OASIS, mint green and one short line. “Sin drama. Con carnet.” (No drama. Just your licence.)"
+      }
     },
     {
-      "type": "image",
-      "file": "imagenes/autoescuela-oasis-campana-sin-drama-con-carnet-coche.webp",
-      "bleed": true,
-      "keep": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/autoescuela-oasis-logotipo-verde-menta-fondo-oscuro.webp",
-        "imagenes/autoescuela-oasis-versiones-logotipo-paleta-verde-menta.webp"
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Identidad, coche rotulado, carteles, mupi y redes, material de clase y propuesta web.",
+        "en": "Identity, branded car, posters, street panel and social, course materials and website concept."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#18252B",
+        "colors": [
+          "#A8F0CC"
+        ]
+      },
+      {
+        "background": "#A8F0CC",
+        "colors": [
+          "#18252B"
+        ]
+      },
+      {
+        "background": "#263DD8",
+        "colors": [
+          "#A8F0CC"
+        ]
+      }
+    ],
+    "typography": [
+      "Tilt Warp",
+      "Atkinson Hyperlegible"
+    ],
+    "typographyImage": "imagenes/autoescuela-oasis-tipografia.webp",
+    "applications": [
+      [
+        "imagenes/autoescuela-oasis-campana-sin-drama-con-carnet-coche.webp"
+      ],
+      [
+        "imagenes/autoescuela-oasis-pagina-web-inicio.webp"
       ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
-      "bleed": true
-    },
-    {
-      "type": "row",
-      "files": [
+    ],
+    "campaign": [
+      [
+        "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp"
+      ],
+      [
         "imagenes/autoescuela-oasis-cartel-campana.webp",
         "imagenes/autoescuela-oasis-story-sin-drama.webp",
         "imagenes/autoescuela-oasis-story-destino.webp"
       ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/autoescuela-oasis-pagina-web-inicio.webp"
-    },
-    {
-      "type": "palette"
-    }
-  ],
-  "hover": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp"
+    ]
+  }
 }

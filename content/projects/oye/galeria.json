@@ -5,7 +5,8 @@
       "es": "Identidad de OYE: logotipo de trazo único, color y tipografía",
       "en": "OYE identity: single-stroke logo, colour and type"
     },
-    "wide": true
+    "wide": true,
+    "hidden": true
   },
   {
     "file": "imagenes/oye-key-visual-oye-esto-ondas.webp",
@@ -85,7 +86,8 @@
     "caption": {
       "es": "OYE en la mesa del estudio",
       "en": "OYE on a studio desk"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/oye-caja-altavoz-faja-ultramar.webp",
@@ -99,21 +101,24 @@
     "caption": {
       "es": "Contenido de la caja: altavoz, cable y guía",
       "en": "What is in the box: speaker, cable and guide"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/oye-pagina-producto-web-elige-tu-piedra.webp",
     "caption": {
       "es": "Página de producto en ordenador y móvil",
       "en": "Product page on desktop and phone"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/oye-email-lanzamiento-banners-display.webp",
     "caption": {
       "es": "Email de lanzamiento y banners",
       "en": "Launch email and banners"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/oye-color-piedra.webp",
@@ -149,5 +154,13 @@
       "es": "Fotograma del spot",
       "en": "Still from the spot"
     }
+  },
+  {
+    "file": "imagenes/oye-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Avenir Next Bold y Avenir Next Regular",
+      "en": "Typefaces: Avenir Next Bold and Avenir Next Regular"
+    },
+    "hidden": true
   }
 ]

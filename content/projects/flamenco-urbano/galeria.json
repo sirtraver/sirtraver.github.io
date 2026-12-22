@@ -26,7 +26,8 @@
       "es": "Monograma FU con punto carmín y nombre en katakana",
       "en": "FU monogram with carmine dot and the name in katakana"
     },
-    "wide": true
+    "wide": true,
+    "hidden": true
   },
   {
     "file": "imagenes/flamenco-urbano-valla-shinjuku-del-tablao-a-la-calle.webp",
@@ -48,7 +49,8 @@
     "caption": {
       "es": "Etiqueta y bolsa",
       "en": "Label and bag"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/flamenco-urbano-identidad-visual-11.webp",

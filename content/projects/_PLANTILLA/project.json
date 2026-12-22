@@ -23,13 +23,122 @@
     "es": ""
   },
   "behance": "",
-  "caseStudy": [],
-  "designDetails": [],
+  "caseStudy": [
+    {
+      "title": {
+        "es": "El reto",
+        "en": "The challenge"
+      },
+      "text": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "",
+        "en": ""
+      }
+    }
+  ],
   "palette": [],
-  "paletteNote": {
-    "en": "",
-    "es": ""
-  },
   "archived": false,
-  "tools": []
+  "tools": [],
+  "line": {
+    "es": "",
+    "en": ""
+  },
+  "theme": {
+    "field": "",
+    "onField": "",
+    "ground": "",
+    "ink": "",
+    "logo": [
+      ""
+    ]
+  },
+  "hover": "",
+  "coverPosition": "50% 50%",
+  "film": {
+    "src": "/video/NOMBRE/proyecto.mp4",
+    "small": "/video/NOMBRE/proyecto-720.mp4",
+    "vertical": "/video/NOMBRE/proyecto-vertical.mp4",
+    "poster": "/video/NOMBRE/proyecto-poster.jpg",
+    "date": "",
+    "caption": {
+      "es": "Vídeo de proyecto · 36 s",
+      "en": "Project film · 36 s"
+    },
+    "alt": {
+      "es": "",
+      "en": ""
+    }
+  },
+  "template": {
+    "logo": [
+      {
+        "background": "",
+        "colors": [
+          ""
+        ]
+      },
+      {
+        "background": "",
+        "colors": [
+          ""
+        ]
+      },
+      {
+        "background": "",
+        "colors": [
+          ""
+        ]
+      }
+    ],
+    "typography": [
+      "",
+      ""
+    ],
+    "typographyImage": "imagenes/NOMBRE-tipografia.webp",
+    "identity": [],
+    "applications": [
+      [
+        "imagenes/NOMBRE-aplicacion-01.webp"
+      ],
+      [
+        "imagenes/NOMBRE-aplicacion-02.webp",
+        "imagenes/NOMBRE-aplicacion-03.webp"
+      ],
+      [
+        "imagenes/NOMBRE-aplicacion-04.webp"
+      ],
+      [
+        "imagenes/NOMBRE-web.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        "imagenes/NOMBRE-calle.webp"
+      ],
+      [
+        "imagenes/NOMBRE-cartel.webp",
+        "imagenes/NOMBRE-post.webp",
+        "imagenes/NOMBRE-story.webp"
+      ]
+    ]
+  }
 }

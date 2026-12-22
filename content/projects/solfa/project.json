@@ -118,40 +118,96 @@
       "#E03A24"
     ]
   },
-  "scenes": [
+  "systemFiles": [
+    "imagenes/solfa-lata-limon.webp",
+    "imagenes/solfa-lata-pomelo.webp",
+    "imagenes/solfa-lata-mandarina.webp"
+  ],
+  "hover": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
+  "coverPosition": "50% 88%",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "A las seis de la tarde no hay sed. Hay ganas de que la tarde no se acabe.",
-        "en": "At six in the evening nobody is thirsty. They just don’t want the afternoon to end."
+        "es": "El reto",
+        "en": "The challenge"
       },
       "text": {
-        "es": "En la nevera de una terraza los refrescos de limón se parecen tanto que nadie pide uno por su nombre. SOLFA no vende frescor, vende ese rato. El nombre junta sol y solfeo, y abrir la lata es subir el sol.",
-        "en": "In a terrace fridge the lemon sodas look so alike that nobody asks for one by name. SOLFA doesn’t sell refreshment, it sells that moment. The name joins sun and sol-fa, and opening the can turns up the sun."
+        "es": "En la nevera de cualquier terraza hay cinco refrescos de limón casi iguales. Nadie pide uno por su nombre.",
+        "en": "Every terrace fridge holds five near-identical lemon sodas. Nobody asks for one by name."
       }
     },
     {
-      "type": "system"
-    },
-    {
-      "type": "image",
-      "file": "imagenes/solfa-identidad-construccion-logotipo-colores-tipografia.webp"
-    },
-    {
-      "type": "image",
-      "file": {
-        "es": "imagenes/solfa-banner-do-re-mi-gama.webp",
-        "en": "imagenes/solfa-banner-do-re-mi-gama-en.webp"
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
       },
-      "bleed": true,
-      "keep": true
+      "text": {
+        "es": "SOLFA, sol y solfeo: abrir la lata es subir el sol de la tarde. «Sube el sol.» La gama suena como una escala: do, re, mi.",
+        "en": "SOLFA, sun and sol-fa: opening the can turns up the evening sun. “Turn up the sun.” The range plays like a scale: do, re, mi."
+      }
     },
     {
-      "type": "row",
-      "files": [
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Naming, identidad, la lata en tres sabores, mupis en los que el sol sube, redes, kit de terraza, web, email, banners y un spot.",
+        "en": "Naming, identity, the can in three flavours, street panels where the sun rises, social, terrace kit, web, email, banners and a spot."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#E9D27F",
+        "colors": [
+          "#141414",
+          "#E03A24"
+        ]
+      },
+      {
+        "background": "#141414",
+        "colors": [
+          "#F6E9C2",
+          "#E03A24"
+        ]
+      },
+      {
+        "background": "#F6E9C2",
+        "colors": [
+          "#141414",
+          "#E03A24"
+        ]
+      }
+    ],
+    "typography": [
+      "Helvetica Neue Bold",
+      "Helvetica Neue Medium"
+    ],
+    "typographyImage": "imagenes/solfa-tipografia.webp",
+    "applications": [
+      [
+        "imagenes/solfa-lata-pomelo-terraza-posavasos.webp"
+      ],
+      [
+        {
+          "es": "imagenes/solfa-banner-do-re-mi-gama.webp",
+          "en": "imagenes/solfa-banner-do-re-mi-gama-en.webp"
+        }
+      ],
+      [
+        "imagenes/solfa-pagina-producto-web-elige-tu-nota.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        {
+          "es": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
+          "en": "imagenes/solfa-mupis-paseo-maritimo-turn-up-the-sun.webp"
+        }
+      ],
+      [
         {
           "es": "imagenes/solfa-key-visual-sube-el-sol.webp",
           "en": "imagenes/solfa-key-visual-turn-up-the-sun.webp"
@@ -159,105 +215,11 @@
         {
           "es": "imagenes/solfa-story-sube-el-sol-lata-azotea.webp",
           "en": "imagenes/solfa-story-turn-up-the-sun-rooftop.webp"
-        },
-        "imagenes/solfa-lata-pomelo-terraza-posavasos.webp"
-      ]
-    },
-    {
-      "type": "statement",
-      "title": {
-        "es": "Sube el sol.",
-        "en": "Turn up the sun."
-      },
-      "text": {
-        "es": "En el paseo marítimo el sol sube de un mupi al siguiente. El soporte hace la animación.",
-        "en": "Along the seafront the sun rises from one panel to the next. The street does the animation."
-      }
-    },
-    {
-      "type": "image",
-      "file": {
-        "es": "imagenes/solfa-mupis-paseo-maritimo-sube-el-sol.webp",
-        "en": "imagenes/solfa-mupis-paseo-maritimo-turn-up-the-sun.webp"
-      },
-      "bleed": true
-    },
-    {
-      "type": "spots",
-      "title": {
-        "es": "Quince segundos de tarde.",
-        "en": "Fifteen seconds of evening."
-      },
-      "text": {
-        "es": "La lata se abre y la luz sube hasta que aparece el sol del logotipo.",
-        "en": "The can opens and the light rises until the sun from the logo appears."
-      }
-    },
-    {
-      "type": "voice",
-      "title": {
-        "es": "Tres palabras y un punto.",
-        "en": "Three words and a full stop."
-      },
-      "rows": [
-        [
-          {
-            "es": "Claim",
-            "en": "Claim"
-          },
-          {
-            "es": "Sube el sol.",
-            "en": "Turn up the sun."
-          }
-        ],
-        [
-          {
-            "es": "Producto",
-            "en": "Product"
-          },
-          {
-            "es": "Limón. Gas. Poco azúcar.",
-            "en": "Lemon. Fizz. Little sugar."
-          }
-        ],
-        [
-          {
-            "es": "Gama",
-            "en": "Range"
-          },
-          {
-            "es": "Do, re, mi.",
-            "en": "Do, re, mi."
-          }
-        ],
-        [
-          {
-            "es": "Frío",
-            "en": "Cold"
-          },
-          {
-            "es": "Frío. Luego, sube el sol.",
-            "en": "Cold. Then turn up the sun."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/solfa-pagina-producto-web-elige-tu-nota.webp",
+        }
+      ],
+      [
         "imagenes/solfa-email-banners-display.webp"
       ]
-    },
-    {
-      "type": "palette"
-    }
-  ],
-  "systemFiles": [
-    "imagenes/solfa-lata-limon.webp",
-    "imagenes/solfa-lata-pomelo.webp",
-    "imagenes/solfa-lata-mandarina.webp"
-  ],
-  "hover": "imagenes/solfa-lata-pomelo-terraza-posavasos.webp",
-  "coverPosition": "50% 88%"
+    ]
+  }
 }

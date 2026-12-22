@@ -35,6 +35,9 @@ async function readProject(slug, media, projectsDir) {
     poster: media.images[data.images.findIndex(image => image.file === video.poster)],
   });
 
+  const gallery = data.images.map((image, index) => ({ ...media.images[index], file: image.file, hidden: image.hidden === true, caption: bilingual(image.caption), layout: image.layout ?? '', lang: image.lang ?? '', row: image.row ?? '' }));
+  const extra = (file) => (file ? gallery.find(image => image.file === file) ?? null : null);
+
   return {
     slug,
     id: data.id ?? null, // Behance ID of imported projects (old /projects/<id>/ URLs redirect)
@@ -75,7 +78,11 @@ async function readProject(slug, media, projectsDir) {
     } : null,
     line: bilingual(data.line),
     theme: data.theme ?? null,
-    scenes: data.scenes ?? [],
+    // Master template (src/views/template.js): the files of each part.
+    template: data.template ?? { applications: data.images.filter(image => !image.hidden).map(image => [image.file]) },
+    logoImages: Object.fromEntries((data.template?.logo ?? []).filter(logo => logo.image).map(logo => [logo.image, extra(logo.image)])),
+    typographyImage: extra(data.template?.typographyImage),
+    caseStudy: (data.caseStudy ?? []).map(section => ({ title: bilingual(section.title), text: bilingual(section.text) })),
     systemFiles: data.systemFiles ?? [],
     // Optional interactive piece, shown before the spots and the gallery.
     piece: data.piece ? { src: data.piece.src, date: data.piece.date, title: bilingual(data.piece.title), caption: bilingual(data.piece.caption) } : null,
@@ -83,7 +90,8 @@ async function readProject(slug, media, projectsDir) {
     featured: data.featured === true,
     archived: data.archived === true,
     cover: media.cover,
-    images: data.images.map((image, index) => ({ ...media.images[index], file: image.file, caption: bilingual(image.caption), layout: image.layout ?? '', lang: image.lang ?? '', row: image.row ?? '' })),
+    // Images marked "hidden" are published but left out of the page and the sitemap (e.g. the type specimen).
+    images: gallery.filter(image => !image.hidden),
   };
 }
 

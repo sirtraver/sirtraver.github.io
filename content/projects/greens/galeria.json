@@ -4,14 +4,16 @@
     "caption": {
       "es": "Logotipo de Greens",
       "en": "Greens logo"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/greens-identidad-visual-08.webp",
     "caption": {
       "es": "La mascota de Greens",
       "en": "The Greens mascot"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/greens-identidad-visual-10.webp",

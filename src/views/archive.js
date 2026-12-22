@@ -19,6 +19,8 @@ export function archivePage(lang, projects) {
       webPage({ type: 'CollectionPage', path: ARCHIVE_PAGE[lang], lang, name: t.title, description: t.description }),
       breadcrumbs(lang, [[t.heading, ARCHIVE_PAGE[lang]]]),
     ),
+    styles: ['/assets/sheet.css'],
+    scripts: [{ src: '/assets/sheet.js' }],
     body: html`<div class="page-title"><h1>${t.heading}</h1></div>
 <section class="project-grid project-grid--even" aria-label="${t.heading}">${projects.map((p) => projectCard(p, lang))}</section>`,
   });

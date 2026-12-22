@@ -12,14 +12,16 @@
     "caption": {
       "es": "Construcción del logotipo, color y tipografía",
       "en": "Logo construction, colour and type"
-    }
+    },
+    "hidden": true
   },
   {
     "file": "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp",
     "caption": {
       "es": "Sistema de niveles y etiquetas",
       "en": "Level system and labels"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/brasa-carteles-muro-calle-exterior.webp",
@@ -34,7 +36,8 @@
     "caption": {
       "es": "BRASA en la mesa, con tacos y huevos fritos",
       "en": "BRASA on the table, with tacos and fried eggs"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
@@ -69,14 +72,16 @@
     "caption": {
       "es": "Página de producto: elige tu nivel",
       "en": "Product page: pick your level"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/brasa-email-lanzamiento-banners-display.webp",
     "caption": {
       "es": "Email de lanzamiento y banners",
       "en": "Launch email and banners"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/brasa-nivel-chispa.webp",
@@ -112,5 +117,13 @@
       "es": "Fotograma del spot",
       "en": "Still from the spot"
     }
+  },
+  {
+    "file": "imagenes/brasa-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Futura Condensed ExtraBold y Futura Medium",
+      "en": "Typefaces: Futura Condensed ExtraBold and Futura Medium"
+    },
+    "hidden": true
   }
 ]

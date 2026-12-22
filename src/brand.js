@@ -14,7 +14,7 @@ const LOGOS = {"remilgo": [1500, 426, 1], "brasa": [1600, 447, 1], "oye": [1400,
 export const hasLogo = (slug) => slug === 'sirtraver' || Boolean(LOGOS[slug]);
 
 export function projectLogo(slug, colours = [], className = '', plate = '') {
-  if (slug === 'sirtraver') return html`<span class="brand-logo ${className}" style="--ar:823.66/1031.72">${sirtraverLogo()}</span>`;
+  if (slug === 'sirtraver') return html`<span class="brand-logo ${className}" style="--ar:823.66/1031.72${colours.length > 1 ? `;--sir:${colours[0]};--sir-ink:${colours[1]}` : ''}">${sirtraverLogo()}</span>`;
   const [width, height, layers] = LOGOS[slug];
   const layer = (i) => html`<i style="--mask:url(${assetUrl(`/assets/logos/${slug}${i ? '-b' : ''}.webp`)});background:${colours[i] ?? 'currentColor'}"></i>`;
   return html`<span class="brand-logo${plate ? ' has-plate' : ''} ${className}" style="--ar:${width}/${height}${plate ? `;--plate:${plate}` : ''}" aria-hidden="true">${layer(0)}${layers > 1 ? layer(1) : ''}</span>`;

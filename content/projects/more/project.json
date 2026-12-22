@@ -78,45 +78,56 @@
     "ground": "#FFFFFF",
     "ink": "#222222"
   },
-  "scenes": [
+  "hover": "imagenes/more-detalle-impresion-cartel.webp",
+  "caseStudy": [
     {
-      "type": "cover"
-    },
-    {
-      "type": "text",
       "title": {
-        "es": "El «+» es la capa que falta.",
-        "en": "The “+” is the missing layer."
+        "es": "El proyecto",
+        "en": "The project"
       },
       "text": {
-        "es": "Cartelería impresa como punto de partida para la realidad aumentada. Cada cartel funciona solo, a base de círculos y rectángulos; con la pantalla delante, esas mismas figuras pasan del plano al volumen.",
-        "en": "Printed posters as the starting point for augmented reality. Each one works on its own, built from circles and rectangles; seen through a screen, the same figures move from flat to volume."
+        "es": "Cartelería impresa como punto de partida de una experiencia de realidad aumentada: cada cartel funciona solo y también en la pantalla.",
+        "en": "Printed posters as the starting point for an augmented reality experience: each poster works on its own and on screen."
       }
     },
     {
-      "type": "row",
-      "files": [
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "El «+» del nombre es una capa más de lectura. Círculos y rectángulos pasan del plano al volumen.",
+        "en": "The “+” in the name is an extra layer of reading. Circles and rectangles move from flat shapes to volumes."
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Logotipo, tres carteles, sus modelos tridimensionales y la prueba con el móvil frente a los carteles impresos.",
+        "en": "Wordmark, three posters, their three-dimensional models and the phone test in front of the printed posters."
+      }
+    }
+  ],
+  "template": {
+    "applications": [
+      [
+        "imagenes/more-detalle-impresion-cartel.webp"
+      ],
+      [
         "imagenes/more-diseno-visual-05.webp",
         "imagenes/more-diseno-visual-06.webp",
         "imagenes/more-diseno-visual-07.webp"
-      ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/more-diseno-visual-08.webp"
-    },
-    {
-      "type": "row",
-      "files": [
+      ],
+      [
+        "imagenes/more-diseno-visual-08.webp"
+      ],
+      [
         "imagenes/more-movil-realidad-aumentada-cartel.webp",
         "imagenes/more-diseno-visual-13.webp"
       ]
-    },
-    {
-      "type": "image",
-      "file": "imagenes/more-detalle-impresion-cartel.webp",
-      "bleed": true
-    }
-  ],
-  "hover": "imagenes/more-detalle-impresion-cartel.webp"
+    ]
+  }
 }

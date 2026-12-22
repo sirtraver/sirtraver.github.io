@@ -34,7 +34,7 @@ test('each gallery follows its own project folder definition', async () => {
   const { readProjectDefinition } = await import('../scripts/project-files.mjs');
   for (const p of allProjects) {
     const source = await readProjectDefinition(p.slug);
-    assert.equal(p.images.length, source.images.length);
+    assert.equal(p.images.length, source.images.filter((image) => !image.hidden).length);
     for (const image of p.images) {
       assert.ok(!image.src, 'gallery images are local');
       assert.ok(image.avif.length && image.webp.length);
@@ -65,9 +65,9 @@ test('home: gallery, grid and index together show every project once in each pla
   });
 });
 
-test('case study pages: showreel space, panels from project.json, credits and structured data', async () => {
+test('case study pages: the same parts in the same order, from project.json', async () => {
   for (const p of allProjects) {
-    assert.ok(p.scenes.length && p.line.es && p.line.en, `${p.slug}: every published project has its own edit`);
+    assert.ok((p.template.series ?? p.template.applications).length && p.caseStudy.length === 3 && p.line.es && p.line.en, `${p.slug}: every published project has its own edit`);
     for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
       const path = `${prefix}/projects/${p.slug}/`;
       const response = await get(path);
@@ -75,12 +75,12 @@ test('case study pages: showreel space, panels from project.json, credits and st
       const html = await response.text();
       assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${path}">`));
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
-      assert.ok(/class="reel[ "]/.test(html) && /class="opening[ "]/.test(html) && html.includes('class="credits"'), path);
+      assert.ok(/class="reel[ "]/.test(html) && /class="opening[ "]/.test(html) && html.includes('part--sheet'), path);
       // Every image of the gallery shown in this language is on the page, so the sitemap matches what visitors see.
       for (const image of p.images.filter((item) => !item.lang || item.lang === lang)) assert.ok(html.includes(image.webp[0][0]) || html.includes(image.webp.at(-1)[0]), `${path} ${image.file}`);
       if (p.film) assert.ok(html.includes('data-reel') && html.includes('data-reel-play'), 'the showreel can be paused');
       for (const video of p.videos) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
-      assert.ok((html.match(/class="panel /g) || []).length > 3, 'scenes live in full-width panels');
+      assert.deepEqual([...html.matchAll(/class="part part--(\w+)/g)].map((match) => match[1]), p.template.series ? ['series', 'sheet'] : ['identity', 'applications', ...(p.template.campaign?.length || p.videos.length ? ['campaign'] : []), 'sheet'], `${path}: the parts of the master template, in order`);
       assert.ok(!html.includes('scene-routes') && !html.includes('is-discarded'), 'discarded ideas are not shown');
       if (p.tools.length) assert.ok(html.includes(p.tools.join(', ')), path);
       if (p.conceptual) assert.ok(html.includes(lang === 'es' ? 'simulaciones' : 'simulations'), `${path}: says the scenes are simulated`);
@@ -208,5 +208,17 @@ test('earlier projects live in the archive with their own pages; the retired one
 test('Gigantes is a photo series: every picture, in colour', () => {
   const project = findProject('gigantes');
   assert.equal(project.images.length, 24);
-  assert.equal(project.scenes.filter((scene) => scene.type === 'image').length, 24);
+  assert.equal(project.template.series.flat().length, 24);
+});
+
+test('projects open over the portfolio from the home and the archive, and stay plain links', async () => {
+  await withFetch(offline, async () => {
+    for (const path of ['/', '/es/', '/archive/', '/es/archive/']) {
+      const html = await (await get(path)).text();
+      assert.ok(html.includes('/assets/sheet.js') && html.includes('/assets/sheet.css'), path);
+      assert.match(html, /<a class="project-card" href="\/(?:es\/)?projects\//, 'without JavaScript the card is a link');
+    }
+  });
+  const code = await readFile(new URL('../public/assets/sheet.js', import.meta.url), 'utf8');
+  for (const piece of ['showModal', 'pushState', 'popstate', 'metaKey', 'prefers-reduced-motion', 'location.assign']) assert.ok(code.includes(piece), piece);
 });

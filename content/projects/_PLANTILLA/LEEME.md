@@ -1,5 +1,7 @@
 # Nuevo proyecto
 
+Qué hay que producir: `../PLANTILLA-MAESTRA.md`. Cómo se escribe cada campo: `../COMO-ANADIR-PROYECTOS.md`. En `project.json`, cambia `NOMBRE` por el de la carpeta y borra lo que no tengas (`film`, `campaign`…).
+
 1. Duplica esta carpeta al lado de los otros proyectos y renómbrala: `nombre-del-proyecto` (minúsculas, sin tildes, con guiones).
 2. Añade `portada.jpg`, `portada.png` o `portada.webp` al lado de `project.json`. Mejor una imagen de al menos 1600 px de ancho; se conserva su calidad sin ampliarla artificialmente.
 3. Mete las imágenes de presentación en `imagenes/`, numeradas: `01.jpg`, `02.jpg`, `03.jpg`… Se admiten JPG, PNG, WebP y AVIF. El orden se detecta automáticamente.

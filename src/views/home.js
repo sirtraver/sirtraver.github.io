@@ -139,8 +139,8 @@ export function homePage(lang, { projects, archived = [] }) {
     description: t.description,
     schema: schema(lang, projects),
     mainClass: 'home-main',
-    styles: ['/assets/home.css'],
-    scripts: [{ src: '/assets/home.js' }],
+    styles: ['/assets/home.css', '/assets/sheet.css'],
+    scripts: [{ src: '/assets/home.js' }, { src: '/assets/sheet.js' }],
     body: html`<section class="home-intro"><h1>${t.heading}</h1><p>${t.lead}</p><p class="home-available">${t.available}</p></section>
 ${featured.length ? gallery(featured, lang, t) : ''}
 <section class="project-grid" aria-label="${t.gridLabel}">${rest.map((p) => projectCard(p, lang))}</section>

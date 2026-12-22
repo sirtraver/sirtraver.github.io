@@ -129,136 +129,100 @@
       "#F6ECD6"
     ]
   },
-  "scenes": [
-    {
-      "type": "cover"
-    },
-    {
-      "type": "text",
-      "title": {
-        "es": "La categoría habla de valentía. El comprador quiere control.",
-        "en": "The category talks about bravery. The buyer wants control."
-      },
-      "text": {
-        "es": "En el lineal, ninguna salsa dice lo que importa antes de comprarla: cuánto pica. BRASA convierte el picor en sistema: tres nombres que suben, tres puntos y tres colores. Se entiende sin leer.",
-        "en": "On the shelf, no sauce says the one thing that matters before you buy it: how hot it is. BRASA turns heat into the system: three names that climb, three dots and three colours. You get it without reading."
-      }
-    },
-    {
-      "type": "system"
-    },
-    {
-      "type": "image",
-      "file": "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp",
-      "bleed": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/brasa-identidad-construccion-logotipo-colores-tipografia.webp",
-        "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp"
-      ]
-    },
-    {
-      "type": "statement",
-      "title": {
-        "es": "Luego no llores.",
-        "en": "You were warned."
-      },
-      "text": {
-        "es": "Un solo aviso para toda la campaña. La marca dice las cosas una vez.",
-        "en": "One warning for the whole campaign. The brand says things once."
-      }
-    },
-    {
-      "type": "image",
-      "file": "imagenes/brasa-carteles-muro-calle-exterior.webp",
-      "bleed": true,
-      "keep": true
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
-        "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
-        "imagenes/brasa-story-pica-punto-incendio.webp"
-      ]
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/brasa-caja-regalo-tres-salsas-picantes.webp",
-        "imagenes/brasa-packshot-salsa-llama-fondo-blanco-tienda.webp"
-      ]
-    },
-    {
-      "type": "spots"
-    },
-    {
-      "type": "voice",
-      "title": {
-        "es": "Dice las cosas una vez.",
-        "en": "It says things once."
-      },
-      "rows": [
-        [
-          {
-            "es": "Describir Incendio",
-            "en": "Describing Incendio"
-          },
-          {
-            "es": "Pica. Punto.",
-            "en": "Hot. Full stop."
-          }
-        ],
-        [
-          {
-            "es": "¿Cuánto pica?",
-            "en": "How hot is it?"
-          },
-          {
-            "es": "Mira los puntos. Tres es mucho.",
-            "en": "Look at the dots. Three is a lot."
-          }
-        ],
-        [
-          {
-            "es": "Email de envío",
-            "en": "Shipping email"
-          },
-          {
-            "es": "Ya va. Ten un vaso de leche cerca.",
-            "en": "On its way. Keep a glass of milk nearby."
-          }
-        ],
-        [
-          {
-            "es": "Agotado",
-            "en": "Sold out"
-          },
-          {
-            "es": "Se nos acabó. Vuelve el jueves.",
-            "en": "We ran out. Back on Thursday."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "row",
-      "files": [
-        "imagenes/brasa-pagina-producto-web-elige-tu-nivel.webp",
-        "imagenes/brasa-email-lanzamiento-banners-display.webp"
-      ]
-    },
-    {
-      "type": "palette"
-    }
-  ],
   "systemFiles": [
     "imagenes/brasa-nivel-chispa.webp",
     "imagenes/brasa-nivel-llama.webp",
     "imagenes/brasa-nivel-incendio.webp"
   ],
-  "hover": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
-  "coverPosition": "50% 90%"
+  "caseStudy": [
+    {
+      "title": {
+        "es": "El reto",
+        "en": "The challenge"
+      },
+      "text": {
+        "es": "En el lineal, ninguna salsa dice lo que el comprador quiere saber: cuánto pica.",
+        "en": "On the shelf, no sauce says what buyers want to know: how hot it is."
+      }
+    },
+    {
+      "title": {
+        "es": "La idea",
+        "en": "The idea"
+      },
+      "text": {
+        "es": "El picante como sistema: tres nombres que suben (CHISPA, LLAMA, INCENDIO), tres puntos y tres colores. Y un solo aviso: «Luego no llores».",
+        "en": "Heat as the system: three names that climb (CHISPA, LLAMA, INCENDIO: spark, flame, blaze), three dots and three colours. And one warning: “You were warned”."
+      }
+    },
+    {
+      "title": {
+        "es": "Qué se hizo",
+        "en": "What was made"
+      },
+      "text": {
+        "es": "Naming, identidad, etiquetas, caja regalo, carteles, mupis, redes, web, email, banners y dos spots.",
+        "en": "Naming, identity, labels, gift box, posters, street panels, social, web, email, banners and two spots."
+      }
+    }
+  ],
+  "template": {
+    "logo": [
+      {
+        "background": "#F6ECD6",
+        "colors": [
+          "#E3321C"
+        ]
+      },
+      {
+        "background": "#E3321C",
+        "colors": [
+          "#F6ECD6"
+        ]
+      },
+      {
+        "background": "#1A1614",
+        "colors": [
+          "#E3321C"
+        ]
+      }
+    ],
+    "typography": [
+      "Futura Condensed ExtraBold",
+      "Futura Medium"
+    ],
+    "typographyImage": "imagenes/brasa-tipografia.webp",
+    "identity": [
+      [
+        "imagenes/brasa-identidad-logotipo-niveles-etiquetas.webp"
+      ]
+    ],
+    "applications": [
+      [
+        "imagenes/brasa-gama-tres-salsas-picantes-chispa-llama-incendio.webp"
+      ],
+      [
+        "imagenes/brasa-caja-regalo-tres-salsas-picantes.webp",
+        "imagenes/brasa-packshot-salsa-llama-fondo-blanco-tienda.webp"
+      ],
+      [
+        "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp"
+      ],
+      [
+        "imagenes/brasa-pagina-producto-web-elige-tu-nivel.webp"
+      ]
+    ],
+    "campaign": [
+      [
+        "imagenes/brasa-carteles-muro-calle-exterior.webp"
+      ],
+      [
+        "imagenes/brasa-post-luego-no-llores-gota-huevo-frito.webp",
+        "imagenes/brasa-story-pica-punto-incendio.webp"
+      ],
+      [
+        "imagenes/brasa-email-lanzamiento-banners-display.webp"
+      ]
+    ]
+  }
 }

@@ -36,7 +36,7 @@ Una imagen con texto en un idioma (por ejemplo una lámina de estrategia) puede 
 
 Los proyectos con `archived: false` forman la selección actual. `portfolioOrder` fija su posición (1 primero). La portada los muestra en ese orden, a dos columnas; los proyectos anteriores (`archived: true`) pasan al Archivo y conservan sus páginas propias.
 
-Puedes añadir `caseStudy` con secciones bilingües para explicar el concepto y sus aplicaciones. Se muestra en la página propia:
+`caseStudy` son los tres textos de la ficha técnica, al final de la página (45 palabras cada uno como máximo):
 
 ```json
 "caseStudy": [
@@ -55,7 +55,7 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 ## Composición de la página del proyecto
 
-**Fichas por paneles (v61).** Arriba, el espacio del showreel. Debajo, las escenas del caso: cada una es una franja a todo el ancho, con el desplazamiento normal de la página. Se montan con una lista en `project.json`. Si un proyecto no tiene `scenes`, la web enseña todas sus imágenes en paneles.
+Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, campaña y ficha técnica. Qué hay que producir para cada parte está en [PLANTILLA-MAESTRA.md](PLANTILLA-MAESTRA.md); aquí, cómo se escribe. Si un proyecto no tiene `template`, la web enseña todas sus imágenes una debajo de otra.
 
 **Showreel.** Guarda el vídeo en `public/video/<proyecto>/` y añade a `project.json`:
 
@@ -75,37 +75,35 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 - `small` (opcional): la misma pieza a 720p, para móvil y pantallas normales.
 - `vertical` (opcional): versión 9:16. En el móvil, el carrusel es vertical (4:5) y recorta un vídeo horizontal; sin esta versión enseña la portada del proyecto (o su bucle, si está en `SPOTS`). Se ve la franja central: deja libre un 15 % arriba y abajo.
 - Arranca solo y sin sonido. En la ficha tiene botones para pausar y para oírlo. En el carrusel va siempre en silencio y, al terminar, pasa al siguiente proyecto.
-- Mientras no haya showreel, el logotipo (o la portada) ocupa ese espacio en la ficha.
+- Mientras no haya vídeo, la portada ocupa ese espacio en la ficha.
 
 - `"line"`: una frase bilingüe. Es el titular del caso.
-- `"theme"`: los colores de la página. `field` y `onField`, para la apertura y las frases grandes; `ground` e `ink`, para el resto; `logo`, los colores del logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo.
+- `"theme"`: los colores de la página. `field` y `onField`, para la apertura; `ground` e `ink`, para la demostración en vivo; `logo`, los colores del logotipo. El texto debe llegar a un contraste de 4,5:1 sobre su fondo.
 - El logotipo es una máscara WebP con transparencia en `public/assets/logos/<proyecto>.webp`, dada de alta en `src/brand.js`.
 
 ```json
-"scenes": [
-  { "type": "cover" },
-  { "type": "text", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
-  { "type": "system" },
-  { "type": "split", "file": "imagenes/01.webp", "title": { "es": "…", "en": "…" }, "text": { "es": "…", "en": "…" } },
-  { "type": "row", "files": ["imagenes/02.webp", "imagenes/03.webp"] },
-  { "type": "image", "file": "imagenes/04.webp", "bleed": true },
-  { "type": "spots" },
-  { "type": "palette" }
-]
+"template": {
+  "logo": [
+    { "background": "#F6ECD6", "colors": ["#E3321C"] },
+    { "background": "#E3321C", "colors": ["#F6ECD6"] },
+    { "background": "#1A1614", "colors": ["#E3321C"] }
+  ],
+  "typography": ["Futura Condensed ExtraBold", "Futura Medium"],
+  "typographyImage": "imagenes/brasa-tipografia.webp",
+  "identity": [["imagenes/lamina.webp"]],
+  "applications": [["imagenes/01.webp"], ["imagenes/02.webp", "imagenes/03.webp"]],
+  "campaign": [["imagenes/04.webp"], ["imagenes/05.webp", "imagenes/06.webp", "imagenes/07.webp"]]
+}
 ```
 
-| Escena | Para qué sirve |
-| --- | --- |
-| `cover` | Portada a todo el ancho. |
-| `text`, `statement` | Texto de apertura o frase en grande sobre el color de la marca. |
-| `image` | Una imagen. `bleed`: a sangre, en su propio panel. `keep`: lámina completa, sin recortar. |
-| `row` | De dos a cinco imágenes en fila, a la misma altura. |
-| `split` | Texto e imagen. `stack`: la imagen debajo, a todo el ancho. |
-| `voice` | Tono de voz: situación y frase. |
-| `system` | Pieza de marca en vivo del proyecto (`src/views/systems.js`). |
-| `spots`, `palette` | Spots con controles y colores. |
+- `logo`: el primero es el principal y el resto, versiones. `colors` lleva un color por capa del logotipo; `plate`, el fondo de un sello. Si no hay logotipo recortado, `logoImage` usa una lámina.
+- `identity`, `applications` y `campaign`: cada lista interior es una fila de una, dos o tres imágenes. No se recortan.
+- `series`: sustituye a todo lo anterior en un proyecto de fotografía.
+- Los spots (`video`) salen solos al final de la campaña. Con vídeo de proyecto, la portada pasa a ser la primera aplicación.
+- La demostración en vivo se programa en `src/views/systems.js`.
+- La ficha técnica sale de `caseStudy`, `role`, `deliverables`, `typography`, `tools` y `client`.
 
-Las filas e imágenes sueltas seguidas comparten panel. Una imagen que cambia con el idioma se escribe `{ "es": "imagenes/a.webp", "en": "imagenes/a-en.webp" }`. Todas las imágenes tienen que estar en `galeria.json`, con su pie bilingüe, que también es el texto alternativo. En series de fotos, añade `"wide": true` para publicarlas a 2400 px.
+Una imagen que cambia con el idioma se escribe `{ "es": "imagenes/a.webp", "en": "imagenes/a-en.webp" }`. Todas tienen que estar en `galeria.json`, con su pie bilingüe, que es el texto alternativo. Añade `"wide": true` a las que van solas en una fila, para publicarlas a 2400 px. `"hidden": true` publica el archivo sin enseñarlo en la galería ni en el sitemap.
 
 Otros campos de `project.json`:
 
@@ -116,7 +114,7 @@ Otros campos de `project.json`:
 - `"hover"`: imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada.
 - `"result"`: cierre del caso. Explica qué demuestra, sin clientes, cifras ni resultados inventados. La etiqueta «Proyecto conceptual» sale sola con `"conceptual": true`.
 
-**Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) ocupa el espacio del showreel y solo arranca cuando se pulsa:
+**Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) ocupa el espacio del vídeo y solo arranca cuando se pulsa:
 
 ```json
 "piece": {

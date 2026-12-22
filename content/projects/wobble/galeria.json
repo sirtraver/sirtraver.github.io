@@ -4,7 +4,8 @@
     "caption": {
       "es": "Logotipo WOBBLE con las letras en movimiento",
       "en": "WOBBLE logo with moving letters"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/wobble-diseno-visual-04.webp",

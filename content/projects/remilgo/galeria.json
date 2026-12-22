@@ -12,7 +12,7 @@
       "es": "Logotipo de remilgo: la «o» es un plato en tres estados",
       "en": "The remilgo logo: the “o” is a plate in three states"
     },
-    "wide": true
+    "hidden": true
   },
   {
     "file": "imagenes/remilgo-bodegon-tres-veredictos-cuencos.webp",
@@ -41,21 +41,24 @@
     "caption": {
       "es": "Plato limpio: el gato ya se va",
       "en": "Clean plate: the cat is already leaving"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/remilgo-caja-de-cata-entrega-puerta.webp",
     "caption": {
       "es": "La caja de cata llega a la puerta",
       "en": "The tasting box arrives at the door"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/remilgo-caja-de-cata-unboxing-gata.webp",
     "caption": {
       "es": "La caja de cata abierta, con doce tarrinas",
       "en": "The tasting box open, with twelve pots"
-    }
+    },
+    "wide": true
   },
   {
     "file": "imagenes/remilgo-app-veredicto-movil-gato.webp",

@@ -17,6 +17,7 @@
   let playing = !still;
   let seen = true;
   let held = false; // a finger on the gallery
+  let covered = false; // a project is open over the page
   let clock = 0; // seconds on the current slide
 
   const films = slides.map((slide) => {
@@ -33,7 +34,7 @@
   const go = (i) => track.scrollTo({ left: centre(slides[(i + slides.length) % slides.length]), behavior: still ? 'auto' : 'smooth' });
   const sync = () => films.forEach((item, i) => {
     if (!item) return;
-    if (i === at && playing && seen) {
+    if (i === at && playing && seen && !covered) {
       if (!item.film.src) item.film.src = item.source;
       item.film.play().catch(() => {});
     } else item.film.pause();
@@ -58,7 +59,7 @@
     const step = Math.min((now - last) / 1000, 0.25);
     last = now;
     const item = films[at];
-    const running = playing && seen && !held;
+    const running = playing && seen && !held && !covered;
     // A film that cannot start (low-power mode, no connection) leaves its picture and the usual seconds.
     const started = item?.whole && item.film.currentTime > 0 && item.film.duration;
     if (running) clock += step;
@@ -69,6 +70,7 @@
     requestAnimationFrame(tick);
   };
 
+  document.addEventListener('sirtraver:sheet', (event) => { covered = event.detail; sync(); });
   let frame = 0;
   track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; show(nearest()); }); }, { passive: true });
   dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));

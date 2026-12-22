@@ -893,7 +893,7 @@ void main() {
     }
     allocate() {
       const { gl } = this;
-      const budget = Math.min(1, Math.sqrt((this.coarse ? 16e5 : 32e5) / (this.w * this.h)));
+      const budget = Math.min(1, Math.sqrt((this.coarse ? 16e5 : 23e5) / (this.w * this.h)));
       const k = budget * (this.fixedScale || this.governor.scale);
       const w = Math.max(16, Math.round(this.w * k)), h = Math.max(16, Math.round(this.h * k));
       if (this.targets && this.targets.scene.w === w && this.targets.scene.h === h) return;

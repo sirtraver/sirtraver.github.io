@@ -32,7 +32,7 @@
 // Native links and a visible fixed fallback remain available without this API.
 (() => {
   const fixed = document.querySelector('.mobile-enquiry');
-  const targets = [...document.querySelectorAll('.hero-enquiry, .project-enquiry, .about-actions, .home-closing')];
+  const targets = [...document.querySelectorAll('.hero-enquiry, .gallery, .project-enquiry, .about-actions, .home-closing')];
   if (!fixed || !targets.length || typeof IntersectionObserver !== 'function') return;
   const visible = new Set();
   const observer = new IntersectionObserver((entries) => {

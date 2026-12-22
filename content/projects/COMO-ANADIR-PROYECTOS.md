@@ -55,7 +55,7 @@ La descripción se edita en `intro.es` e `intro.en`, dentro de cada `project.jso
 
 ## Composición de la página del proyecto
 
-**Fichas por paneles (v61).** Arriba, el espacio del showreel. Debajo, las escenas del caso: cada una es un panel que se queda fijo mientras el siguiente sube y lo cubre. Se montan con una lista en `project.json`. Si un proyecto no tiene `scenes`, la web enseña todas sus imágenes en paneles.
+**Fichas por paneles (v61).** Arriba, el espacio del showreel. Debajo, las escenas del caso: cada una es una franja a todo el ancho, con el desplazamiento normal de la página. Se montan con una lista en `project.json`. Si un proyecto no tiene `scenes`, la web enseña todas sus imágenes en paneles.
 
 **Showreel.** Guarda el MP4 en `public/video/<proyecto>/` y añade a `project.json`:
 

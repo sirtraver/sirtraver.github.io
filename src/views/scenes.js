@@ -1,5 +1,5 @@
 // Case study scenes. Each project.json lists its own sequence, so no two cases share the same edit.
-// Every scene lives in a panel; on scroll each panel pins and the next one slides up over it (case.css, case.js).
+// Every scene lives in a panel: a full-width section with its own background (case.css).
 import { hasLogo, themedLogo } from '../brand.js';
 import { assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';

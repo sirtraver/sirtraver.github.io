@@ -1,5 +1,5 @@
 // Case study page. The top is reserved for the project's showreel (project.json → film); until it exists the logo
-// holds the same space. Below, scenes edited per project (scenes.js) as panels that slide over each other (case.js),
+// holds the same space. Below, scenes edited per project (scenes.js) as full-width panels (case.css),
 // then credits and the next brand.
 import { hasLogo, themedLogo } from '../brand.js';
 import { ORIGIN, PERSON_ID } from '../config.js';

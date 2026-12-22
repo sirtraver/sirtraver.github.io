@@ -1,68 +1,14 @@
-// Case studies. Panels: each one pins at the top and the next slides up over it, like sheets of paper. CSS does the
-// pinning (position: sticky); this measures the panels and says how much of each is covered. Without JavaScript, or
-// for people who ask for less motion, the page scrolls as usual.
+// Case studies: the page scrolls as usual. Videos stop when they leave the screen.
 (() => {
-  const root = document.querySelector('.case');
-  const panels = root ? [...root.querySelectorAll(':scope > .panel')] : [];
-  if (panels.length < 2) return;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const head = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pin')) || 0;
-  const heights = new Map();
-  let ticking = false;
-
-  const measure = () => {
-    for (const panel of panels) {
-      const height = Math.round(panel.offsetHeight);
-      // Panels you touch or play stay still for a moment before the next one arrives (only if they fill the screen).
-      const rest = /panel--(system|spots)/.test(panel.className) && height >= window.innerHeight - head() - 2;
-      panel.classList.toggle('has-rest', rest);
-      if (heights.get(panel) === height) continue;
-      heights.set(panel, height);
-      panel.style.setProperty('--h', `${height}px`);
+  const videos = document.querySelectorAll('.case video');
+  if (!videos.length || typeof IntersectionObserver !== 'function') return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting && !target.paused) { target.pause(); target.resume = target.hasAttribute('data-reel'); }
+      else if (isIntersecting && target.resume) { target.resume = false; target.play().catch(() => {}); }
     }
-  };
-  const update = () => {
-    ticking = false;
-    if (still.matches) return;
-    const top = head();
-    const boxes = panels.map((panel) => panel.getBoundingClientRect());
-    panels.forEach((panel, i) => {
-      const next = boxes[i + 1];
-      const visible = Math.min(boxes[i].height, window.innerHeight - top);
-      const covered = next ? Math.max(0, Math.min(1, (boxes[i].bottom - next.top) / visible)) : 0;
-      const value = covered < 0.002 ? 0 : Number(covered.toFixed(3));
-      if (panel.covered === value) return;
-      panel.covered = value;
-      panel.style.setProperty('--covered', value);
-      if (value > 0.9) panel.querySelectorAll('video').forEach((video) => { if (!video.paused) { video.pause(); video.resume = video.hasAttribute('data-reel'); } });
-      else if (value < 0.6) panel.querySelectorAll('video').forEach((video) => { if (video.resume) { video.resume = false; video.play().catch(() => {}); } });
-    });
-  };
-  const queue = () => { if (!ticking) requestAnimationFrame(update); ticking = true; };
-  const setMode = () => { root.classList.toggle('is-stacked', !still.matches); measure(); update(); };
-  new ResizeObserver(() => { measure(); queue(); }).observe(root);
-  panels.forEach((panel) => new ResizeObserver(() => { measure(); queue(); }).observe(panel));
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  still.addEventListener('change', setMode);
-  setMode();
-
-  // A pinned panel counts as "in view" for the browser even when another covers it: bring it back for keyboard users.
-  let tabbed = 0;
-  document.addEventListener('keydown', (event) => { if (event.key === 'Tab') tabbed = performance.now(); }, true);
-  root.addEventListener('focusin', (event) => {
-    const panel = event.target.closest('.panel');
-    if (still.matches || !panel || performance.now() - tabbed > 200) return;
-    update();
-    const index = panels.indexOf(panel);
-    const box = event.target.getBoundingClientRect();
-    if (!(panel.covered > 0.05) && box.top >= head() && box.top < window.innerHeight * 0.8) return;
-    const start = root.getBoundingClientRect().top + window.scrollY + panels.slice(0, index).reduce((sum, item) => sum + item.offsetHeight + parseFloat(getComputedStyle(item).marginBottom), 0);
-    const inside = box.top - panel.getBoundingClientRect().top;
-    const room = window.innerHeight - head();
-    const top = start - head() + Math.max(0, Math.min(inside - room / 3, panel.offsetHeight - room));
-    requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
-  });
+  }, { threshold: 0.1 });
+  videos.forEach((video) => observer.observe(video));
 })();
 
 // Showreel at the top of the case: a muted loop that starts by itself, unless the visitor asks for less motion or data.

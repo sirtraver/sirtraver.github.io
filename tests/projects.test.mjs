@@ -89,7 +89,7 @@ test('case study pages: showreel space, panels from project.json, credits and st
       for (const image of p.images.filter((item) => !item.lang || item.lang === lang)) assert.ok(html.includes(image.webp[0][0]) || html.includes(image.webp.at(-1)[0]), `${path} ${image.file}`);
       if (p.film) assert.ok(html.includes('data-reel') && html.includes('data-reel-play'), 'the showreel can be paused');
       for (const video of p.videos.filter((item) => item.src !== p.film?.src)) assert.ok(html.includes('<video controls playsinline preload="none"') && html.includes(`<source src="${video.src}`), 'each spot loads only on play');
-      assert.ok((html.match(/class="panel /g) || []).length > 3, 'scenes live in panels that slide over each other');
+      assert.ok((html.match(/class="panel /g) || []).length > 3, 'scenes live in full-width panels');
       assert.ok(!html.includes('scene-routes') && !html.includes('is-discarded'), 'discarded ideas are not shown');
       if (p.tools.length) assert.ok(html.includes(p.tools.join(', ')), path);
       if (p.conceptual) assert.ok(html.includes(lang === 'es' ? 'simulaciones' : 'simulations'), `${path}: says the scenes are simulated`);

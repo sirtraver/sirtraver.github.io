@@ -52,6 +52,6 @@ El exportador ejecuta el mismo Worker (`src/worker.js`) para cada URL y guarda e
 
 ## Criterios de continuidad
 
-Conservar la identidad tipográfica sirtraver, el sistema claro y monocromo, los proyectos, EN/ES, navegación Portfolio/Resources/About y contacto en cabecera. Las imágenes aportan el color. Las páginas de proyecto tienen su propia hoja (`public/assets/case.css`, `case.js`): espacio de showreel arriba y escenas en paneles que se superponen al hacer scroll; se editan con `scenes` y `theme` en cada `project.json` (ver `content/projects/COMO-ANADIR-PROYECTOS.md`). No introducir clientes ficticios, resultados no documentados ni productos de muestra.
+Conservar la identidad tipográfica sirtraver, el sistema claro y monocromo, los proyectos, EN/ES, navegación Portfolio/Resources/About y contacto en cabecera. Las imágenes aportan el color. Las páginas de proyecto tienen su propia hoja (`public/assets/case.css`, `case.js`): espacio de showreel arriba y escenas en franjas a todo el ancho; se editan con `scenes` y `theme` en cada `project.json` (ver `content/projects/COMO-ANADIR-PROYECTOS.md`). No introducir clientes ficticios, resultados no documentados ni productos de muestra.
 
 Revisar escritorio y móvil después de cambios visuales. Ver `REVISION.md` para el alcance de las verificaciones de esta entrega.

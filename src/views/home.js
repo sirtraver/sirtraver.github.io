@@ -2,6 +2,7 @@ import { ORIGIN, PERSON_ID } from '../config.js';
 import { CONTACT_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
 import { absoluteUrl, assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
+import { FEATURED } from '../projects.js';
 import { largestUrl, picture } from '../lib/picture.js';
 import { layout } from './layout.js';
 import { breadcrumbs, graph, itemList, person, portraitImage, webPage, website } from './schema.js';
@@ -87,8 +88,7 @@ function schema(lang, projects) {
   );
 }
 
-// The opening gallery: one project at a time, large, with the next one showing at the edge. The rest go to the grid.
-const FEATURED = ['brasa', 'oye', 'remilgo', 'solfa'];
+// The opening gallery: one project at a time, large, with the next one showing at the edge.
 const SPOTS = new Set(['brasa', 'oye']); // short silent loops, for a project (or a phone) without its film
 
 /**

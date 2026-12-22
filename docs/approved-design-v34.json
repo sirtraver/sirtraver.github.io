@@ -1,9 +1,9 @@
 {
-  "version": "v65 — Aprobado y publicado a peticion de Javier, 22-12-2026",
+  "version": "v66 — REMILGO sale del portfolio y tipografias de KUDAKE y Flamenco Urbano, a peticion de Javier",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "6c07742615069264b7c8b8e74a66d8e58773f0fb99efbbcc3f12adc5878edf28",
-    "/es/": "419137d10f23814fd1e255e52a83f8701542e70a1510fa31d4f7aa935977ba60",
+    "/": "0271d67a54c31192a35a8d6e2d2df9cc14d4223f06d47c8943be75c4a6dc30a5",
+    "/es/": "8ac605a9768a84e50eeb9c067a82e2c1c684b4e2630b53a64b2f97b33779fcec",
     "/about/": "3d3435af4795f723529686c803c13d5868341ae91398bf0e53eee0a7761f5803",
     "/es/about/": "b9488ad5b1c9ba40dff2b0fc1ec5fd4fadbc2dab39ae002e07001189085f8b8a",
     "/resources/": "bfdbc8d4bcb614eec43a3c9e98f9c308a99289f6d2cdb520a2ae611afaa67ec1",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "6c07742615069264b7c8b8e74a66d8e58773f0fb99efbbcc3f12adc5878edf28",
-    "/es/": "419137d10f23814fd1e255e52a83f8701542e70a1510fa31d4f7aa935977ba60"
+    "/": "0271d67a54c31192a35a8d6e2d2df9cc14d4223f06d47c8943be75c4a6dc30a5",
+    "/es/": "8ac605a9768a84e50eeb9c067a82e2c1c684b4e2630b53a64b2f97b33779fcec"
   },
   "resourcesShellHashes": {
     "/resources/": "a898c918c3441f347dcce1460c8bac0a023afc7a7bc76f44be48358c8911afca",

@@ -52,7 +52,7 @@ test('home: gallery, grid and index together show every project once in each pla
       const gallery = links(html.match(/<section class="gallery"[\s\S]*?<\/section>/)[0]);
       const grid = links(html.match(/<section class="project-grid"[\s\S]*?<\/section>/)[0]);
       const index = links(html.match(/<section class="index"[\s\S]*?<\/section>/)[0]);
-      assert.deepEqual(gallery, ['brasa', 'oye', 'remilgo', 'solfa']);
+      assert.deepEqual(gallery, ['brasa', 'oye', 'solfa']);
       assert.deepEqual([...gallery, ...grid].sort(), homeProjects.map((p) => p.slug).sort(), 'no selected project is missing or repeated');
       assert.equal(grid.length % 2, 0, 'two columns: no card left alone');
       assert.deepEqual([...index].sort(), allProjects.map((p) => p.slug).sort(), 'the index lists everything, archive included');
@@ -61,7 +61,7 @@ test('home: gallery, grid and index together show every project once in each pla
       assert.equal((html.match(/<video/g) || []).length, (html.match(/preload="none"/g) || []).length, 'videos load only when they play');
       assert.match(html, /style="background-color:#[0-9a-f]{6};--ar:\d+\/\d+"/, 'placeholder colour and reserved ratio');
     }
-    assert.deepEqual(activeProjects.map((p) => p.slug), ['remilgo', 'brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'olmedo-clasico', 'autoescuela-oasis', 'flamenco-urbano', 'sirtraver']);
+    assert.deepEqual(activeProjects.map((p) => p.slug), ['brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'olmedo-clasico', 'autoescuela-oasis', 'flamenco-urbano', 'sirtraver']);
   });
 });
 

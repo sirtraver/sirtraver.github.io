@@ -84,5 +84,13 @@
       "es": "Fotograma del spot",
       "en": "Still from the spot"
     }
+  },
+  {
+    "file": "imagenes/kudake-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Archivo Black y M PLUS Rounded 1c",
+      "en": "Typefaces: Archivo Black and M PLUS Rounded 1c"
+    },
+    "hidden": true
   }
 ]

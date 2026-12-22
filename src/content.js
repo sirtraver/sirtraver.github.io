@@ -20,6 +20,9 @@ export const LEGACY_REDIRECTS = {
   '/recursos/': '/resources/',
   '/recursos/brief-claro/': '/resources/',
   '/sobre-mi/': '/about/',
+  // Set aside in December 2026: its folder stays as a draft (content/projects/remilgo).
+  '/projects/remilgo/': '/',
+  '/es/projects/remilgo/': '/es/',
   // Retired in December 2026: a type study set to a song by another author.
   '/projects/type-in-motion/': '/archive/',
   '/es/projects/type-in-motion/': '/es/archive/',

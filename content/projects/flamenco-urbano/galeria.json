@@ -66,5 +66,13 @@
       "es": "Página de producto de Drop 01",
       "en": "Drop 01 product page"
     }
+  },
+  {
+    "file": "imagenes/flamenco-urbano-tipografia.webp",
+    "caption": {
+      "es": "Tipografía: Didot Bold y M PLUS Rounded 1c",
+      "en": "Typefaces: Didot Bold and M PLUS Rounded 1c"
+    },
+    "hidden": true
   }
 ]

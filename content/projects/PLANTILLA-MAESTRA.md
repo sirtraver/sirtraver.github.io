@@ -26,7 +26,7 @@ Una serie fotográfica (Gigantes) lleva solo reel o portada, «La serie» con to
 - [ ] **Dos versiones** más, que existan en el proyecto: negativa y sobre color.
 - [ ] **De 3 a 6 colores** con nombre, código y porcentaje de uso.
 - [ ] **Muestra tipográfica** de 900×600 con el nombre de cada tipografía, compuesta con ella.
-- [ ] **Una demostración en vivo**: la regla de la marca en un solo gesto (los puntos de BRASA, los platos de remilgo).
+- [ ] **Una demostración en vivo**: la regla de la marca en un solo gesto (los puntos de BRASA, el sello de KUDAKE!).
 - [ ] Opcional: una lámina 2400×1500 si explica algo que el bloque no cuenta (niveles, mascota, vistas).
 
 ### 3. Aplicaciones

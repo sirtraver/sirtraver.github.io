@@ -184,6 +184,11 @@
         },
         "imagenes/kudake-japan-burgers-campana-02.webp"
       ]
-    ]
+    ],
+    "typography": [
+      "Archivo Black",
+      "M PLUS Rounded 1c"
+    ],
+    "typographyImage": "imagenes/kudake-tipografia.webp"
   }
 }

@@ -132,6 +132,13 @@
           "#EDE3D5",
           "#C61F2E"
         ]
+      },
+      {
+        "background": "#C61F2E",
+        "colors": [
+          "#EDE3D5",
+          "#EDE3D5"
+        ]
       }
     ],
     "applications": [
@@ -155,6 +162,11 @@
         "imagenes/flamenco-urbano-lookbook-harajuku-abanico.webp",
         "imagenes/flamenco-urbano-detalle-gorra-abanico.webp"
       ]
-    ]
+    ],
+    "typography": [
+      "Didot Bold",
+      "M PLUS Rounded 1c"
+    ],
+    "typographyImage": "imagenes/flamenco-urbano-tipografia.webp"
   }
 }

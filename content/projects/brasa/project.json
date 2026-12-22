@@ -42,6 +42,20 @@
   "portfolioOrder": 1,
   "hover": "imagenes/brasa-mesa-tacos-huevos-fritos-tres-salsas.webp",
   "coverPosition": "50% 90%",
+  "film": {
+    "src": "/video/brasa/proyecto.mp4",
+    "small": "/video/brasa/proyecto-720.mp4",
+    "poster": "/video/brasa/proyecto-poster.jpg",
+    "date": "2026-12-22",
+    "caption": {
+      "es": "Vídeo de proyecto · 36 s",
+      "en": "Project film · 36 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de BRASA: tres salsas picantes, tres niveles y tres puntos que dicen cuánto pica, de la identidad y las etiquetas a los carteles, la web y las redes.",
+      "en": "BRASA project film: three hot sauces, three levels and three dots that say how hot each one is, from the identity and labels to the posters, website and social media."
+    }
+  },
   "video": [
     {
       "src": "/video/brasa/spot-vertical.mp4",

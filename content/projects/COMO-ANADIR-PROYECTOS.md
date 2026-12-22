@@ -84,6 +84,19 @@ En `project.json`:
 - `"hover"`: una imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada, p. ej. `"imagenes/11.webp"`.
 - `"result"`: cierre del caso. En los proyectos conceptuales empieza por «Proyecto conceptual.» / «Concept project.» y explica qué demuestra, sin clientes, cifras ni resultados inventados.
 
+**Vídeo de proyecto en la cabecera.** `film` coloca un MP4 horizontal 16:9 sobre la portada de la ficha. Arranca solo y sin sonido, en bucle, con botones de pausa y sonido; con movimiento reducido o ahorro de datos espera a que se pulse. La portada sigue en la página (se ve hasta que empieza). `small` es opcional: una versión 720p para el móvil.
+
+```json
+"film": {
+  "src": "/video/marca/proyecto.mp4",
+  "small": "/video/marca/proyecto-720.mp4",
+  "poster": "/video/marca/proyecto-poster.jpg",
+  "date": "2026-12-22",
+  "caption": { "es": "Vídeo de proyecto · 36 s", "en": "Project film · 36 s" },
+  "alt": { "es": "Qué se ve en el vídeo.", "en": "What the film shows." }
+}
+```
+
 **Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) puede mostrarse al principio de la galería. Carga al acercarse y solo arranca cuando se pulsa:
 
 ```json

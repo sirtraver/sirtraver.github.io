@@ -114,6 +114,24 @@ test('case study pages: facts, captioned gallery and structured data', async () 
   }
 });
 
+test('a project film takes the hero over the cover, muted, with its own styles and script', async () => {
+  for (const project of allProjects) {
+    for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {
+      const html = await (await get(`${prefix}/projects/${project.slug}/`)).text();
+      if (!project.film) { assert.ok(!html.includes('film.js') && !html.includes('has-film'), project.slug); continue; }
+      const hero = html.match(/<div class="project-hero has-film"[\s\S]*?<\/video><\/div>/)[0];
+      assert.match(hero, /<picture>|<img/, 'the cover stays in the page');
+      assert.match(hero, /<video controls muted loop playsinline preload="none"/);
+      assert.ok(!/ autoplay/.test(hero), 'film.js starts it, so reduced motion is respected');
+      assert.ok(hero.includes(project.film.src) && hero.includes(`aria-label="${project.film.alt[lang]}"`));
+      assert.ok(html.includes('data-film-toggle') && html.includes('data-film-sound') && html.includes('/assets/film.css') && html.includes('/assets/film.js'));
+      const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+      assert.ok(nodes.some((node) => node['@id']?.endsWith('#film') && node['@type'] === 'VideoObject'));
+      for (const file of [project.film.src, project.film.small, project.film.poster].filter(Boolean)) assert.equal((await get(file)).status, 200, file);
+    }
+  }
+});
+
 test('an interactive piece has its own page and is framed only by its case study', async () => {
   const project = findProject('sirtraver');
   for (const [lang, prefix] of [['en', ''], ['es', '/es']]) {

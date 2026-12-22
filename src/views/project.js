@@ -55,6 +55,28 @@ function spot(video, lang, inRow = false) {
   return html`<figure class="project-video" style="--video-ratio: ${w} / ${h}${inRow ? `;--r:${(w / h).toFixed(3)}` : ''}"><video controls playsinline preload="none" poster="${largestUrl(video.poster)}" aria-label="${caption}"><source src="${assetUrl(video.src)}" type="video/mp4"></video>${caption ? html`<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
+// Project film (project.json → film): plays over the cover, by itself and without sound; the buttons under it
+// pause it and turn the sound on (public/assets/film.js). Without JavaScript it is a normal video with controls.
+const FILM = {
+  es: { play: 'Reproducir', pause: 'Pausar', on: 'Quitar sonido', off: 'Activar sonido' },
+  en: { play: 'Play', pause: 'Pause', on: 'Mute', off: 'Turn sound on' },
+};
+const ICON = {
+  play: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>`,
+  pause: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>`,
+  muted: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>`,
+  sound: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>`,
+};
+
+function hero(project, name, lang) {
+  const { film, cover } = project;
+  const image = picture(cover, { alt: name, sizes: PROJECT_IMAGE_SIZES, priority: true });
+  if (!film) return html`<div class="project-hero" style="${coverTransition(project)}">${image}</div>`;
+  const t = FILM[lang];
+  return html`<div class="project-hero has-film" style="${coverTransition(project)}" data-film>${image}<video controls muted loop playsinline preload="none" poster="${assetUrl(film.poster)}" aria-label="${film.alt[lang]}">${film.small ? html`<source src="${assetUrl(film.small)}" type="video/mp4" media="(max-width: 700px)">` : ''}<source src="${assetUrl(film.src)}" type="video/mp4"></video></div>
+  <div class="film-bar"><p>${film.caption[lang]}</p><div class="film-controls" data-film-controls hidden><button type="button" data-film-toggle data-state="off" data-on="${t.pause}" data-off="${t.play}">${ICON.play}${ICON.pause}<span>${t.play}</span></button><button class="film-sound" type="button" data-film-sound data-state="off" data-on="${t.on}" data-off="${t.off}">${ICON.muted}${ICON.sound}<span>${t.off}</span></button></div></div>`;
+}
+
 // Interactive piece with its own page (public/<name>/). It loads near the viewport and starts only when the
 // visitor presses it. The height follows the column: 16:9 on desktop, close to 4:5 on phones.
 function piece(project, lang) {
@@ -150,6 +172,19 @@ function schema(project, lang, path, name, description) {
     creator: { '@id': PERSON_ID },
     isPartOf: { '@id': `${pageUrl}#work` },
   }));
+  if (project.film) videoNodes.unshift({
+    '@type': 'VideoObject',
+    '@id': `${pageUrl}#film`,
+    name: `${name} · ${project.film.caption[lang]}`,
+    description: project.film.alt[lang],
+    thumbnailUrl: absoluteUrl(project.film.poster),
+    contentUrl: absoluteUrl(project.film.src),
+    uploadDate: project.film.date,
+    duration: `PT${project.film.duration}S`,
+    inLanguage: lang,
+    creator: { '@id': PERSON_ID },
+    isPartOf: { '@id': `${pageUrl}#work` },
+  });
   const pieceNode = project.piece && {
     '@type': 'CreativeWork',
     '@id': `${pageUrl}#piece`,
@@ -224,6 +259,7 @@ export function projectPage(project, siblings, lang) {
     description,
     shareImage: { url: absoluteUrl(cover.og ?? largestUrl(cover)), ...(cover.og ? { width: 1200, height: 630 } : {}), alt: name },
     enquiry: true,
+    ...(project.film ? { styles: ['/assets/film.css'], scripts: [{ src: '/assets/film.js' }] } : {}),
     schema: schema(project, lang, path, name, description),
     body: html`<article class="project-page"${accentStyle(project) ? html` style="${accentStyle(project)}"` : ''}>
   ${visibleBreadcrumbs(lang, name)}
@@ -232,7 +268,7 @@ export function projectPage(project, siblings, lang) {
     <h1>${name}</h1>
     <p class="project-intro">${intro || t.project.intro(category, project.year)}</p>
   </header>
-  <div class="project-hero" style="${coverTransition(project)}">${picture(cover, { alt: name, sizes: PROJECT_IMAGE_SIZES, priority: true })}</div>
+  ${hero(project, name, lang)}
   <div class="project-summary">
     ${facts(project, lang, t.project)}
   </div>

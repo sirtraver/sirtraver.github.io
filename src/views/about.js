@@ -44,14 +44,15 @@ export function aboutPage(lang) {
     body: html`${pageIntro(t.heading, t.role, t.intro)}
 <article class="about-page">
   <section class="about-profile">
-    <img class="about-portrait" src="${assetUrl(PORTRAIT.path)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1440px) 50vw, 690px" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
     <div class="about-copy">
-      <div><h2>${t.positionTitle[0]} ${t.positionTitle[1]}</h2><p>${t.bio}</p></div>
+      <h2>${t.positionTitle[0]}<br>${t.positionTitle[1]}</h2>
+      <p>${t.bio}</p>
       <div class="about-actions">
         ${socialIcons(lang, 'profile-social')}
         <!-- curriculum:access --><a class="profile-cv-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${t.cvLink}<span aria-hidden="true">↗</span></a><!-- /curriculum:access -->
       </div>
     </div>
+    <img class="about-portrait" src="${assetUrl(PORTRAIT.path)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 700px) 112px, (max-width: 1440px) 25vw, 335px" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
   </section>
   <section class="about-method" aria-labelledby="about-method">
     <div class="about-method-intro"><div><h2 id="about-method">${t.method.heading}</h2><p>${t.method.lead}</p></div><a class="method-link" href="${PAGES.services[lang]}">${t.method.link} <span aria-hidden="true">→</span></a></div>

@@ -8,7 +8,7 @@ test('About is a short profile plus «How I work»; the CV details live on the C
     ['/about/', '/resume/', 'How I work', 'Professional experience'],
   ]) {
     const html = await (await get(path)).text();
-    assert.ok(html.includes('class="about-profile"'));
+    assert.ok(html.includes('about-intro'));
     assert.ok(html.includes('profile-social'));
     assert.ok(html.includes(`href="${cv}"`), 'About links to the CV');
     assert.ok(html.includes('class="about-method"'));

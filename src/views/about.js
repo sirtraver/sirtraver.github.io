@@ -5,7 +5,7 @@ import { assetUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { JOURNEY } from './journey.js';
 import { layout } from './layout.js';
-import { WIDE, pageIntro } from './section-intro.js';
+import { WIDE } from './section-intro.js';
 import { breadcrumbs, graph, person, portraitImage, webPage, website } from './schema.js';
 import { socialIcons } from './social.js';
 
@@ -41,19 +41,16 @@ export function aboutPage(lang) {
     description: t.description,
     shareImage: { url: ORIGIN + PORTRAIT.path, width: PORTRAIT.width, height: PORTRAIT.height, alt: t.portraitAlt },
     schema: schema(lang),
-    body: html`${pageIntro(t.heading, t.role, t.intro)}
+    // The shared intro (page.css), with the portrait beside the name: title and text keep their place on phones.
+    body: html`<section class="page-intro about-intro"><h1>${t.heading}</h1><div><p>${t.role}</p><p>${t.intro}</p></div>
+  <img class="about-portrait" src="${assetUrl(PORTRAIT.path)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 700px) 112px, (max-width: 1440px) 25vw, 335px" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
+  <div class="about-copy"><h2>${t.positionTitle[0]}<br>${t.positionTitle[1]}</h2><p>${t.bio}</p></div>
+  <div class="about-actions">
+    ${socialIcons(lang, 'profile-social')}
+    <!-- curriculum:access --><a class="profile-cv-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${t.cvLink}<span aria-hidden="true">↗</span></a><!-- /curriculum:access -->
+  </div>
+</section>
 <article class="about-page">
-  <section class="about-profile">
-    <div class="about-copy">
-      <h2>${t.positionTitle[0]}<br>${t.positionTitle[1]}</h2>
-      <p>${t.bio}</p>
-      <div class="about-actions">
-        ${socialIcons(lang, 'profile-social')}
-        <!-- curriculum:access --><a class="profile-cv-link" href="${lang === 'es' ? '/cv/' : '/resume/'}">${t.cvLink}<span aria-hidden="true">↗</span></a><!-- /curriculum:access -->
-      </div>
-    </div>
-    <img class="about-portrait" src="${assetUrl(PORTRAIT.path)}" srcset="${assetUrl(PORTRAIT.small)} ${PORTRAIT.smallWidth}w, ${assetUrl(PORTRAIT.path)} ${PORTRAIT.width}w" sizes="(max-width: 700px) 112px, (max-width: 1440px) 25vw, 335px" alt="${t.portraitAlt}" width="${PORTRAIT.width}" height="${PORTRAIT.height}" fetchpriority="high">
-  </section>
   <section class="about-method" aria-labelledby="about-method">
     <div class="about-method-intro"><div><h2 id="about-method">${t.method.heading}</h2><p>${t.method.lead}</p></div><a class="method-link" href="${PAGES.services[lang]}">${t.method.link} <span aria-hidden="true">→</span></a></div>
     <ol class="method-steps">${t.method.steps.map(([name, text], i) => html`<li><span class="method-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${name}</h3><p>${text}</p></li>`)}</ol>

@@ -1,18 +1,22 @@
-/* About (src/views/about.js), on the frame of page.css. Everything under the intro sits on four columns: text on three and
-   the portrait on the last, the four steps, and the post with its picture on the first. */
+/* About (src/views/about.js), on the frame of page.css and four columns. */
+
+/* Intro: the portrait takes the last column, level with the name; the role sits under it, on the row of the links. */
+.about-intro { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; grid-template-areas: "title title title photo" "copy copy copy photo" "links links links role"; gap: 0 20px; align-items: start; padding-bottom: 0; }
+.about-intro h1 { grid-area: title; }
+.about-intro h1 + div { grid-area: role; align-self: center; }
+.about-intro .about-portrait { grid-area: photo; position: absolute; top: .55vw; left: 0; width: 100%; height: calc(100% - .55vw); border-radius: 20px; object-fit: cover; object-position: 50% 25%; }
+.about-intro .about-copy { grid-area: copy; margin-top: clamp(24px, 2.6vw, 38px); }
+.about-intro h2 { margin: 0; font-size: clamp(26px, 2.7vw, 38px); line-height: 1.06; }
+.about-intro .about-copy p { max-width: 47em; margin-top: 14px; color: var(--muted); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; text-wrap: wrap; }
+.about-intro .about-actions { grid-area: links; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 24px 0 0; }
+.about-intro h1 + div { margin-top: 24px; }
+.about-intro .profile-social { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.about-intro .profile-cv-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin: 0; padding: 0 18px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 14px; font-weight: 500; }
+.about-intro .profile-cv-link:hover { background: #f3f3f3; }
+.about-intro .profile-cv-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 .about-page h2 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.08; }
 .about-page p { margin: 0; color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; }
-.about-page .about-profile { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: center; padding: 0; border: 0; background: none; }
-.about-page .about-copy { grid-column: 1 / 4; }
-.about-page .about-copy h2 { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.06; }
-.about-page .about-copy p { max-width: 47em; margin: 14px 0 22px; font-size: clamp(15px, 1.3vw, 18px); }
-.about-page .about-portrait { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; margin: 0; border-radius: 20px; object-fit: cover; object-position: 50% 25%; }
-.about-page .about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
-.about-page .profile-social { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
-.about-page .profile-cv-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin: 0; padding: 0 18px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 14px; font-weight: 500; }
-.about-page .profile-cv-link:hover { background: #f3f3f3; }
-.about-page .profile-cv-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
 .about-page .about-method, .about-page .about-blog { display: block; margin: clamp(52px, 5vw, 72px) 0 0; padding: 0; border: 0; }
 .about-page .about-method-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; align-items: end; margin: 0 0 24px; }
 .about-page .about-method-intro div { display: contents; }
@@ -35,6 +39,9 @@
 .about-page .about-contact p { margin-top: 14px; color: var(--text); }
 .about-page .about-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px !important; }
 @media (max-width: 900px) {
+  .about-intro { grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: none; grid-template-areas: "title photo" "role photo" "copy photo" "links photo"; }
+  .about-intro h1 + div { align-self: start; margin-top: 10px; }
+  .about-intro .about-portrait { position: static; height: 220px; }
   .about-page .about-method-intro { grid-template-columns: minmax(0, 1fr); }
   .about-page .about-method-intro .method-link { grid-area: auto; justify-self: start; margin-top: 8px; }
   .about-page .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -42,9 +49,11 @@
   .about-post div { grid-column: 3 / 5; }
 }
 @media (max-width: 700px) {
-  .about-page .about-profile, .about-post { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .about-page .about-copy, .about-post img, .about-post div { grid-column: 1; padding: 0; }
-  .about-page .about-portrait { order: -1; width: 112px; aspect-ratio: 1; border-radius: 16px; }
+  .about-intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "role" "photo" "copy" "links"; }
+  .about-intro .about-portrait { width: 112px; height: 112px; margin-top: 18px; border-radius: 16px; }
+  .about-intro .about-copy { margin-top: 16px; }
+  .about-post { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .about-post img, .about-post div { grid-column: 1; padding: 0; }
   .about-contact { border-radius: 16px; }
   .about-page .method-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .about-page .method-steps li { padding: 16px 0 !important; }

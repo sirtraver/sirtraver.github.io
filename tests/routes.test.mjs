@@ -181,7 +181,7 @@ test('title and text sit on one shared intro in every main page', async () => {
   await withFetch(offline, async () => {
     for (const path of ['/', '/es/', '/resources/', '/es/resources/', '/about/', '/es/about/', '/services/', '/es/servicios/', '/blog/', '/es/blog/']) {
       const html = await (await get(path)).text();
-      assert.match(html, /<main id="main" class="wide-main[^"]*">\s*<section class="page-intro"><h1>[^<]+<\/h1><div><p>/, path);
+      assert.match(html, /<main id="main" class="wide-main[^"]*">\s*<section class="page-intro[^"]*"><h1>[^<]+<\/h1><div><p>/, path);
       assert.ok(html.includes('/assets/page.css'), path);
       assert.equal((html.match(/<h1/g) || []).length, 1, path);
     }

@@ -1,9 +1,9 @@
 {
-  "version": "v68 — Portada simplificada, contacto y blog en Sobre mi, titulos y textos para buscadores; pendiente de visto bueno",
+  "version": "v68 — Portada simplificada, contacto y blog en Sobre mi, titulos y textos para buscadores; con el video de proyecto de KUDAKE!",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "17037c47522a330b142cebc5e9b76b4e7de9dff264c1a368fc43d8a4891a0656",
-    "/es/": "eeed25da3ec1847ec5f52c9b58cb38059c5a81561aff3a2fe8a0e67f9b6d6ca3",
+    "/": "0a9540e9be0e1bbacde2360caf121fffca8f6efd6fb36409805ccf49d9e413e5",
+    "/es/": "68c4e800b7c647a5eb73ce7f18819df05dec6b7dcd4211efc4175b4bfc8516dc",
     "/about/": "1e729c421ed1f60c6fcf003d5bfde7afebecbf85904fca2d88223ababa9089db",
     "/es/about/": "d9005e81d1f376555cb75caf2a525847f2f72a416bb37d022a802702712ef55f",
     "/resources/": "691db99e6fdadff9f6c1d532d04e0775ae02d8d33ae8b9e1ac780c4a8b7b4101",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "17037c47522a330b142cebc5e9b76b4e7de9dff264c1a368fc43d8a4891a0656",
-    "/es/": "eeed25da3ec1847ec5f52c9b58cb38059c5a81561aff3a2fe8a0e67f9b6d6ca3"
+    "/": "0a9540e9be0e1bbacde2360caf121fffca8f6efd6fb36409805ccf49d9e413e5",
+    "/es/": "68c4e800b7c647a5eb73ce7f18819df05dec6b7dcd4211efc4175b4bfc8516dc"
   },
   "resourcesShellHashes": {
     "/resources/": "929a9c1b7cded48e1ef556f9e66ae6a94bc539b0ac5a81dc0826105e4283f7c7",

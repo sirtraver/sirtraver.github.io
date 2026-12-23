@@ -92,6 +92,7 @@
     "ink": "#263409"
   },
   "hover": "imagenes/greens-identidad-visual-08.webp",
+  "coverPosition": "50% 12%",
   "caseStudy": [
     {
       "title": {

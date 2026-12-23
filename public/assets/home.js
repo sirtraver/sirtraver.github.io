@@ -1,5 +1,5 @@
 // Home gallery: advances by itself until the visitor takes over (scroll, dots, focus or pause). The film of the slide in
-// view plays without sound: a project film runs to its end; loops and pictures stay a few seconds. The bar under the
+// view plays without sound to its end; pictures stay a few seconds. The bar under the
 // gallery shows how much is left. With reduced motion nothing moves on its own.
 (() => {
   const gallery = document.querySelector('[data-gallery]');
@@ -11,7 +11,6 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone = window.matchMedia('(max-width: 700px)').matches;
   const saving = navigator.connection?.saveData === true;
-  const LOOP = 9;
   const PICTURE = 5.5;
   let at = -1;
   let playing = !still;
@@ -24,10 +23,8 @@
     const film = slide.querySelector('video');
     const source = film && (phone || window.devicePixelRatio <= 1 ? film.dataset.light : film.dataset.src);
     if (!source || saving) return null;
-    const whole = film.hasAttribute('data-whole');
-    film.loop = !whole;
     film.addEventListener('playing', () => film.classList.add('is-playing'));
-    return { film, source, whole };
+    return { film, source };
   });
   // Every slide stops at the left margin of the page, and the last one at the right margin.
   const stop = (slide) => Math.min(slide.offsetLeft - slides[0].offsetLeft, track.scrollWidth - track.clientWidth);
@@ -62,9 +59,9 @@
     const item = films[at];
     const running = playing && seen && !held && !covered;
     // A film that cannot start (low-power mode, no connection) leaves its picture and the usual seconds.
-    const started = item?.whole && item.film.currentTime > 0 && item.film.duration;
+    const started = item && item.film.currentTime > 0 && item.film.duration;
     if (running) clock += step;
-    const part = started ? item.film.currentTime / item.film.duration : clock / (item ? LOOP : PICTURE);
+    const part = started ? item.film.currentTime / item.film.duration : clock / PICTURE;
     dots[at].firstElementChild.style.setProperty('--part', still ? 1 : Math.min(part, 1).toFixed(3));
     if (running && turning !== at && (started ? item.film.ended : part >= 1)) { turning = at; go(at + 1); }
     if (turning !== at) turning = -1;

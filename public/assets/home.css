@@ -36,9 +36,16 @@
 .home-main .project-grid .project-card[data-project] .card-media img { aspect-ratio: 4 / 3; }
 .home-main .project-grid .card-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .home-main .project-grid .project-card[data-project] .card-year { display: block; flex: none; font-size: 15px; }
-.card-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
-.card-loop.is-playing { opacity: 1; }
+/* The film fades in once it is moving; until then, the cover stays. */
+.card-hover:has(.card-film) { background: none; }
+.card-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.card-film.is-playing { opacity: 1; }
+/* Once the film is on top, the cover goes: its colour would show as a line along the rounded corners. */
+.home-main .project-card .card-media:has(.card-film.is-playing) { background: none !important; }
+.home-main .project-card .card-media:has(.card-film.is-playing) > picture { opacity: 0; transition: opacity 0s .35s; }
 @media (min-width: 701px) {
+  /* The format of the films, so nothing is cut when one plays over its cover. */
+  .home-main .project-grid .project-card[data-project] .card-media img { aspect-ratio: 16 / 9; }
   .home-main .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-main .project-grid .project-card[data-project]:last-child:nth-child(odd) .card-media img { aspect-ratio: 21 / 9; }
 }

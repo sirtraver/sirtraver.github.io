@@ -1,6 +1,6 @@
 import { ORIGIN, PERSON_ID } from '../config.js';
 import { CONTENT, PAGES, projectName, projectPath } from '../content.js';
-import { absoluteUrl, assetUrl } from '../lib/assets.js';
+import { absoluteUrl } from '../lib/assets.js';
 import { html } from '../lib/html.js';
 import { FEATURED } from '../projects.js';
 import { largestUrl, picture } from '../lib/picture.js';
@@ -35,13 +35,14 @@ export const accentStyle = (project) => (projectAccent(project) ? `--accent:${pr
 // Shared by the card cover and the case-study hero so the View Transition can morph one into the other.
 export const coverTransition = (project) => `view-transition-name:cover-${project.slug}`;
 
-// Silent loops cut from the published spots: they play over the hover image while the pointer is on the card (site.js).
-const LOOPS = new Set(['oye', 'brasa', 'colorsplash', 'solfa', 'kudake']);
-
 export function projectCard(project, lang, { wide = false } = {}) {
   const name = projectName(project, lang);
   const sizes = wide ? WIDE_SIZES : CARD_SIZES;
-  const hover = project.hover ? html`<div class="card-hover" aria-hidden="true">${picture(project.hover, { alt: '', sizes })}${LOOPS.has(project.slug) ? html`<video class="card-loop" muted loop playsinline preload="none" data-src="${assetUrl(`/video/loops/${project.slug}.mp4`)}"></video>` : ''}</div>` : '';
+  // With the pointer on the card: the film that opens its case, without sound (site.js). A project without a film shows a second picture.
+  const over = project.film
+    ? html`<video class="card-film" muted loop playsinline preload="none" tabindex="-1" data-src="${project.film.small || project.film.src}"></video>`
+    : project.hover && picture(project.hover, { alt: '', sizes });
+  const hover = over ? html`<div class="card-hover" aria-hidden="true">${over}</div>` : '';
   return html`<a class="project-card" href="${projectPath(project, lang)}" data-project="${project.slug}"${accentStyle(project) ? html` style="${accentStyle(project)}"` : ''}><div class="card-media" style="${coverTransition(project)}${project.coverPosition ? `;--cover-position:${project.coverPosition}` : ''}">${picture(project.cover, { alt: project.coverAlt[lang] || name, sizes })}${hover}</div><div class="card-caption"><h3>${name}</h3><span class="card-year">${project.year}</span></div><p class="card-line">${project.line?.[lang] || project.intro[lang]}</p><p class="card-kind">${cardKind(project, lang)}</p></a>`;
 }
 
@@ -90,14 +91,11 @@ function schema(lang, projects) {
 }
 
 // The opening gallery: one project at a time, large, with the next one showing at the edge.
-const SPOTS = new Set(['colorsplash']); // horizontal silent loops (public/video/loops/), for a project without its film yet
-
-/** The film of a slide: the project's showreel (project.json → film), whole; otherwise, its short loop. */
-function slideVideo({ slug, film }) {
-  if (film) return html`<video muted playsinline preload="none" aria-hidden="true" data-src="${film.src}" data-light="${film.small || film.src}" data-whole></video>`;
-  if (!SPOTS.has(slug)) return '';
-  const loop = assetUrl(`/video/loops/${slug}.mp4`);
-  return html`<video muted playsinline preload="none" aria-hidden="true" data-src="${loop}" data-light="${loop}"></video>`;
+/** The film of a slide: the short edit made for the gallery or, without one, the whole project film (project.json → film). */
+function slideVideo({ film }) {
+  if (!film) return '';
+  const [src, light] = film.cut ? [film.cut, film.cutSmall || film.cut] : [film.src, film.small || film.src];
+  return html`<video muted playsinline preload="none" aria-hidden="true" data-src="${src}" data-light="${light}"></video>`;
 }
 
 function gallery(projects, lang, t) {

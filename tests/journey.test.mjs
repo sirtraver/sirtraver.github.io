@@ -82,7 +82,7 @@ test('privacy describes remote gallery requests and all rendered main-page image
       // Hover previews are decorative (aria-hidden): an empty alt is the correct alternative there.
       const content = html.replace(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g, '');
       for (const img of content.match(/<img\b[^>]*>/g) || []) assert.match(img, /\balt="[^"]+"/, path);
-      for (const img of html.match(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g) || []) assert.match(img, /\balt=""/, path);
+      for (const over of html.match(/<div class="card-hover" aria-hidden="true">[\s\S]*?<\/div>/g) || []) assert.match(over, /\balt=""|<video class="card-film" muted /, path);
       assert.ok(!html.includes('"@type":"LocalBusiness"') && !html.includes('"@type":"AggregateRating"'));
     }
   });

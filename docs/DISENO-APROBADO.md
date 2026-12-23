@@ -1,3 +1,7 @@
+# v70 (23 de diciembre de 2026)
+
+Javier pide el carrusel con los proyectos más fuertes y cortes cortos, y la cuadrícula igual (más reciente primero, con su imagen de portada) pero con el vídeo de la cabecera de cada proyecto al pasar el ratón. El carrusel lleva BRASA, KUDAKE!, Flamenco Urbano, WOBBLE y COLORSPLASH, con montajes de 11-12 s (`film.cut`). En ordenador las tarjetas pasan a 16:9, el formato de los vídeos, para no cortar los titulares. sirtraver y Gigantes no tienen vídeo y conservan su segunda imagen.
+
 # v69 (23 de diciembre de 2026)
 
 Javier pide que Recursos y Sobre mí sigan la cabecera de la portada, para que los textos principales no se muevan al cambiar de pestaña. Portada, Recursos, Sobre mí, Servicios y Blog comparten ahora `pageIntro` (`src/views/section-intro.js`) y `public/assets/page.css`: titular a la izquierda, dos líneas a la derecha y los mismos márgenes. El contenido empieza a la misma altura.

@@ -82,6 +82,8 @@
   "film": {
     "src": "/video/colorsplash/proyecto.mp4",
     "small": "/video/colorsplash/proyecto-720.mp4",
+    "cut": "/video/colorsplash/carrusel.mp4",
+    "cutSmall": "/video/colorsplash/carrusel-720.mp4",
     "poster": "/video/colorsplash/proyecto-poster.jpg",
     "date": "2026-12-23",
     "caption": {

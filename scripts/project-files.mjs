@@ -116,7 +116,7 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
   // Optional project film in the hero: horizontal 16:9 MP4 (and a light one for phones) in public/video/.
   if (data.film !== undefined) {
     const film = data.film ?? {};
-    for (const field of ['src', 'small'].filter((key) => key === 'src' || film[key] !== undefined)) if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(film[field] ?? '')) fail(`film.${field} debe ser una ruta como /video/proyecto/proyecto.mp4`);
+    for (const field of ['src', 'small', 'cut', 'cutSmall'].filter((key) => key === 'src' || film[key] !== undefined)) if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(film[field] ?? '')) fail(`film.${field} debe ser una ruta como /video/proyecto/proyecto.mp4`);
     if (!/^\/video\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(film.poster ?? '')) fail('film.poster debe ser una ruta como /video/proyecto/proyecto-poster.jpg');
     if (!['caption', 'alt'].every(field => ['en', 'es'].every(lang => typeof film[field]?.[lang] === 'string' && film[field][lang]))) fail('film debe contener caption y alt en español e inglés');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(film.date ?? '')) fail('film.date debe tener el formato AAAA-MM-DD');

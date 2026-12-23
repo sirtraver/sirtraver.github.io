@@ -9,7 +9,7 @@ export const activeProjects = allProjects.filter((p) => !p.archived).sort((a, b)
 /** Earlier work (archived: true). It closes the grid of the home page. */
 export const archivedProjects = allProjects.filter((p) => p.archived);
 /** The opening gallery of the home page, in order. The grid under it shows every project. */
-export const FEATURED = ['brasa', 'oye', 'solfa', 'kudake', 'colorsplash', 'flamenco-urbano'];
+export const FEATURED = ['brasa', 'kudake', 'flamenco-urbano', 'wobble', 'colorsplash'];
 
 /** Finds a project by slug, or by Behance ID for URLs of the previous site. */
 export const findProject = (key) => projects.find((p) => p.slug === key) ?? projects.find((p) => p.id !== null && String(p.id) === key);

@@ -65,6 +65,8 @@ Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, camp
 "film": {
   "src": "/video/remilgo/proyecto.mp4",
   "small": "/video/remilgo/proyecto-720.mp4",
+  "cut": "/video/remilgo/carrusel.mp4",
+  "cutSmall": "/video/remilgo/carrusel-720.mp4",
   "poster": "/video/remilgo/proyecto-poster.jpg",
   "date": "2027-01-15",
   "caption": { "es": "Vídeo de proyecto · 36 s", "en": "Project film · 36 s" },
@@ -72,8 +74,9 @@ Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, camp
 }
 ```
 
-- `src`: MP4 horizontal 16:9. Ocupa la cabecera de la ficha y, si el proyecto está en el carrusel de la portada (`FEATURED`, en `src/projects.js`), también su diapositiva. No hay que tocar nada más.
+- `src`: MP4 horizontal 16:9. Ocupa la cabecera de la ficha y se ve, sin sonido, al pasar el ratón por la tarjeta del proyecto en la cuadrícula (en versión `small` si existe).
 - `small` (opcional): la misma pieza a 720p, para móvil y pantallas normales.
+- `cut` y `cutSmall` (opcionales): montaje de 10-12 s para el carrusel de la portada, a 1080p y 720p, sin pista de sonido. Solo lo usan los proyectos de `FEATURED` (`src/projects.js`). Se corta por escenas completas y termina en un plano legible. Sin `cut`, el carrusel pone el vídeo entero.
 - Arranca solo y sin sonido. En la ficha tiene botones para pausar y para oírlo. En el carrusel va siempre en silencio y, al terminar, pasa al siguiente proyecto.
 - Mientras no haya vídeo, la portada ocupa ese espacio en la ficha.
 
@@ -112,7 +115,8 @@ Otros campos de `project.json`:
   ```json
   "palette": [{ "name": { "es": "Carmín", "en": "Carmine" }, "hex": "#C61F2E", "share": 15 }]
   ```
-- `"hover"`: imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada.
+- `"hover"`: imagen de la galería que aparece al pasar el ratón por la tarjeta de la portada mientras el proyecto no tiene vídeo (`film`).
+- `"coverPosition"`: encuadre de la imagen de portada, por ejemplo `"50% 20%"`. En ordenador las tarjetas son 16:9; en el móvil, 4:3.
 - `"result"`: cierre del caso. Explica qué demuestra, sin clientes, cifras ni resultados inventados. La etiqueta «Proyecto conceptual» sale sola con `"conceptual": true`.
 
 **Pieza interactiva.** Una pieza con página propia en `public/<nombre>/index.html` (HTML, CSS y JS en archivos, sin código en línea) ocupa el espacio del vídeo y solo arranca cuando se pulsa:

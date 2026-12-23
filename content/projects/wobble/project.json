@@ -63,9 +63,12 @@
     "ink": "#0F3638"
   },
   "hover": "imagenes/wobble-diseno-visual-07.webp",
+  "coverPosition": "50% 8%",
   "film": {
     "src": "/video/wobble/proyecto.mp4",
     "small": "/video/wobble/proyecto-720.mp4",
+    "cut": "/video/wobble/carrusel.mp4",
+    "cutSmall": "/video/wobble/carrusel-720.mp4",
     "poster": "/video/wobble/proyecto-poster.jpg",
     "date": "2026-12-23",
     "caption": {

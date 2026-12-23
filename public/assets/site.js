@@ -87,19 +87,26 @@
   }
 })();
 
-// Home cards of projects with a spot: a silent loop plays over the hover image while the pointer (or focus) is on them.
+// Project cards: the film that opens the case plays over the cover while the pointer (or the keyboard focus) is on them.
 (() => {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  for (const video of document.querySelectorAll('.card-loop')) {
-    const card = video.closest('.project-card');
+  for (const film of document.querySelectorAll('.card-film')) {
+    const card = film.closest('.project-card');
+    let wait = 0;
     const start = () => {
-      if (!video.src) video.src = video.dataset.src;
-      video.play().then(() => video.classList.add('is-playing'), () => {});
+      clearTimeout(wait);
+      // Crossing the grid with the pointer does not download every film.
+      wait = setTimeout(() => {
+        if (!film.src) film.src = film.dataset.src;
+        film.play().catch(() => {});
+      }, 140);
     };
-    const stop = () => { video.pause(); video.classList.remove('is-playing'); };
+    const stop = () => { clearTimeout(wait); film.pause(); film.classList.remove('is-playing'); };
+    film.addEventListener('playing', () => { if (!film.paused) film.classList.add('is-playing'); });
     card.addEventListener('pointerenter', start);
     card.addEventListener('pointerleave', stop);
-    card.addEventListener('focus', start);
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) start(); });
     card.addEventListener('blur', stop);
+    card.addEventListener('click', stop);
   }
 })();

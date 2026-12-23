@@ -79,6 +79,8 @@
   "film": {
     "src": "/video/kudake/proyecto.mp4",
     "small": "/video/kudake/proyecto-720.mp4",
+    "cut": "/video/kudake/carrusel.mp4",
+    "cutSmall": "/video/kudake/carrusel-720.mp4",
     "poster": "/video/kudake/proyecto-poster.jpg",
     "date": "2026-12-23",
     "caption": {

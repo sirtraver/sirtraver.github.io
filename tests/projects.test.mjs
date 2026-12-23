@@ -107,9 +107,11 @@ test('a project film opens its case, muted, and plays in the home gallery', asyn
       assert.ok(html.includes('data-reel-play') && html.includes('data-reel-sound'));
       const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
       assert.ok(nodes.some((node) => node['@id']?.endsWith('#film') && node['@type'] === 'VideoObject'));
-      for (const file of [film.src, film.small, film.poster].filter(Boolean)) assert.equal((await get(file)).status, 200, file);
+      for (const file of [film.src, film.small, film.cut, film.cutSmall, film.poster].filter(Boolean)) assert.equal((await get(file)).status, 200, file);
       const slide = home.match(/class="gallery-track"[\s\S]*?<\/ul>/)[0].split('data-slide').find((part) => part.includes(`/projects/${project.slug}/"`));
-      if (slide) assert.ok(slide.includes(`data-src="${film.src}`), 'the slide plays the whole film');
+      if (slide) assert.ok(slide.includes(`data-src="${film.cut || film.src}"`), 'the slide plays the short edit, or the whole film');
+      const card = home.match(new RegExp(`<a class="project-card"[^>]*data-project="${project.slug}"[\\s\\S]*?</a>`))[0];
+      assert.ok(card.includes(`data-src="${film.small || film.src}"`), 'the card plays the film of its case on hover');
     }
   }
 });

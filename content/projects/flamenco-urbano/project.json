@@ -75,6 +75,8 @@
   "film": {
     "src": "/video/flamenco-urbano/proyecto.mp4",
     "small": "/video/flamenco-urbano/proyecto-720.mp4",
+    "cut": "/video/flamenco-urbano/carrusel.mp4",
+    "cutSmall": "/video/flamenco-urbano/carrusel-720.mp4",
     "poster": "/video/flamenco-urbano/proyecto-poster.jpg",
     "date": "2026-12-23",
     "caption": {

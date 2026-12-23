@@ -47,6 +47,8 @@
   "film": {
     "src": "/video/brasa/proyecto.mp4",
     "small": "/video/brasa/proyecto-720.mp4",
+    "cut": "/video/brasa/carrusel.mp4",
+    "cutSmall": "/video/brasa/carrusel-720.mp4",
     "poster": "/video/brasa/proyecto-poster.jpg",
     "date": "2026-12-22",
     "caption": {

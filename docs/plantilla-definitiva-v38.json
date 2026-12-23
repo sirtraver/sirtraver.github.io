@@ -1,12 +1,12 @@
 {
-  "version": "v69 — con los vídeos de SOLFA y Flamenco Urbano; imágenes de Flamenco Urbano corregidas",
+  "version": "v70 — Carrusel con cinco proyectos y montajes cortos; video de cabecera al pasar el raton por la cuadricula; tarjetas 16:9 en ordenador",
   "commit": "see git log",
   "visualFiles": {
     "public/assets/site.css": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
-    "public/assets/site.js": "a8ddc8305e4dbab79aa48732f9f3177ef951820b8f4d660dcd8eaca8ccd61f72",
-    "public/assets/home.css": "971da3b13bdd633f035ff4821d10f09ad4b8d3e5ecd0297f3502cd6742e33429",
-    "public/assets/home.js": "d975aa60b19306e496ffe97cb110dd86fb1c8b10c024f8a76b7c578a9a56e84c"
+    "public/assets/site.js": "f7f7a06d0859ccbb79c39001d4ce6cc39154fdaeedeea234f34d403dfbc870af",
+    "public/assets/home.css": "e6d22a7a8b12143f69e366db49dbc9be1984d12daa7670ffe665d2ecc8a5b4c2",
+    "public/assets/home.js": "2356ccd698aae2ac638dee6f7957fbe096153d090696085ee88c855b0d4b88cb"
   }
 }

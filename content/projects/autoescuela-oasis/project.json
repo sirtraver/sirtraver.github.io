@@ -92,10 +92,10 @@
     "ink": "#E9FBF2",
     "logo": [
       "#18252B"
-    ],
-    "coverPosition": "50% 8%"
+    ]
   },
   "hover": "imagenes/autoescuela-oasis-mupi-parada-autobus-sin-drama.webp",
+  "coverPosition": "50% 8%",
   "caseStudy": [
     {
       "title": {

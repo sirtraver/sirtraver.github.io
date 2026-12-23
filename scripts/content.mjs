@@ -77,6 +77,9 @@ async function readProject(slug, media, projectsDir) {
     film: data.film ? {
       src: data.film.src,
       small: data.film.small ?? '',
+      // A short edit of the same film for the home gallery.
+      cut: data.film.cut ?? '',
+      cutSmall: data.film.cutSmall ?? '',
       poster: data.film.poster,
       date: data.film.date,
       duration: Math.round(await videoDuration(path.join(ROOT, 'public', data.film.src))),

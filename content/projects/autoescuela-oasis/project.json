@@ -40,6 +40,20 @@
   "featured": false,
   "archived": false,
   "portfolioOrder": 6,
+  "film": {
+    "src": "/video/autoescuela-oasis/proyecto.mp4",
+    "small": "/video/autoescuela-oasis/proyecto-720.mp4",
+    "poster": "/video/autoescuela-oasis/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 30 s",
+      "en": "Project film · 30 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de Autoescuela OASIS: la I de «Sin drama.» aprende a conducir. Se cala dos veces, se escapa de la palabra y su carretera va escribiendo el nombre: una primera S torcida, la O como glorieta, la A como cuesta y una segunda S perfecta. Por el camino pasa junto a la libreta, los folletos, el cartel, las stories, la parada de autobús, la web y el coche rotulado. Al final aparca entre las dos eses, completa el logotipo y aparecen «Con carnet.» y la placa L verde.",
+      "en": "Autoescuela OASIS project film: the letter I from “Sin drama.” learns to drive. It stalls twice, escapes from the word, and its road writes the name: a crooked first S, the O as a roundabout, the A as a hill start and a perfect second S. On the way it passes the notebook, the leaflets, the poster, the stories, the bus shelter, the website and the branded car. It finally parks between the two S’s, completing the logo, and “Con carnet.” appears with the green L plate."
+    }
+  },
   "tools": [
     "Affinity",
     "ChatGPT"

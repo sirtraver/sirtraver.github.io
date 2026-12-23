@@ -40,6 +40,20 @@
   "archived": true,
   "draft": false,
   "portfolioOrder": 7,
+  "film": {
+    "src": "/video/greens/proyecto.mp4",
+    "small": "/video/greens/proyecto-720.mp4",
+    "poster": "/video/greens/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 30 s",
+      "en": "Project film · 30 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de Greens: el vaso de la mascota no ha tomado café y está de un humor terrible. Grita, cruza el logotipo a saltos, rompe las versiones de color y se cuela en la bolsa de café, la camiseta, la bolsa de papel, las tarjetas, el vaso, el cartel del metro y la carta. La hoja, tranquila, se posa en su sitio. Por fin le sirven café, sonríe y vuelve junto al nombre.",
+      "en": "Greens project film: the cup mascot has not had its coffee and is in a terrible mood. It screams, hops across the logo, smashes the colour versions and sneaks into the coffee bag, the T-shirt, the paper bag, the cards, the takeaway cup, the underground poster and the menu. The leaf calmly settles where it belongs. At last the cup gets its coffee, smiles and returns to its place beside the name."
+    }
+  },
   "tools": [
     "Affinity",
     "ChatGPT"

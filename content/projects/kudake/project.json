@@ -76,6 +76,20 @@
       "share": 10
     }
   ],
+  "film": {
+    "src": "/video/kudake/proyecto.mp4",
+    "small": "/video/kudake/proyecto-720.mp4",
+    "poster": "/video/kudake/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 36 s",
+      "en": "Project film · 36 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de KUDAKE!: tres golpes aplastan la palabra «¡Aplástala!» y de ella salen el nombre, el grito 砕け!, los patrones y el icono. La hamburguesa, las patatas, el vaso y la caja caen sobre las letras y las hunden; después pasan el local, la ropa, la bolsa para llevar y los carteles, hasta que todo se aplasta en una línea azul y se estampa el sello.",
+      "en": "KUDAKE! project film: three blows flatten the Spanish for “Smash it!”, and out come the name, the shout 砕け!, the patterns and the icon. The burger, fries, cup and box drop onto the letters and crush them; then the restaurant, the clothing, the takeaway bag and the posters, until everything is flattened into a blue line and the stamp lands."
+    }
+  },
   "video": {
     "src": "/video/kudake/spot.mp4",
     "poster": "imagenes/kudake-fotograma-spot.webp",

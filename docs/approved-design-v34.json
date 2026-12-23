@@ -1,19 +1,19 @@
 {
-  "version": "v69 — Misma cabecera y margenes en todas las pestanas, a peticion de Javier; pendiente de visto bueno",
+  "version": "v69 — Misma cabecera y margenes en todas las pestanas; Sobre mi compacto; con el video de KUDAKE. Pendiente de visto bueno",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "ee169d8cbd3ef32181c4717928e9f1c62ce031ee626362657fc3575032946c3a",
-    "/es/": "f1921c2a652daaa70a7fe923a38400a0c9522611475bd818bba2920cfd22a35d",
-    "/about/": "0cc419677701b7e09a7d8af2843f2f088fe3eac18896b86509fb1f3df4527cf2",
-    "/es/about/": "8a3d3c157548c579387e90300de3c6bb31cb19750b5813abcd2c6fd7399dfe2e",
+    "/": "0a843f567ed7667e0f378648c7c2be1777ced0fb14505a66a95faf47dd6a340f",
+    "/es/": "552d3820160a76d6612984b52989fb631b79c281d95243cde954bff2d920010f",
+    "/about/": "082e0718265af6eeb5e5f35d55e81b56e6724ccc200cd77dc877b35616f6e892",
+    "/es/about/": "6a7a847cbf2dc81ab195c72bcae5740864867d2515b2e6d6d09b8c5d827fb2e8",
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",
     "/es/resources/": "20a43ac0b8a469455afb04c1d6003f978b461103970fc5514ce3e6a22ee5be47"
   },
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "5ed8a578e49ee2210b970df1a9b46d2eb39439e37806db621c45a774d0920148",
-    "/es/": "90809b773c8be5bf70c05a83636a53eec6e421f834b175a15a5c33779edb9b60"
+    "/": "8d2b43a9f4e88b3e35730757adbe579e16e808dd6f71d55544d62e60d1a2f82e",
+    "/es/": "bc44969c7c28bb76aed98111e08873c04c04f4ec8b0e7331a9953af4c07e7666"
   },
   "resourcesShellHashes": {
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",

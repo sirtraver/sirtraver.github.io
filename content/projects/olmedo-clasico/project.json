@@ -38,6 +38,20 @@
   "featured": false,
   "archived": false,
   "portfolioOrder": 5,
+  "film": {
+    "src": "/video/olmedo-clasico/proyecto.mp4",
+    "small": "/video/olmedo-clasico/proyecto-720.mp4",
+    "poster": "/video/olmedo-clasico/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 28 s",
+      "en": "Project film · 28 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de Olmedo Clásico: la O alta del logotipo es el telón y el escenario. La vengadora corta la pantalla con la espada; al caballero de Olmedo se le apaga la luz punto a punto; Timón de Atenas lo regala todo hasta que solo queda la O; y en el retablo de las maravillas se abre el telón y no hay nada. Alguien aplaude, le sigue todo el patio y salen a saludar los carteles, el programa y las entradas. El logotipo acaba en la pantalla del escenario, al anochecer.",
+      "en": "Olmedo Clásico project film: the tall O of the logo is both curtain and stage. The avenger of women slashes the screen with her sword; the light goes out dot by dot on the knight of Olmedo; Timon of Athens gives everything away until only the O is left; and in The Marvellous Puppet Show the curtain opens on nothing. Someone claps, the whole house follows, and the posters, the programme and the tickets take a bow. The logo ends up on the screen of the open-air stage at dusk."
+    }
+  },
   "tools": [
     "Affinity",
     "ChatGPT"

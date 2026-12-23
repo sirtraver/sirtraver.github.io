@@ -20,7 +20,7 @@ await withFetch(offline, async () => {
   for (const path of Object.keys(baseline.bodyHashes)) {
     const html = await (await get(path, { GUMROAD_ACCESS_TOKEN: 'approved-design' })).text();
     baseline.bodyHashes[path] = hash(normalize(html));
-    if (baseline.homeShellHashes[path]) baseline.homeShellHashes[path] = hash(normalize(html).replace(/<section class="value-hero">[\s\S]*?<\/section>\n?/, ''));
+    if (baseline.homeShellHashes[path]) baseline.homeShellHashes[path] = hash(normalize(html).replace(/<section class="page-intro">[\s\S]*?<\/section>\n?/, ''));
     if (baseline.resourcesShellHashes[path]) {
       baseline.resourcesShellHashes[path] = hash(normalize(html).replace(/<main id="main">[\s\S]*?<\/main>/, ''));
       baseline.resourcesFormHashes[path] = hash(html.match(/<form class="launch-form"[\s\S]*?<\/form>/)[0]);

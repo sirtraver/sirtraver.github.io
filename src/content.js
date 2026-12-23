@@ -78,7 +78,6 @@ export const CONTENT = {
         'Coming soon: Canva templates, Notion templates & design resources. Practical resources for better design and clearer work. Leave your email and I’ll let you know when they launch.',
       heading: 'Resources',
       lead: 'A library of design resources and digital templates.',
-      libraryTitle: 'Resource library',
       libraryTypes: 'Canva · Notion · Design',
       breadcrumb: 'Resources',
       gridLabel: 'Gumroad products',
@@ -126,7 +125,8 @@ export const CONTENT = {
       "title": `About — Javier Traver | sirtraver`,
       "description": `${ROLE}, freelance since 2017 and a Design graduate from Universidad Complutense de Madrid. Currently studying an Advanced Vocational Qualification in Marketing & Advertising at UFV.`,
       "breadcrumb": "About",
-      "overline": "About · Madrid",
+      "heading": "I’m Javier Traver.",
+      "intro": "Freelance since 2017. Madrid, Spain.",
       "portraitAlt": `Javier Traver (sirtraver), ${ROLE} in Madrid`,
       "role": ROLE,
       "location": "Madrid, Spain",
@@ -134,8 +134,7 @@ export const CONTENT = {
         "Identity, imagery and spots",
         "for product brands."
       ],
-      "lead": `I’m Javier Traver, ${ROLE}, working freelance since 2017 and a Design graduate from Universidad Complutense de Madrid.`,
-      "bio": "I design brand identities and carry them into product images and spots, ready to launch and advertise. My experience also includes product photography and visual content editing.",
+      "bio": "I design brand identities and carry them into product images and spots, ready to launch and advertise. My experience also includes product photography and visual content editing. I’m a Design graduate from Universidad Complutense de Madrid.",
       "currentStudy": "I’m currently studying an Advanced Vocational Qualification in Marketing & Advertising at UFV, expanding my understanding of brands, their audiences and how they communicate.",
       "experience": "Professional experience",
       "currentEducation": "CURRENT EDUCATION",
@@ -208,7 +207,7 @@ export const CONTENT = {
       title: 'Freelance designer in Madrid: identity, packaging and campaigns | sirtraver',
       description: `Three ways to work with Javier Traver, ${ROLE} in Madrid: brand identity, packaging and product images, and campaigns with spots. No fixed packs: every proposal is built from your brief.`,
       heading: 'Services',
-      lead: 'Three ways to work together, from the logo to the spot. Each proposal is built from your brief.',
+      lead: ['Three ways to work together, from the logo to the spot.', 'Each proposal is built from your brief.'],
       labels: { who: 'For', problem: 'What it solves', deliverables: 'Usual deliverables', examples: 'Examples' },
       offers: [
         {
@@ -317,7 +316,6 @@ export const CONTENT = {
         'Próximamente: plantillas de Canva, Notion y recursos de diseño. Recursos prácticos para diseñar mejor y trabajar con más claridad. Deja tu email y te avisaré cuando estén disponibles.',
       heading: 'Recursos',
       lead: 'Una biblioteca de recursos de diseño y plantillas digitales.',
-      libraryTitle: 'Biblioteca de recursos',
       libraryTypes: 'Canva · Notion · Diseño',
       breadcrumb: 'Recursos',
       gridLabel: 'Productos de Gumroad',
@@ -365,7 +363,8 @@ export const CONTENT = {
       "title": `Sobre mí — Javier Traver | sirtraver`,
       "description": `${ROLE}, freelance desde 2017 y graduado en Diseño por la Universidad Complutense de Madrid. Actualmente estudio el Grado Superior en Marketing y Publicidad en la UFV.`,
       "breadcrumb": "Sobre mí",
-      "overline": "Sobre mí · Madrid",
+      "heading": "Soy Javier Traver.",
+      "intro": "Freelance desde 2017. Madrid, España.",
       "portraitAlt": `Javier Traver (sirtraver), ${ROLE} en Madrid`,
       "role": ROLE,
       "location": "Madrid, España",
@@ -373,8 +372,7 @@ export const CONTENT = {
         "Identidad, imagen y spots",
         "para marcas de producto."
       ],
-      "lead": `Soy Javier Traver, ${ROLE}, freelance desde 2017 y graduado en Diseño por la Universidad Complutense de Madrid.`,
-      "bio": "Diseño identidades de marca y las llevo a imágenes y spots de producto, listos para lanzar y anunciar. Mi experiencia también abarca la fotografía de producto y la edición de contenidos visuales.",
+      "bio": "Diseño identidades de marca y las llevo a imágenes y spots de producto, listos para lanzar y anunciar. Mi experiencia también abarca la fotografía de producto y la edición de contenidos visuales. Soy graduado en Diseño por la Universidad Complutense de Madrid.",
       "currentStudy": "Actualmente estudio el Grado Superior en Marketing y Publicidad en la UFV. Una formación que amplía mi perspectiva sobre las marcas, sus públicos y cómo comunicar.",
       "experience": "Experiencia profesional",
       "currentEducation": "FORMACIÓN ACTUAL",
@@ -447,7 +445,7 @@ export const CONTENT = {
       title: 'Diseñador freelance en Madrid: identidad, packaging y campañas | sirtraver',
       description: `Tres formas de trabajar con Javier Traver, ${ROLE} en Madrid: identidad de marca, packaging e imágenes de producto, y campañas con spots. Sin packs cerrados: cada propuesta parte de tu brief.`,
       heading: 'Servicios',
-      lead: 'Tres formas de trabajar juntos, del logotipo al spot. Cada propuesta parte de tu brief.',
+      lead: ['Tres formas de trabajar juntos, del logotipo al spot.', 'Cada propuesta parte de tu brief.'],
       labels: { who: 'Para', problem: 'Qué resuelve', deliverables: 'Entregables habituales', examples: 'Ejemplos' },
       offers: [
         {

@@ -2,7 +2,7 @@
 import { CONTACT_PAGE, CONTENT, PAGES, projectName, projectPath } from '../content.js';
 import { html } from '../lib/html.js';
 import { layout } from './layout.js';
-import { sectionIntro } from './section-intro.js';
+import { WIDE, pageIntro } from './section-intro.js';
 import { breadcrumbs, graph, person, webPage, website } from './schema.js';
 
 /**
@@ -15,6 +15,7 @@ export function servicesPage(lang, projects) {
   return layout({
     lang,
     page: 'services',
+    ...WIDE,
     title: t.title,
     description: t.description,
     schema: graph(
@@ -23,7 +24,7 @@ export function servicesPage(lang, projects) {
       webPage({ type: 'WebPage', path: PAGES.services[lang], lang, name: t.title, description: t.description }),
       breadcrumbs(lang, [[t.heading, PAGES.services[lang]]]),
     ),
-    body: html`${sectionIntro(lang, t.heading, t.lead)}
+    body: html`${pageIntro(t.heading, ...t.lead)}
 <section class="services">
   <ol class="service-offers">
     ${t.offers.map((offer, i) => {

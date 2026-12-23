@@ -15,7 +15,7 @@ test('approved pages stay intact apart from the requested home introduction and 
     for (const [path, expected] of Object.entries(baseline.bodyHashes)) {
       const html = await (await get(path, { GUMROAD_ACCESS_TOKEN: 'approved-design' })).text();
       if (baseline.homeShellHashes[path]) {
-        const shell = normalize(html).replace(/<section class="value-hero">[\s\S]*?<\/section>\n?/, '');
+        const shell = normalize(html).replace(/<section class="page-intro">[\s\S]*?<\/section>\n?/, '');
         assert.equal(hash(shell), baseline.homeShellHashes[path], path);
       } else if (baseline.resourcesShellHashes[path]) {
         const shell = normalize(html).replace(/<main id="main">[\s\S]*?<\/main>/, '');

@@ -8,7 +8,7 @@ import { breadcrumbs, graph, itemList, person, webPage, website } from './schema
 import { THANKS_PAGE } from './journey.js';
 import { ORIGIN } from '../config.js';
 import { runtime } from '../lib/runtime.js';
-import { sectionIntro } from './section-intro.js';
+import { WIDE, pageIntro } from './section-intro.js';
 
 // Same card as the portfolio (home.js projectCard): cover, name with the price where the year goes, and a tag.
 function productCard(product, t, lang) {
@@ -53,9 +53,8 @@ function launchState(lang, subscription) {
   const t = CONTENT[lang].resources.launch;
   return html`<section class="launch-state">
   <div class="launch-copy">
-  <span class="launch-badge">${t.badge}</span>
-  <h2>${t.title}</h2>
-  <p>${t.text}</p>
+  <div><h2>${t.title}</h2>
+  <p>${t.text}</p></div>
   <ul class="launch-categories launch-categories--compact">${t.categories.map((name) => html`<li>${name}</li>`)}</ul>
   </div>
   ${subscribeForm(lang, subscription, 'launch-email')}
@@ -116,12 +115,13 @@ export function resourcesPage(lang, catalog, subscription = null) {
   return layout({
     lang,
     page: 'resources',
+    ...WIDE,
+    styles: [...WIDE.styles, '/assets/resources.css'],
     title: t.title,
     description: t.description,
     schema: schema(lang, catalog),
     scripts: isLaunch || withNewsletter ? [{ src: '/assets/forms.js' }] : [],
-    body: html`${sectionIntro(lang, t.heading, t.lead)}
-<div class="work-heading"><h2>${t.libraryTitle}${catalog.status === 'ok' && catalog.products.length ? html`<span class="work-count" data-count="${String(catalog.products.length).padStart(2, '0')}" aria-hidden="true"></span>` : ''}</h2><span>${t.libraryTypes}</span></div>
+    body: html`${pageIntro(t.heading, t.lead, t.libraryTypes)}
 <section id="gumroad-products" class="${isLaunch || catalog.status !== 'ok' ? 'project-grid' : 'project-grid project-grid--editorial'}" aria-label="${t.gridLabel}"${isLaunch || catalog.status !== 'ok' ? '' : html` data-cursor-label="${t.viewProduct}"`}>${content}</section>${withNewsletter ? newsletterBlock(lang, subscription) : ''}`,
   });
 }

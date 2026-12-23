@@ -5,6 +5,7 @@ import { html } from '../lib/html.js';
 import { FEATURED } from '../projects.js';
 import { largestUrl, picture } from '../lib/picture.js';
 import { layout } from './layout.js';
+import { WIDE, pageIntro } from './section-intro.js';
 import { breadcrumbs, graph, itemList, person, portraitImage, webPage, website } from './schema.js';
 
 const imageId = (project) => `${absoluteUrl('/')}#project-image-${project.slug}`;
@@ -124,10 +125,10 @@ export function homePage(lang, { projects }) {
     title: t.title,
     description: t.description,
     schema: schema(lang, projects),
-    mainClass: 'home-main',
-    styles: ['/assets/home.css', '/assets/sheet.css'],
+    mainClass: `${WIDE.mainClass} home-main`,
+    styles: [...WIDE.styles, '/assets/home.css', '/assets/sheet.css'],
     scripts: [{ src: '/assets/home.js' }, { src: '/assets/sheet.js' }],
-    body: html`<section class="home-intro"><h1>${t.heading}</h1><div><p>${t.lead}</p><p class="home-available">${t.available}</p></div></section>
+    body: html`${pageIntro(t.heading, t.lead, t.available)}
 ${featured.length ? gallery(featured, lang, t) : ''}
 <section class="project-grid" aria-label="${t.gridLabel}">${projects.map((p, i) => projectCard(p, lang, { wide: i === projects.length - 1 && projects.length % 2 === 1 }))}</section>
 `,

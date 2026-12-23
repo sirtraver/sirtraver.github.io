@@ -13,7 +13,7 @@ test('the header contact button leads to a translated contact form with five nat
     const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
     assert.ok(header.includes(`class="enquiry-button menu-enquiry" href="${contact}"`));
     assert.ok(!html.includes('class="hero-enquiry"'));
-    assert.match(html, /class="home-intro"/);
+    assert.match(html, /class="page-intro"/);
     assert.ok(!html.includes('about-contact'), 'the home is only portfolio');
     const about = await (await get(home === '/' ? '/about/' : '/es/about/')).text();
     assert.ok(about.includes('class="about-contact"') && about.includes('class="about-post"'), 'contact and blog live in About');

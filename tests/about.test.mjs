@@ -34,6 +34,6 @@ test('the professional role is identical in both languages and in public metadat
     const html = await (await get(lang === 'es' ? '/es/about/' : '/about/')).text();
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(data['@graph'].find(node => node['@type'] === 'Person').jobTitle, ROLE);
-    assert.ok(html.includes(`<p class="profile-role">Visual Designer &amp; Marketing</p>`));
+    assert.ok(html.includes(`<p>Visual Designer &amp; Marketing</p>`));
   }
 });

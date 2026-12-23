@@ -7,7 +7,7 @@ import { assets } from '../generated/assets.js';
 import { html } from '../lib/html.js';
 import { picture } from '../lib/picture.js';
 import { layout } from './layout.js';
-import { sectionIntro } from './section-intro.js';
+import { WIDE, pageIntro } from './section-intro.js';
 import { breadcrumbs, graph, itemList, person, webPage, website } from './schema.js';
 
 // An image is shown only once its file is in public/ (posts can be published before their images).
@@ -39,6 +39,7 @@ export function articlesIndex(lang) {
   return layout({
     lang,
     page: 'articles',
+    ...WIDE,
     alternates: ARTICLES_PAGE,
     title: t.title,
     description: t.description,
@@ -49,7 +50,7 @@ export function articlesIndex(lang) {
       breadcrumbs(lang, [[t.heading, ARTICLES_PAGE[lang]]]),
       itemList(t.heading, ARTICLES.map((a) => ({ '@type': 'Article', headline: a[lang].title, url: absoluteUrl(articlePath(a, lang)) }))),
     ),
-    body: html`${sectionIntro(lang, t.heading, t.lead)}
+    body: html`${pageIntro(t.heading, t.lead)}
 <section class="project-grid project-grid--editorial article-grid" aria-label="${t.gridLabel}" data-cursor-label="${t.read}">${ARTICLES.map((a, i) => articleCard(a, lang, i === 0))}</section>`,
   });
 }

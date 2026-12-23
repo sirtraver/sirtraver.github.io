@@ -1,12 +1,12 @@
 {
-  "version": "v68 — Portada simplificada, contacto y blog en Sobre mi, titulos y textos para buscadores; pendiente de visto bueno",
+  "version": "v69 — Misma cabecera y margenes en todas las pestanas, a peticion de Javier; pendiente de visto bueno",
   "commit": "see git log",
   "visualFiles": {
     "public/assets/site.css": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
     "public/assets/project-viewer.js": "80ee3ef34158f8fc21dd577848e748531644c55f8a0373d9ecaba9c24b57d3e8",
     "public/assets/image-zoom.js": "8f736e81031290bebaf982109a45766019e63a43ad8b96e947c5f6e83c9f1a26",
     "public/assets/site.js": "a8ddc8305e4dbab79aa48732f9f3177ef951820b8f4d660dcd8eaca8ccd61f72",
-    "public/assets/home.css": "c934e8ac31b278f8f5b48df878e51e135c5701438ad61aa84118f2279f9ffd56",
+    "public/assets/home.css": "971da3b13bdd633f035ff4821d10f09ad4b8d3e5ecd0297f3502cd6742e33429",
     "public/assets/home.js": "d975aa60b19306e496ffe97cb110dd86fb1c8b10c024f8a76b7c578a9a56e84c"
   }
 }

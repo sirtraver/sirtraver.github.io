@@ -1,3 +1,7 @@
+# v69 (23 de diciembre de 2026)
+
+Javier pide que Recursos y Sobre mí sigan la cabecera de la portada, para que los textos principales no se muevan al cambiar de pestaña. Portada, Recursos, Sobre mí, Servicios y Blog comparten ahora `pageIntro` (`src/views/section-intro.js`) y `public/assets/page.css`: titular a la izquierda, dos líneas a la derecha y los mismos márgenes. El contenido empieza a la misma altura.
+
 # v68 (23 de diciembre de 2026)
 
 Javier pide simplificar la portada: varios proyectos en el carrusel, todos en la cuadrícula en orden cronológico, sin el índice de nombres; contacto y blog pasan a Sobre mí y Blog sale de la barra; y una presentación más baja y mejor cuadrada, para que el carrusel quepa entero al entrar. La página de proyectos anteriores deja de hacer falta y lleva a la portada. Recursos se queda, en revisión.

@@ -1,9 +1,9 @@
 {
-  "version": "v69 — con el vídeo de proyecto de Flamenco Urbano en la ficha y en el carrusel",
+  "version": "v69 — con los vídeos de SOLFA y Flamenco Urbano; imágenes de Flamenco Urbano corregidas",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "268cf03ed1c138cdde77b7ffb799bceea65a1463a053af886173e5c5e0e2fc26",
-    "/es/": "851087a4c39b46b5e41b5267fcfa0edf56f0504bc0e6d1414400d152db586498",
+    "/": "1b75a72404e4836b93c208d6d4e19f305ff0d3f18e9a53987b25b48aea942d7f",
+    "/es/": "c587d985b3285e3ab4d9fbede0843cf7e97613a0d66e8f50ca727c24e7c589f1",
     "/about/": "1850e1c8d52df5a18162ad985e058f857a89f00aee582f8bd136971cc963cfd8",
     "/es/about/": "48bd4a7c0e2fd3bb1b111497b36c106da90ffc7abeb48eb971d1cded5e27c813",
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "ee960e6f6e9e534b4eaf24e66d32150bd0d11e57a7f4c22fd416695ad321c26f",
-    "/es/": "2de7abf601f635d864860496e5bcc1c1aba7cbc8384ec57ff8e40bc0f0d50ac4"
+    "/": "3ff90abc8863c52b3b2bc83ef9e5c55c5621496ee5892840a2cc8e2628eef871",
+    "/es/": "b41e76b6208a0c74e1a2f5a131931d14b3bad7b920bafef9ca5279527f878657"
   },
   "resourcesShellHashes": {
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",

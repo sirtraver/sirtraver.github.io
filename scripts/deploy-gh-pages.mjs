@@ -14,6 +14,15 @@ const git = (args, cwd = ROOT) => execFileSync('git', args, { cwd, encoding: 'ut
 if (git(['status', '--porcelain', '--untracked-files=no'])) throw new Error('Commit your changes before deploying.');
 const source = git(['rev-parse', '--short', 'HEAD']);
 
+// A copy older than main must never be published: it would take back what someone else has just put online
+// (on 23 December 2026 one deploy removed a project film from the home gallery this way).
+const published = git(['ls-remote', 'origin', 'refs/heads/main']).split(/\s/)[0];
+try {
+  execFileSync('git', ['merge-base', '--is-ancestor', published, 'HEAD'], { cwd: ROOT, stdio: 'ignore' });
+} catch {
+  throw new Error(`origin/main has commits that are not in this copy (${published.slice(0, 7)}). Run: git pull, build and export again, then deploy.`);
+}
+
 // Copy waiting for a decision is marked [PENDIENTE]; it must never be published.
 const pending = [];
 for (const entry of await fs.readdir(SITE, { recursive: true })) {

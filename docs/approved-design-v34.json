@@ -1,19 +1,19 @@
 {
-  "version": "v69 — Misma cabecera y margenes en todas las pestanas; Sobre mi compacto; con el video de KUDAKE. Pendiente de visto bueno",
+  "version": "v69 — Misma cabecera y margenes en todas las pestanas; Sobre mi con la foto a la altura del nombre; videos de KUDAKE y COLORSPLASH. Pendiente de visto bueno",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "0a843f567ed7667e0f378648c7c2be1777ced0fb14505a66a95faf47dd6a340f",
-    "/es/": "552d3820160a76d6612984b52989fb631b79c281d95243cde954bff2d920010f",
-    "/about/": "082e0718265af6eeb5e5f35d55e81b56e6724ccc200cd77dc877b35616f6e892",
-    "/es/about/": "6a7a847cbf2dc81ab195c72bcae5740864867d2515b2e6d6d09b8c5d827fb2e8",
+    "/": "7ca9df19923d4f16a7d1e8e950459c1be85fd2898558faef1d89c5808ba9e98c",
+    "/es/": "b929f47c7d4cc4e26fc84d0a708717c06e12353198fdc3958c149a091f349aed",
+    "/about/": "1850e1c8d52df5a18162ad985e058f857a89f00aee582f8bd136971cc963cfd8",
+    "/es/about/": "48bd4a7c0e2fd3bb1b111497b36c106da90ffc7abeb48eb971d1cded5e27c813",
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",
     "/es/resources/": "20a43ac0b8a469455afb04c1d6003f978b461103970fc5514ce3e6a22ee5be47"
   },
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "8d2b43a9f4e88b3e35730757adbe579e16e808dd6f71d55544d62e60d1a2f82e",
-    "/es/": "bc44969c7c28bb76aed98111e08873c04c04f4ec8b0e7331a9953af4c07e7666"
+    "/": "2b72c1bb5faff14de1450f2c9979d607d1f22794bd6c0041f3650934a1df08c3",
+    "/es/": "91c578bbcbcbe1c1c64c2d6a51ab2d2affca156646eac3e7eadc7683a5ff9d50"
   },
   "resourcesShellHashes": {
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",

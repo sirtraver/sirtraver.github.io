@@ -79,6 +79,20 @@
       "hex": "#141414"
     }
   ],
+  "film": {
+    "src": "/video/colorsplash/proyecto.mp4",
+    "small": "/video/colorsplash/proyecto-720.mp4",
+    "poster": "/video/colorsplash/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 36 s",
+      "en": "Project film · 36 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de COLORSPLASH: el monograma CS en blanco no se mueve y todo se pinta a su alrededor. Pasa del rodillo a la etiqueta del bote, a una habitación que cambia de amarillo a cian, magenta y negro, a la campaña, a la caja y al expositor, hasta que las cuatro franjas de color rodean la marca.",
+      "en": "COLORSPLASH project film: the white CS monogram stays still while everything around it gets painted. It goes from the roller to the tin label, to a room that turns yellow, cyan, magenta and black, to the campaign, the box and the shop display, until the four bands of colour surround the mark."
+    }
+  },
   "video": {
     "src": "/video/colorsplash/spot.mp4",
     "poster": "imagenes/colorsplash-fotograma-spot.webp",

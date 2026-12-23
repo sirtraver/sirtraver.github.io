@@ -72,6 +72,20 @@
       "share": 15
     }
   ],
+  "film": {
+    "src": "/video/flamenco-urbano/proyecto.mp4",
+    "small": "/video/flamenco-urbano/proyecto-720.mp4",
+    "poster": "/video/flamenco-urbano/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 38 s",
+      "en": "Project film · 38 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de Flamenco Urbano: un lunar carmín se escapa de su estampado, taconea por bulerías y recorre Tokio. Pasa por la figura del lookbook, la gorra, las prendas de Drop 01, la bolsa y la etiqueta, los carteles del metro, la valla, el pop-up de Harajuku y la página de producto. Al final da dos golpes y se convierte en los dos puntos del logotipo: el del monograma FU y el del nombre en katakana.",
+      "en": "Flamenco Urbano project film: a carmine polka dot breaks out of its pattern, stamps its heels to a flamenco bulería rhythm and wanders through Tokyo. It passes the lookbook figure, the cap, the Drop 01 pieces, the bag and label, the underground posters, the billboard, the Harajuku pop-up and the product page. It ends with two stamps and becomes the two dots of the logo: one on the FU monogram, one in the katakana name."
+    }
+  },
   "line": {
     "es": "Moda urbana de raíz flamenca, lanzada en Tokio.",
     "en": "Streetwear with flamenco roots, launched in Tokyo."

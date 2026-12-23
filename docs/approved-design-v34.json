@@ -1,9 +1,9 @@
 {
-  "version": "v69 — Misma cabecera y margenes en todas las pestanas; Sobre mi con la foto a la altura del nombre; videos de KUDAKE y COLORSPLASH. Pendiente de visto bueno",
+  "version": "v69 — con el vídeo de proyecto de Flamenco Urbano en la ficha y en el carrusel",
   "commit": "see git log",
   "bodyHashes": {
-    "/": "7ca9df19923d4f16a7d1e8e950459c1be85fd2898558faef1d89c5808ba9e98c",
-    "/es/": "b929f47c7d4cc4e26fc84d0a708717c06e12353198fdc3958c149a091f349aed",
+    "/": "268cf03ed1c138cdde77b7ffb799bceea65a1463a053af886173e5c5e0e2fc26",
+    "/es/": "851087a4c39b46b5e41b5267fcfa0edf56f0504bc0e6d1414400d152db586498",
     "/about/": "1850e1c8d52df5a18162ad985e058f857a89f00aee582f8bd136971cc963cfd8",
     "/es/about/": "48bd4a7c0e2fd3bb1b111497b36c106da90ffc7abeb48eb971d1cded5e27c813",
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",
@@ -12,8 +12,8 @@
   "cssPrefixBytes": 107898,
   "cssPrefixHash": "15ac63f9ec56497ea72c0c31e860a88892234ba351d43fea90042560d20ac987",
   "homeShellHashes": {
-    "/": "2b72c1bb5faff14de1450f2c9979d607d1f22794bd6c0041f3650934a1df08c3",
-    "/es/": "91c578bbcbcbe1c1c64c2d6a51ab2d2affca156646eac3e7eadc7683a5ff9d50"
+    "/": "22e414a4d32269a92939dc4386e6fa1eebdd676806d6fefdbe459d90626645d1",
+    "/es/": "7c2b49d371a665a880dffe6ad3db4f0237a9b2886616bcf9ecf6dbc7e5ce69e2"
   },
   "resourcesShellHashes": {
     "/resources/": "32ac153ca3982d66d4b9acfef9ad532029e70968186fa14877da3e097a2838ed",

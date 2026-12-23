@@ -66,7 +66,7 @@ test('project breadcrumbs and study content remain readable on directly shared p
     assert.ok(!html.includes('class="project-enquiry"'), 'the header carries the contact button');
     assert.ok(html.includes('board-palette'), 'brand colours are rendered as HTML swatches');
     assert.ok(html.includes('data-reel') && !html.includes('reel--cover'), 'the project film opens the case study');
-    const withoutFilm = await (await get(`${prefix}/projects/more/`)).text();
+    const withoutFilm = await (await get(`${prefix}/projects/gigantes/`)).text();
     assert.ok(withoutFilm.includes('reel--cover'), 'until there is a film, the cover opens the case study');
   }
 });

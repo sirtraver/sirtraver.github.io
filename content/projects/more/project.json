@@ -39,6 +39,20 @@
   "order": 1,
   "draft": false,
   "portfolioOrder": 8,
+  "film": {
+    "src": "/video/more/proyecto.mp4",
+    "small": "/video/more/proyecto-720.mp4",
+    "poster": "/video/more/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 27 s",
+      "en": "Project film · 27 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de MORE+: el «+» del logotipo es un botón y cada pulsación suma algo. Un cuadrado negro gana un círculo, dos y tres, con las píldoras, las nubes magenta y las barras cian de cada cartel. Aparece el logotipo y parece que ha terminado, pero el «+» se pulsa otra vez, la cámara gira y todo lo que era plano tenía volumen. Después se ven los tres carteles por dentro, el modelo que sale del papel en la pantalla del móvil, las cruces que solo existen en realidad aumentada, las pruebas de 2019 y los carteles en una sala. Todo se multiplica, vuelve a ser plano y queda el cuadrado del principio.",
+      "en": "MORE+ project film: the “+” in the wordmark is a button, and every press adds something. A black square gains one circle, then two, then three, along with the capsules, the magenta clouds and the cyan bars of each poster. The wordmark appears and the film seems to be over, but the “+” is pressed again, the camera turns and everything that looked flat had volume all along. Then come the three posters from the inside, the model rising from the paper on the phone screen, the crosses that only exist in augmented reality, the original 2019 tests and the posters in a room. Everything multiplies, turns flat again, and only the first square is left."
+    }
+  },
   "tools": [],
   "palette": [
     {

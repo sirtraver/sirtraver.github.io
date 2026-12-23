@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { beforeEach, test } from 'node:test';
 import { ORIGIN, get, gumroadProduct, offline, resetCaches, withFetch } from './helpers.mjs';
 
@@ -125,8 +124,8 @@ test('resources: products, launch form and unavailable state are distinct', asyn
 });
 
 test('the bundled worker behaves like the source', async () => {
-  const source = await readFile(new URL('../dist/server/index.js', import.meta.url), 'utf8');
-  const { default: bundled } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+  // Loaded from its file: as a data: URL, the bundle with all the films (384 MB) ran out of memory.
+  const { default: bundled } = await import(new URL('../dist/server/index.js', import.meta.url));
   await withFetch(offline, async () => {
     for (const path of PAGES) {
       const response = await bundled.fetch(new Request(ORIGIN + path), { GUMROAD_ACCESS_TOKEN: 'bundle' }, {});

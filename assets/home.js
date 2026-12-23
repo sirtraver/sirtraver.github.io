@@ -29,9 +29,10 @@
     film.addEventListener('playing', () => film.classList.add('is-playing'));
     return { film, source, whole };
   });
-  const centre = (slide) => slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-  const nearest = () => slides.reduce((best, slide, i) => (Math.abs(centre(slide) - track.scrollLeft) < Math.abs(centre(slides[best]) - track.scrollLeft) ? i : best), 0);
-  const go = (i) => track.scrollTo({ left: centre(slides[(i + slides.length) % slides.length]), behavior: still ? 'auto' : 'smooth' });
+  // Every slide stops at the left margin of the page, and the last one at the right margin.
+  const stop = (slide) => Math.min(slide.offsetLeft - slides[0].offsetLeft, track.scrollWidth - track.clientWidth);
+  const nearest = () => slides.reduce((best, slide, i) => (Math.abs(stop(slide) - track.scrollLeft) < Math.abs(stop(slides[best]) - track.scrollLeft) ? i : best), 0);
+  const go = (i) => track.scrollTo({ left: stop(slides[(i + slides.length) % slides.length]), behavior: still ? 'auto' : 'smooth' });
   const sync = () => films.forEach((item, i) => {
     if (!item) return;
     if (i === at && playing && seen && !covered) {
@@ -78,20 +79,10 @@
   track.addEventListener('pointerdown', () => { held = true; });
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { held = false; });
   track.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible') && !event.target.hasAttribute('data-returned')) { go(slides.indexOf(event.target.closest('[data-slide]'))); set(false); } });
-  // A slide at the edge comes to the middle first; the one in the middle opens its project.
+  // A slide at the edge comes to the front first; the one in front opens its project.
   slides.forEach((slide, i) => slide.addEventListener('click', (event) => { if (i !== at) { event.preventDefault(); go(i); } }));
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.3 }).observe(gallery);
   const start = () => { show(0); set(playing); requestAnimationFrame((now) => { last = now; tick(now); }); };
   // The page and its pictures first, then the film.
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-})();
-
-// Index: the picture follows the name under the pointer.
-(() => {
-  const list = document.querySelector('[data-index]');
-  if (!list) return;
-  const links = [...list.querySelectorAll('a')];
-  const shots = [...document.querySelectorAll('.index-shot')];
-  const show = (n) => { links.forEach((link, i) => link.classList.toggle('is-on', i === n)); shots.forEach((shot, i) => shot.classList.toggle('is-on', i === n)); };
-  links.forEach((link, i) => { link.addEventListener('pointerenter', () => show(i)); link.addEventListener('focus', () => show(i)); });
 })();

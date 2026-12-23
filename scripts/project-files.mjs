@@ -86,7 +86,7 @@ export async function readProjectDefinition(slug, projectsDir = PROJECTS_DIR) {
       for (const file of typeof ref === 'string' ? [ref] : [ref?.es, ref?.en]) if (!known.has(file)) fail(`template: ${file} no está en galeria.json`);
     };
     const bilingualText = (value) => ['en', 'es'].every((lang) => typeof value?.[lang] === 'string' && value[lang]);
-    for (const key of ['identity', 'applications', 'campaign', 'series']) {
+    for (const key of ['identity', 'opening', 'applications', 'campaign', 'series']) {
       for (const row of data.template[key] ?? []) {
         if (!Array.isArray(row) || row.length < 1 || row.length > 3) fail(`template.${key}: cada fila lleva una, dos o tres imágenes`);
         row.forEach(check);

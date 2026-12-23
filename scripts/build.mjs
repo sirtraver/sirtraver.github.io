@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadContent } from './content.mjs';
 import { buildMedia } from './images.mjs';
 
@@ -141,7 +141,8 @@ await fs.writeFile(path.join(DIST, 'server/index.js'), output);
 await fs.copyFile(path.join(ROOT, '.openai/hosting.json'), path.join(DIST, '.openai/hosting.json'));
 
 // The bundle must load as a standalone ES module and expose the Worker interface.
-const worker = await import(`data:text/javascript;base64,${Buffer.from(output).toString('base64')}`);
+// Loaded from disk: as a data: URL the embedded videos no longer fit in one string.
+const worker = await import(pathToFileURL(path.join(DIST, 'server/index.js')).href);
 if (typeof worker.default?.fetch !== 'function') throw new Error('dist/server/index.js must export default.fetch');
 
 console.log(`Build OK: ${content.projects.length} projects, ${Object.keys(assets).length} assets, dist/server/index.js (${(output.length / 1024).toFixed(0)} KB)`);

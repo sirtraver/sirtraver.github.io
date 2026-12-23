@@ -14,7 +14,7 @@ import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 import { createFileStore, createMemoryStore } from './store.mjs';
 
@@ -35,8 +35,7 @@ if (args.has('--offline')) {
   };
 }
 
-const source = await fs.readFile(path.join(ROOT, 'dist/server/index.js'), 'utf8');
-const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { default: worker } = await import(pathToFileURL(path.join(ROOT, 'dist/server/index.js')).href);
 
 const store = args.has('--memory') ? createMemoryStore() : await createFileStore(path.join(process.env.DATA_DIR || path.join(ROOT, 'data'), 'data.json'));
 const env = {

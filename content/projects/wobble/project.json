@@ -3,8 +3,14 @@
   "name": "WOBBLE",
   "category": "Visual design",
   "date": "2019-08-03",
-  "seo": {"es": "diseño de un asiento y de su marca", "en": "seat design and branding"},
-  "coverAlt": {"es": "Una persona lee sentada en WOBBLE, un asiento verde de base curva, en un salón luminoso", "en": "A person reads on WOBBLE, a green curved-base seat, in a bright living room"},
+  "seo": {
+    "es": "diseño de un asiento y de su marca",
+    "en": "seat design and branding"
+  },
+  "coverAlt": {
+    "es": "Una persona lee sentada en WOBBLE, un asiento verde de base curva, en un salón luminoso",
+    "en": "A person reads on WOBBLE, a green curved-base seat, in a bright living room"
+  },
   "behance": "https://www.behance.net/gallery/83741433/WOBBLE",
   "behanceTitle": "WOBBLE",
   "client": "",
@@ -57,6 +63,20 @@
     "ink": "#0F3638"
   },
   "hover": "imagenes/wobble-diseno-visual-07.webp",
+  "film": {
+    "src": "/video/wobble/proyecto.mp4",
+    "small": "/video/wobble/proyecto-720.mp4",
+    "poster": "/video/wobble/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 20 s",
+      "en": "Project film · 20 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de WOBBLE: un solo balanceo que crece hasta que parece que el asiento se va a caer. El asiento amarillo rueda sobre su base redonda, se convierte en el plano con sus tres vistas y en el diagrama de inclinación, y hace de O en el nombre mientras las letras se balancean. Cruza cinco franjas y cambia de color en cada una. Un hombre lee sentado en el asiento verde sin inmutarse mientras la habitación y las letras se mueven a su alrededor. Al final el asiento queda casi tumbado, vuelve, y las letras se paran una a una hasta formar el logotipo.",
+      "en": "WOBBLE project film: a single sway that keeps growing until the seat looks sure to fall. The yellow seat rolls on its round base, turns into the technical drawing with its three views and the tilt diagram, and stands in for the O of the name while the letters sway. It crosses five stripes and changes colour in each one. A man reads on the green seat, unmoved, while the room and the letters swing around him. In the end the seat is almost lying down, it comes back, and the letters stop one by one to form the wordmark."
+    }
+  },
   "caseStudy": [
     {
       "title": {
@@ -100,6 +120,11 @@
         "imagenes/wobble-diseno-visual-06.webp"
       ]
     ],
+    "opening": [
+      [
+        "imagenes/wobble-asiento-franjas-colores.webp"
+      ]
+    ],
     "applications": [
       [
         "imagenes/wobble-diseno-visual-03.webp"
@@ -107,6 +132,10 @@
       [
         "imagenes/wobble-diseno-visual-07.webp",
         "imagenes/wobble-diseno-visual-08.webp"
+      ],
+      [
+        "imagenes/wobble-nombre-asiento-magenta.webp",
+        "imagenes/wobble-lector-letras-gigantes.webp"
       ]
     ]
   }

@@ -42,5 +42,27 @@
       "es": "Asientos en amarillo y magenta",
       "en": "Seats in yellow and magenta"
     }
+  },
+  {
+    "file": "imagenes/wobble-asiento-franjas-colores.webp",
+    "caption": {
+      "es": "El asiento cruza cinco franjas y cambia de color en cada una",
+      "en": "The seat crosses five stripes and changes colour in each one"
+    },
+    "wide": true
+  },
+  {
+    "file": "imagenes/wobble-nombre-asiento-magenta.webp",
+    "caption": {
+      "es": "El asiento amarillo hace de O en el nombre WOBBLE",
+      "en": "The yellow seat stands in for the O in the WOBBLE name"
+    }
+  },
+  {
+    "file": "imagenes/wobble-lector-letras-gigantes.webp",
+    "caption": {
+      "es": "Un hombre lee en el asiento verde entre las letras gigantes del nombre",
+      "en": "A man reads on the green seat among the giant letters of the name"
+    }
   }
 ]

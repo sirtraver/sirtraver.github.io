@@ -68,7 +68,7 @@ export function parts(project, lang, t, name) {
   if (template.series) return part('series', t.series, rows(template.series));
   return [
     board.length ? part('identity', t.identity, [html`<div class="board board--v${versions}${project.typographyImage ? ' board--type' : ''}">${board}</div>`, rows(template.identity), system ? html`<div class="live">${system}</div>` : '']) : '',
-    part('applications', t.applications, [film || project.piece ? cover : '', rows(template.applications)]),
+    part('applications', t.applications, [rows(template.opening), film || project.piece ? cover : '', rows(template.applications)]),
     template.campaign?.length || spots ? part('campaign', t.campaign, [rows(template.campaign), spots]) : '',
   ];
 }

@@ -98,6 +98,7 @@ Todos los proyectos usan la misma plantilla: reel, identidad, aplicaciones, camp
 
 - `logo`: el primero es el principal y el resto, versiones. `colors` lleva un color por capa del logotipo; `plate`, el fondo de un sello. Si no hay logotipo recortado, `logoImage` usa una lámina.
 - `identity`, `applications` y `campaign`: cada lista interior es una fila de una, dos o tres imágenes. No se recortan.
+- `opening` (opcional): filas que abren Aplicaciones, antes de la portada.
 - `series`: sustituye a todo lo anterior en un proyecto de fotografía.
 - Los spots (`video`) salen solos al final de la campaña. Con vídeo de proyecto, la portada pasa a ser la primera aplicación.
 - La demostración en vivo se programa en `src/views/systems.js`.

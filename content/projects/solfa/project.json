@@ -42,6 +42,20 @@
   "featured": false,
   "archived": false,
   "portfolioOrder": 2,
+  "film": {
+    "src": "/video/solfa/proyecto.mp4",
+    "small": "/video/solfa/proyecto-720.mp4",
+    "poster": "/video/solfa/proyecto-poster.jpg",
+    "date": "2026-12-23",
+    "caption": {
+      "es": "Vídeo de proyecto · 35 s",
+      "en": "Project film · 35 s"
+    },
+    "alt": {
+      "es": "Vídeo de proyecto de SOLFA: el sol rojo del logotipo se pone una y otra vez, y cada lata lo vuelve a subir. «Sube el sol.» con limón, «Un poco más.» con pomelo y «Así.» con mandarina. Entre medias es el posavasos de la terraza y el disco de los mupis, la web y las redes. Al final se hace de noche, sube tres escalones y se queda junto al nombre.",
+      "en": "SOLFA project film: the red sun in the logo keeps setting, and each can turns it up again, with lemon, grapefruit and mandarin. In between it becomes the coaster on the terrace and the disc on the street panels, the website and social posts. At the end night falls, it climbs three steps and settles next to the name."
+    }
+  },
   "video": {
     "src": "/video/solfa/spot.mp4",
     "poster": "imagenes/solfa-fotograma-spot.webp",
